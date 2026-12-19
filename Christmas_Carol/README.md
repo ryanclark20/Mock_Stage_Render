@@ -2,9 +2,11 @@
 
 This is a still projection study for the six screens in the round. The editable
 scene uses chalk-grey limestone, stepped capitals, interrupted balustrades, iron
-chains, barred windows and two surviving flames. Neutral light grazes the
-relief on the stone. The relief comes from procedural surface shading and
-modeled ornament.
+chains, barred windows and two surviving flames. Angled daylight catches
+the fluted columns and the edges of the arches. Contact shadows deepen the
+joints in the balustrade. The candle casts warm light near the inscription.
+
+[Compare the lighting](Lighting/README.md) · [London square](London/README.md)
 
 ![Complete mausoleum](Set_overview.png)
 
@@ -88,7 +90,7 @@ The generator uses the saved master, leaving it unchanged. After updating
 theater.json, regenerate the master first with scripts/build.py. The set is
 built for the current provisional bearings and elevation. Recheck framing
 after changes. Add `--test` after the separator for a quick E render in
-`.local/study.png`. Add `--reuse` to reuse all six already rendered full
+`.local/study_crypt.png`. Add `--reuse` to reuse all six already rendered full
 frames when regenerating the packaged study, masks and previews.
 
 The House preview is a snapshot. It will not follow geometry or lighting

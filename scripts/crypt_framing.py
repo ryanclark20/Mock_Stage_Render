@@ -45,15 +45,16 @@ for sc in panels:
         lamp=bpy.data.lights.new('Gate fill '+sec,'AREA')
         lamp.color=(1,.97,.92)
         lamp.shape='DISK'
-        lamp.size=1.4
+        lamp.size=.38
+        lamp.spread=1.42
         obj=bpy.data.objects.new(lamp.name,lamp)
         sc.collection.objects.link(obj)
-        obj.location=(axis*49+side*(13*i-4.7))*.3048
-        obj.location.z=3.9
+        obj.location=(axis*49+side*(13*i-8.1))*.3048
+        obj.location.z=4.45
         aim=(axis*57+side*13*i)*.3048
         aim.z=2.65
         obj.rotation_euler=(aim-obj.location).to_track_quat('-Z','Y').to_euler()
-        lamps.append(lamp)
+        lamps.append((lamp,[38,71,46][i+1]))
 
 prefs = bpy.context.preferences.addons["cycles"].preferences
 prefs.refresh_devices()
@@ -81,8 +82,8 @@ for drop in offsets:
     out = MASTER.parent/slug
     eye["Lower framing (ft)"] = drop
     eye.update_tag()
-    for lamp in lamps:
-        lamp.energy=34 if drop>=7 else 0
+    for lamp,power in lamps:
+        lamp.energy=power if drop>=7 else 0
     if dry:
         render(panels[4],ROOT/'.local'/(slug+'.png'),8,65)
         continue

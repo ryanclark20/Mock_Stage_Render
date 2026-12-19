@@ -170,12 +170,36 @@ def arch(mat,x,y,z,rx,rz,t,d,num=1,b=0):
         prism(mat,pts,y,d,b)
 
 
-def light(name,pos,color,energy,size,target=None):
+def contact_shadows(materials,distance,strength):
+    """Modulate diffuse reflectance near joints. Distance is in local feet."""
+    for m in materials:
+        nodes,link=m.node_tree.nodes,m.node_tree.links.new
+        base=nodes.get('Principled BSDF').inputs['Base Color']
+        ao=nodes.new('ShaderNodeAmbientOcclusion')
+        ao.label='Contact shadow | scene geometry'
+        ao.location=(-390,880)
+        ao.samples=3
+        ao.inputs['Distance'].default_value=distance*FT
+        mult=nodes.new('ShaderNodeMixRGB')
+        mult.location=(-168,716)
+        mult.label='Occlusion strength'
+        mult.blend_type='MULTIPLY'
+        mult.inputs[0].default_value=strength
+        if base.is_linked:
+            link(base.links[0].from_socket,mult.inputs[1])
+        else:
+            mult.inputs[1].default_value=base.default_value
+        link(ao.outputs['AO'],mult.inputs[2])
+        link(mult.outputs[0],base)
+
+
+def light(name,pos,color,energy,size,target=None,spread=pi):
     lamp = bpy.data.lights.new(name,'AREA' if target else 'POINT')
     lamp.energy,lamp.color = energy,color
     ob = put(lamp,name,pos)
     if target:
         lamp.shape,lamp.size = 'DISK',size*FT
+        lamp.spread=spread
         ob.rotation_euler = (Vector(target)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
     else:
         lamp.shadow_soft_size = size*FT

@@ -8,6 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Christmas_Carol" / "London"
+day = '--day' in sys.argv
+if day:
+    OUT = OUT / "Day"
 FT = .3048
 TAU = 2*pi
 rng = random.Random(1843)
@@ -47,7 +50,7 @@ for sc in scenes:
     glow = nt.nodes.new('CompositorNodeGlare')
     glow.inputs['Type'].default_value = 'Fog Glow'
     glow.inputs['Threshold'].default_value = 1.75
-    glow.inputs['Strength'].default_value = .29
+    glow.inputs['Strength'].default_value = .39
     glow.inputs['Size'].default_value = .59
     final = nt.nodes.new('NodeGroupOutput')
     final.location = (360,0)
@@ -109,7 +112,7 @@ buff=brickwork('London stock',(.53,.344,.17))
 soot=brickwork('Soot-blackened brick',(.175,.094,.073))
 ash=brickwork('Ash stock',(.51,.444,.342))
 dress=paint('Sandstone',(.58,.444,.29))
-lead=material('Window leads',(.07,.06,.049))
+lead=material('Window leads',(.021,.019,.014),rough=.89)
 tiles=[brickwork('Plain clay tile',rgb,True) for rgb in [
     (.44,.154,.068),(.225,.106,.075),(.36,.137,.056),(.157,.124,.11)]]
 slate=paint('Welsh slate',(.052,.067,.09))
@@ -124,12 +127,17 @@ brass=material('Old gilding',(.73,.414,.088),.39,.43)
 stone=paint('Granite',(.21,.203,.191))
 wreath=paint('Fir',(.021,.098,.041))
 berry=material('Holly berries',(.58,.01,.01))
-window_mats=[material('Firelit window',(1,.335,.078),glow=4.35,texture=True),
-             material('Lamplit window',(1,.517,.153),glow=2.45,texture=True),
-             material('Banked hearth',(1,.23,.032),glow=1.22,texture=True),
-             material('Unlit room',(.051,.088,.136),glow=.48)]
+window_mats=[material('Firelit window',(1,.335,.078),glow=2.8,texture=True),
+             material('Lamplit window',(1,.517,.153),glow=1.66,texture=True),
+             material('Banked hearth',(1,.23,.032),glow=.91,texture=True),
+             material('Unlit room',(.051,.088,.136),glow=.21)]
 flame=material('Gas mantle',(1,.53,.152),glow=18)
 bark=paint('Elm bark',(.072,.045,.027))
+if day:
+    # The glass picks up the surroundings once the gas mantles are off.
+    flame=material('Lantern glass',(.201,.24,.272),metal=.39,rough=.21)
+    window_mats=[material('Winter reflection',c,metal=.32,rough=.18,texture=True)
+                 for c in [(.178,.223,.24),(.084,.12,.16),(.118,.121,.104),(.039,.05,.065)]]
 star=material('Winter stars',(.7,.815,1),glow=3)
 frost=material('Distant flakes',(.643,.765,.91),glow=1.34)
 
@@ -153,7 +161,7 @@ def vapor():
                 link(v,node.inputs[i])
         return node.outputs[0]
     v=new('VolumePrincipled',-270,290)
-    v.inputs['Color'].default_value=(.54,.59,.63,1)
+    v.inputs['Color'].default_value=(.155,.167,.184,1) if day else (.54,.59,.63,1)
     v.inputs['Anisotropy'].default_value=.12
     v.inputs['Emission Color'].default_value=(.56,.63,.72,1)
     link(v.outputs['Volume'],out.inputs['Volume'])
@@ -169,8 +177,8 @@ def vapor():
     turbulence=op('MAXIMUM',-952,600,0,op('SUBTRACT',-1170,600,n.outputs[0],.361))
     fade=op('POWER',-950,145,op('SUBTRACT',-1180,145,1,y.outputs[2]),1.65)
     plume=op('MULTIPLY',-748,350,turbulence,fade)
-    link(op('MULTIPLY',-540,450,plume,9),v.inputs['Density'])
-    link(op('MULTIPLY',-540,150,plume,7),v.inputs['Emission Strength'])
+    link(op('MULTIPLY',-540,450,plume,12 if day else 9),v.inputs['Density'])
+    link(op('MULTIPLY',-540,150,plume,.28 if day else 7),v.inputs['Emission Strength'])
     return m
 
 
@@ -225,8 +233,8 @@ def leaded(x,y,z,w,h,lit,panes=2):
             a,b=max(0,a),min(2*panes,b)
             if b>a+.01:
                 line(lead,[(x-w/2+u*step,y-.252,z-h/2+(j+s*u)*dz) for u in (a,b)],.033,5)
-    if lit!=3:
-        light('Hearth spill',(x,y-.95,z-.36),(1,.354,.082),8,.84)
+    if lit!=3 and not day:
+        light('Hearth spill',(x,y-1.87,z-.52),(1,.349,.083),[97,83,46][lit],1.12)
 
 
 def roof(x,y,z,w,depth,rise,front=False):
@@ -291,7 +299,12 @@ def gaslight(x,y,z):
         ball(wreath,x+.82*cos(a),y-.33,z-1.68+.82*sin(a),rng.uniform(.15,.21))
         if j%3==1:
             ball(berry,x+.82*cos(a),y-.54,z-1.68+.82*sin(a),.089)
-    light('Gaslight',(x-.48,y-.34,z+.65),(1,.436,.117),103,1.03)
+    if day:
+        return
+    if y>60:
+        light('Lamplight | amber pool',(x,y+1,z+.44),(1,.387,.092),146,1.65,
+              (x*.72,y+22,6.25),radians(64))
+    light('Gaslight',(x+.62,y+.62,z+.51),(1,.416,.131),355,.61)
 
 
 def stack(x,y,base,h,wind,mat):
@@ -336,7 +349,8 @@ def porch(x,y,col):
     for u in range(10):
         a=u*TAU/10
         ball(berry,x+.75*sin(a),y-.72,5.53+.75*cos(a),.076)
-    light('Porch lantern',(x+1.56,y-2.28,6.13),(1,.362,.091),23,.5)
+    if not day:
+        light('Porch lantern',(x+1.56,y-2.28,6.13),(1,.427,.132),49,.37)
     ball(flame,x+1.56,y-2.28,6.13,.198)
     cyl(iron,x+1.56,y-2.28,6.32,.052,1.34)
 
@@ -413,7 +427,7 @@ def cottage(sec,i,x,y,wind):
 
 
 def background():
-    world=bpy.data.worlds.new('London | twilight')
+    world=bpy.data.worlds.new('London | winter sun' if day else 'London | twilight')
     nodes,link=world.node_tree.nodes,world.node_tree.links.new
     skycoord=nodes.new('ShaderNodeTexCoord')
     split=nodes.new('ShaderNodeSeparateXYZ')
@@ -426,14 +440,37 @@ def background():
     ramp=grad.color_ramp
     ramp.elements[0].color=(.47,.263,.231,1)
     ramp.elements[1].color=(.016,.044,.132,1)
-    ramp.elements.new(.26).color=(.118,.139,.25,1)
-    ramp.elements.new(.59).color=(.043,.108,.239,1)
+    ramp.elements.new(.26).color=(.082,.103,.194,1)
+    ramp.elements.new(.59).color=(.021,.058,.142,1)
     link(elev.outputs[0],grad.inputs[0])
     path=nodes.new('ShaderNodeLightPath')
     mix=nodes.new('ShaderNodeMixRGB')
     link(path.outputs['Is Camera Ray'],mix.inputs[0])
-    mix.inputs[1].default_value=(.217,.305,.539,1)
-    link(grad.outputs[0],mix.inputs[2])
+    mix.inputs[1].default_value=(.049,.072,.152,1)
+    if day:
+        mix.inputs[1].default_value=(.51,.647,.875,1)
+        for stop,color in zip(ramp.elements,[(1.8,1.61,1.31),(.96,1.186,1.45),
+                                             (.272,.575,1.035),(.12,.291,.625)]):
+            stop.color=(*color,1)
+        cloud=nodes.new('ShaderNodeTexNoise')
+        cloud.location=(-989,-417)
+        cloud.inputs['Scale'].default_value=5.4
+        cloud.inputs['Detail'].default_value=6
+        link(skycoord.outputs['Normal'],cloud.inputs[0])
+        veil=nodes.new('ShaderNodeMapRange')
+        veil.location=(-734,-440)
+        veil.inputs['From Min'].default_value=.465
+        veil.inputs['From Max'].default_value=.671
+        veil.inputs['To Max'].default_value=.84
+        link(cloud.outputs[0],veil.inputs[0])
+        scatter=nodes.new('ShaderNodeMixRGB')
+        scatter.location=(-502,-244)
+        scatter.inputs[2].default_value=(1.46,1.48,1.51,1)
+        link(veil.outputs[0],scatter.inputs[0])
+        link(grad.outputs[0],scatter.inputs[1])
+        link(scatter.outputs[0],mix.inputs[2])
+    else:
+        link(grad.outputs[0],mix.inputs[2])
     link(mix.outputs[0],nodes.get('Background').inputs[0])
     for i,n in enumerate([skycoord,split,elev,grad,path,mix]):
         n.location=(-1360+i*200,260 if n==path else 0)
@@ -483,8 +520,12 @@ def street(sec):
             box(soot,xx,142,zz/2,13.66,17,zz)
             box(slate,xx,142,zz+1,14.21,18,2.1)
             box(brick,xx+3.1,142,zz+1.37,1.47,1.58,4.6)
-    light('Twilight | softbox',(-21,66,37),(.72,.804,1),1050,25,(2,95,14))
-    light('Snow bounce',(34,71,20),(.49,.64,1),390,15,(15,97,14))
+    if not day:
+        light('Moon | rake',(-42,69,39),(.4,.604,1),1420,4.1,(4,95,12),radians(61))
+        light('Moon | roof edge',(36,109,34),(.417,.651,1),910,3.8,(-6,91,17),radians(65))
+        light('Snow bounce',(31,70,8),(.458,.602,1),144,16,(15,97,14))
+    else:
+        light('Winter bounce',(19,71,5),(1,.9,.735),1030,19,(0,96,11),radians(117))
     for k in range(240):
         # A sparse flurry between the houses and the square.
         yy=rng.uniform(53,98)
@@ -494,11 +535,26 @@ def street(sec):
         disc(frost,xx,yy,zz,r,.01,6)
     for k in range(130):
         disc(star,rng.uniform(-93,93),168,rng.uniform(34,68),rng.uniform(.019,.077),.015,6)
-    return finish()
+    street_group=finish()
+    if day:
+        # Generate the same samples in both cues so all geometry stays registered.
+        for ob in street_group.objects:
+            if ob.type=='MESH' and ob.data.materials[0] in (frost,star):
+                ob.hide_render=True
+                ob.hide_viewport=True
+    return street_group
 
 
+parts.contact_shadows([brick,buff,ash,soot,dress,timber,stone,*tiles],2.35,.75)
 streets=[street(s) for s in 'ABCDEF']
 parts.group=land
+if day:
+    sun=bpy.data.lights.new('Low winter sun','SUN')
+    sun.color=(1,.787,.56)
+    sun.energy=5.1
+    sun.angle=radians(1.65)
+    key=put(sun,sun.name,(-63,-39,38))
+    key.rotation_euler=Vector((.75,.53,-.57)).to_track_quat('-Z','Y').to_euler()
 for i,c in enumerate(streets):
     instance(c,theta=radians(-120-60*i)).scale.z=.90
 # Only the cutaway views include the deck and ground under the audience.
@@ -632,7 +688,9 @@ elif '--views' in sys.argv:
     for sc in studies:
         render(sc,ROOT/'.local'/(sc.name+'.png'),40,5)
 elif '--test' in sys.argv:
-    render(scenes[4], ROOT/'.local'/'study.png',65,8)
+    render(scenes[4], ROOT/'.local'/('day.png' if day else 'study.png'),65,8)
+    if day:
+        render(scenes[1], ROOT/'.local'/'day_reverse.png',65,8)
 else:
     if '--reuse' not in sys.argv:
         for sc in scenes:
@@ -684,7 +742,7 @@ else:
         if area.type=='VIEW_3D':
             area.spaces.active.shading.color_type='TEXTURE'
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'London_Square.blend'),compress=True,relative_remap=False)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('London_Day.blend' if day else 'London_Square.blend')),compress=True,relative_remap=False)
     gpu()
     for sc in studies:
         render(sc,OUT/(sc.name+'.png'),samples=20)

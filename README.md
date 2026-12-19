@@ -11,15 +11,28 @@ cuts are provisional. Click any image for the full-size render.
 
 ## London square
 
-![Smoke above the gables and firelit diamond panes on section E](Christmas_Carol/London/full/E.png)
+The same eighteen cottages surround the stage by day and at dusk. Both views
+use the same geometry and camera. The gable casts a diagonal shadow across
+the tiled roof. At dusk the gas lamps pick out the porches and the rims of
+the bay windows. There are no signs or lettering on the cottages.
 
-Eighteen rustic cottages surround the stage at winter dusk. Look for the
-projecting bays, steep clay roofs and paired chimney pots. The smoke and
-falling snow are stills. There are no shop signs.
+### Winter daylight
 
-![The London projections seen from the audience](Christmas_Carol/London/Audience.png)
+![Low winter sun on the London cottages, section E](Christmas_Carol/London/Day/full/E.png)
 
-[Street view](Christmas_Carol/London/Set_street.png) · [Across the square](Christmas_Carol/London/Set_inside.png) · [Overhead](Christmas_Carol/London/Set_overview.png) · [All six screens](Christmas_Carol/London/Six_projections.png) · [Blender file](Christmas_Carol/London/London_Square.blend) · [Scene notes and exports](Christmas_Carol/London/README.md)
+[Across the square](Christmas_Carol/London/Day/Set_inside.png) · [Street view](Christmas_Carol/London/Day/Set_street.png) · [All six screens](Christmas_Carol/London/Day/Six_projections.png) · [Blender file](Christmas_Carol/London/Day/London_Day.blend)
+
+### Gaslit dusk
+
+![Amber windows and chimney smoke, section E](Christmas_Carol/London/full/E.png)
+
+[Across the square](Christmas_Carol/London/Set_inside.png) · [Street view](Christmas_Carol/London/Set_street.png) · [All six screens](Christmas_Carol/London/Six_projections.png) · [Blender file](Christmas_Carol/London/London_Square.blend)
+
+| Day from the audience | Dusk from the same seat |
+| --- | --- |
+| [![Day](Christmas_Carol/London/Day/Audience.png)](Christmas_Carol/London/Day/Audience.png) | [![Dusk](Christmas_Carol/London/Audience.png)](Christmas_Carol/London/Audience.png) |
+
+[London exports and scene notes](Christmas_Carol/London/README.md) · [Compare the original and revised lighting](Christmas_Carol/Lighting/README.md)
 
 ## The mausoleum
 

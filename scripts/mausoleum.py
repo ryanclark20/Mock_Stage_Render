@@ -151,7 +151,7 @@ void = material("Deep recess",(.009,.009,.009))
 bronze = material("Oxidised iron",(.065,.055,.044),.39,.7,True)
 gold = material("Corroded relief",(.196,.166,.125),.27,.81,True)
 iron = material("Lead came",(.03,.032,.032),.48,.63)
-glass = material("Dusty glazing",(.72,.719,.701),glow=.68,texture=True)
+glass = material("Dusty glazing",(.72,.719,.701),glow=.84,texture=True)
 fire = material("Remnant flame",(1,.52,.18),glow=26)
 ember = material("Clock | tarnished dial",(.72,.629,.429),glow=.9,texture=True)
 wax = material("Spent wax",(.33,.305,.247),texture=True)
@@ -283,7 +283,7 @@ for s in [-1,1]:
     box(gray,x,-.42,23.68,1.48,.27,8.45,.04)
     box(stone,x,-.63,23.68,.2,.2,4.32,.023)
     box(stone,x,-.63,24.64,1.26,.2,.2,.023)
-light("Winter daylight",(0,-1.17,24.3),(1,1,1),82,3.1,(0,-13,17.8))
+light("Winter daylight",(-1.55,-.321,26.4),(1,.993,.964),261,1.22,(3.4,-12,17.1),radians(88))
 window = finish()
 
 chalk=material("Carved lettering",(.62,.57,.49),rough=.87,texture=True)
@@ -358,12 +358,14 @@ for i in range(-2,2):
     box(gray,x,57.7,24.85,2.26,1.15,4.95)
     box(dark,x,57.05,24.82,1.38,.24,3.99,.055)
 
-    light("Reflected light",(x-1.84,54.44,15.36),(1,1,1),6,.8,(x,56.55,21.3))
+    light("Reflected light",(x-1.84,54.44,15.36),(1,1,1),2.4,.8,(x,56.55,21.3))
 for j in (-1,1):
-    light("Raking light",(j*15.8,53.5,25.65),(1,1,1),56 if j<0 else 32,2.5,(j*9,57,20))
+    light("Clerestory | rake",(j*13-10.7,48.7,29.9),(1,.982,.945),107 if j<0 else 63,
+          1.12,(j*13,56,19.8),radians(74))
     light("Crypt candle",(j*13,59,12.3),(1,1,1),2,.45)
-light("Cornice light",(-4.9,53.36,19.4),(1,1,1),35,2.9,(0,57,23.5))
-light("Lower fill",(0,48,10),(1,1,1),36,6,(0,57,15))
+light("Clerestory | center",(-13.6,48.5,29.6),(1,.982,.945),148,1.35,(0,57,19.3),radians(68))
+light("Edge | upper molding",(14,53,23.7),(1,1,1),17,1.6,(6,57,23.4),radians(86))
+light("Lower fill",(0,48,10),(1,1,1),19,8,(0,57,15))
 # Hexagonal returns, corner pilasters and connected gallery floor.
 for z,h,d in [(30.42,.5,2.01),(31.18,.8,2.36),(32.1,.92,3.04)]:
     box(stone,0,68,z,79.2,d,h,.06)
@@ -393,7 +395,7 @@ def candles(x,y,z,n):
         else:
             cyl(void,a,b,z+h,.016,.064,7)
     if z==21.59 and x<0:
-        light("Last vigil",(x,y-.24,z+.55),(1,.38,.13),4.2,.31)
+        light("Last vigil",(x,y-.24,z+.55),(1,.397,.113),22,.17)
 
 
 def chain(x,y,z,w,sag):
@@ -478,7 +480,7 @@ def centerpiece(sec):
             line(gold,[(-w/2,58.69,20.12-h/2),(w/2,58.69,20.12-h/2),
                        (w/2,58.69,20.12+h/2),(-w/2,58.69,20.12+h/2)],.026,6,True)
         letters("JACOB  MARLEY" if sec=="E" else "TEMPUS  FUGIT",0,58.685,20.11,.609,chalk)
-        light("Inscription",(0,56.31,20.95),(1,1,1),8,2.5,(0,59,19.85))
+        light("Inscription",(-2.32,56.31,21.95),(1,1,1),9.5,1.1,(0,59,19.85))
         for side in (-1,1):
             candles(side*2.57,59.36,21.59,4)
         if sec=="E":
@@ -543,6 +545,7 @@ def centerpiece(sec):
     return finish()
 
 
+parts.contact_shadows([stone,ivory,gray,dark,bronze,gold],1.36,.67)
 features = {s:centerpiece(s) for s in "ABCDEF"}
 parts.group = land
 for i,sec in enumerate("ABCDEF"):
@@ -575,9 +578,9 @@ for r,z in [(21.38,-1.05),(20.63,-.56),(19.88,-.14)]:
 for j in range(6):
     angle=TAU*j/6+pi/6
     v=Vector((cos(angle),sin(angle),0))
-    light("Gallery bounce",v*37+Vector((0,0,18)),(1,.99,.96),91,16,
+    light("Gallery bounce",v*37+Vector((0,0,18)),(1,.99,.96),45,16,
           v*57+Vector((0,0,7)))
-    light("Soft spill",v*45+Vector((0,0,39)),(1,1,1),87,17,
+    light("Soft spill",v*45+Vector((0,0,39)),(1,1,1),41,17,
           v*58+Vector((0,0,23)))
 light("Stage pool",(-8,-3,40),(1,.97,.89),245,23,(0,0,0))
 light("Skylight",(0,-32,96),(1,1,1),640,57,(0,0,0))
@@ -640,7 +643,7 @@ if '--views' in sys.argv:
     for sc in studies:
         render(sc,ROOT/'.local'/(sc.name+'.png'),40,5)
 elif '--test' in sys.argv:
-    render(scenes[4], ROOT/'.local'/'study.png',65,8)
+    render(scenes[4], ROOT/'.local'/'study_crypt.png',65,8)
 else:
     if '--reuse' not in sys.argv:
         for sc in scenes:
