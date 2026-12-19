@@ -1,9 +1,12 @@
 """Render six labeled projection surfaces together using the exported masked files."""
 from pathlib import Path
 import bpy
+import sys
 from math import pi
 
 base=Path(__file__).resolve().parents[1]/"Christmas_Carol"
+if '--london' in sys.argv:
+    base=base/'London'
 if not bpy.app.background or bpy.data.filepath:
     raise RuntimeError("Use a fresh background Blender process")
 bpy.ops.wm.read_factory_settings(use_empty=True)

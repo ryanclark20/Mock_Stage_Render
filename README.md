@@ -7,6 +7,20 @@ mock theater. The set views show the modeled scenery around the stage with
 the seats and projection equipment hidden. Screen size, placement and corner
 cuts are provisional. Click any image for the full-size render.
 
+[London square](#london-square) · [The mausoleum](#the-mausoleum) · [Theater model](#theater-model)
+
+## London square
+
+![Smoke above the gables and firelit diamond panes on section E](Christmas_Carol/London/full/E.png)
+
+Eighteen rustic cottages surround the stage at winter dusk. Look for the
+projecting bays, steep clay roofs and paired chimney pots. The smoke and
+falling snow are stills. There are no shop signs.
+
+![The London projections seen from the audience](Christmas_Carol/London/Audience.png)
+
+[Street view](Christmas_Carol/London/Set_street.png) · [Across the square](Christmas_Carol/London/Set_inside.png) · [Overhead](Christmas_Carol/London/Set_overview.png) · [All six screens](Christmas_Carol/London/Six_projections.png) · [Blender file](Christmas_Carol/London/London_Square.blend) · [Scene notes and exports](Christmas_Carol/London/README.md)
+
 ## The mausoleum
 
 ![A view across the balcony to Marley's monument](Christmas_Carol/full/E.png)
