@@ -11,14 +11,18 @@ cuts are provisional. Click any image for the full-size render.
 
 ## London square
 
-The same eighteen cottages surround the stage by day and at dusk. Both views
-use the same geometry and camera. The gable casts a diagonal shadow across
-the tiled roof. At dusk the gas lamps pick out the porches and the rims of
-the bay windows. There are no signs or lettering on the cottages.
+Follow the wet road uphill from the gas lamps to the clock tower. On the
+other screens the road narrows into an alley, passes under a coach arch,
+or bends past a striped market stall. A single street plan drives both
+lighting cues. There are no signs or lettering on the buildings.
+
+Open [the comparison viewer](Christmas_Carol/London/review.html) from a
+local checkout to slide between daylight and dusk or inspect scene depth.
+For review on GitHub, use the images and links below.
 
 ### Winter daylight
 
-![Low winter sun on the London cottages, section E](Christmas_Carol/London/Day/full/E.png)
+![Winter daylight on the high street, section E](Christmas_Carol/London/Day/full/E.png)
 
 [Across the square](Christmas_Carol/London/Day/Set_inside.png) · [Street view](Christmas_Carol/London/Day/Set_street.png) · [All six screens](Christmas_Carol/London/Day/Six_projections.png) · [Blender file](Christmas_Carol/London/Day/London_Day.blend)
 
@@ -32,7 +36,7 @@ the bay windows. There are no signs or lettering on the cottages.
 | --- | --- |
 | [![Day](Christmas_Carol/London/Day/Audience.png)](Christmas_Carol/London/Day/Audience.png) | [![Dusk](Christmas_Carol/London/Audience.png)](Christmas_Carol/London/Audience.png) |
 
-[London exports and scene notes](Christmas_Carol/London/README.md) · [Compare the original and revised lighting](Christmas_Carol/Lighting/README.md)
+[London exports and scene notes](Christmas_Carol/London/README.md) · [Compare the layouts and lighting](Christmas_Carol/Lighting/README.md)
 
 ## The mausoleum
 

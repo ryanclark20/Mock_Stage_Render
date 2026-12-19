@@ -1,9 +1,14 @@
-# London square · winter daylight and gaslit dusk
+# London square · A Christmas Carol
 
-Eighteen brick cottages face the stage. Each has a cross gable, a projecting
-bay, an oak porch, diamond glazing and a pair of clay chimney pots. These
-two lighting cues use the same house positions, screen masks and camera.
-Neither cue includes shop lettering.
+The stage sits in a winter market square. The cottages give way to taller
+brick houses, timber-framed gables and an arch over the coach entrance.
+Follow the lettering on the comparison sheets to find each street. No
+letters appear on the buildings or in the playback files.
+
+**For local review**, open [review.html](review.html) in a browser with
+the London folder intact. Select a section, choose **Compare** and move
+the divider. Switch to **Depth** to check the distance to the facades.
+On GitHub, use the images and table below.
 
 ## Winter daylight
 
@@ -48,24 +53,56 @@ the comparison sheets identify the screens and are absent from the artwork.
 | E | [Full](Day/full/E.png) · [Masked](Day/masked/E.png) | [Full](full/E.png) · [Masked](masked/E.png) | Left cut |
 | F | [Full](Day/full/F.png) · [Masked](Day/masked/F.png) | [Full](full/F.png) · [Masked](masked/F.png) | Right cut |
 
-The virtual eye is 5 ft above the center of the stage. A vertical shift
-of −0.201 in the scenic cameras brings the porches into frame while keeping
-the chimney smoke visible. The masking pass uses the original calibration.
-Screen positions, corner profiles and playback mapping need a venue check.
-The smoke is modeled with procedural volumes. These are still images.
+## Streets and depth
 
-## Walk around the set
+| Section | Sightline | Depth map |
+| --- | --- | --- |
+| A | The croft, handcart and distant spire | [A](depth/A.png) |
+| B | Coach yard and passage through the arch | [B](depth/B.png) |
+| C | Orchard bend and fruit stall | [C](depth/C.png) |
+| D | Mill lane beside the brick row | [D](depth/D.png) |
+| E | High street rising to the clock tower | [E](depth/E.png) |
+| F | Market steps and the turning lane | [F](depth/F.png) |
 
-Open either file in Blender 5.3 and choose **Set_street**, **Set_inside** or
-**Set_overview** from the Scene menu. The three views include the stage,
-snow and paving. The outer silhouettes supply distant rooftops.
-**Panel A** through **Panel F** render the cottage scenery alone.
-**House** shows a snapshot of all six images on the theater screens.
+![Geometry depth in section E](depth/E.png)
 
-The cottages are grouped by street in instanced collections. Use the
-Outliner's Blender File view to find the original collections. The tile,
-brick and smoke materials are procedural. After manual edits, render the
-affected panels, replace their packed images in House and pack again.
+Each 16-bit grayscale PNG stores linear Cycles Z in full-frame coordinates.
+Black is zero, white is 250 ft or farther, including the sky. Multiply an
+unsigned sample by 250 / 65535 for feet. Read as data without a display
+transform. The images are single-sample geometry passes. They omit the smoke
+and participating air to keep the distances clean. They are for compositing
+and inspection, not projector calibration.
+
+The virtual eye remains at 5 ft above stage center. The artistic shift
+relative to each calibrated camera is −0.227 for A, C and E, −0.262 for B,
+−0.242 for D and −0.236 for F. Each shift is in horizontal sensor widths.
+The masking pass restores the physical camera calibration. Screen profiles
+and venue mapping are still provisional. These are still images.
+
+## Editing the set
+
+Open either Blender file and choose **Set_street**, **Set_inside** or
+**Set_overview** from the Scene menu to walk around the model. The overhead
+cutaway omits fog. The dark distant roofs are scenic silhouettes.
+**Panel A** through **Panel F** render one street each, with the other
+five plots omitted for performance. The panel compositor adds distance
+haze and lens glow. **House** uses the packed results on the six screens.
+After manual changes, render the affected panels and replace their packed
+screen images in House. Work on a copy to preserve hand edits.
+
+- [town_plan.py](../../scripts/town_plan.py) holds the road widths, offsets,
+  levels, lot positions and street furniture in feet. Each plot uses local
+  X across the screen and Y away from the stage. Vary the alignment of a
+  street first, then place the buildings along it. Keep the road open in
+  the camera view. Change both cues from this same plan.
+- [scenic_look.py](../../scripts/scenic_look.py) contains reusable brick,
+  tile, paving, window and depth shading. The surface height signals drive
+  bump normals. Modeled steps, curb stones, roof courses and near cobbles
+  cast real shadows. Material occlusion darkens joints and contact points.
+- [london.py](../../scripts/london.py) builds the geometry, places lights
+  and makes the atmospheric volume. For another set, adjust the density of
+  **Cold air** for scattering near the lights and **Distance haze** in the
+  compositor for distant contrast. Keep the depth range fixed between cues.
 
 ## Rebuild
 
@@ -84,4 +121,5 @@ Add `--test` to either london.py command to test E at dusk or E and B
 by day. Look under `.local` for the results. Use `--views` for the three
 small set previews. Use `--full-only` to render just the six full frames
 and `--reuse` to package the existing frames and render the masks and previews.
+Use `--survey` to check all six camera crops at reduced resolution.
 Regenerate the comparison sheet after changing any masks.

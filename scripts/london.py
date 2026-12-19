@@ -28,16 +28,17 @@ for sc in scenes:
     # Lower the framing to include first-floor windows as well as roof smoke.
     shift=next(d.driver for d in sc.camera.data.animation_data.drivers if d.data_path=='shift_y')
     calibration[sc.name]=shift.expression
-    shift.expression=f"({shift.expression})-.201"
+    crop={'B':.262,'D':.242,'F':.236}.get(sc.name[-1],.227)
+    shift.expression=f"({shift.expression})-{crop}"
     sc.cycles.max_bounces = 3
     sc.cycles.diffuse_bounces = 2
-    sc.cycles.samples = 16
+    sc.cycles.samples = 24
     sc.cycles.volume_step_rate=2
     sc.cycles.use_denoising = True
     sc.cycles.sample_clamp_indirect = 4
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
-    sc.view_settings.exposure = -.35
+    sc.view_settings.look = "AgX - High Contrast"
+    sc.view_settings.exposure = -.34
     sc.render.filepath = "//full/" + sc.name[-1] + ".png"
     sc.render.image_settings.color_mode = 'RGB'
     sc.render.image_settings.color_depth = '8'
@@ -67,44 +68,8 @@ def paint(name,rgb):
     return material(name,rgb,texture=True)
 
 
-def brickwork(name,col,tile=False):
-    m=paint(name,col)
-    nodes,link=m.node_tree.nodes,m.node_tree.links.new
-    bs=nodes.get('Principled BSDF')
-    b=nodes.new("ShaderNodeTexBrick")
-    b.location=(-650,680)
-    b.inputs['Color1'].default_value=(*col,1)
-    b.inputs['Color2'].default_value=(*(v*.48 for v in col),1)
-    b.inputs['Mortar'].default_value=(.077,.042,.033,1) if tile else (.33,.285,.232,1)
-    b.inputs['Scale'].default_value=1.0
-    b.inputs['Mortar Size'].default_value=.022
-    b.inputs['Mortar Smooth'].default_value=.7
-    b.inputs['Brick Width'].default_value=.82
-    b.inputs['Row Height'].default_value=.352 if tile else .295
-    sep=nodes.new("ShaderNodeSeparateXYZ")
-    link(nodes.get("Texture Coordinate").outputs['Object'],sep.inputs[0])
-    comb=nodes.new("ShaderNodeCombineXYZ")
-    sep.location=(-1080,600)
-    comb.location=(-880,600)
-    for i,j in enumerate([0,2,1]):
-        link(sep.outputs[j],comb.inputs[i])
-    link(comb.outputs[0],b.inputs[0])
-    mix=nodes.new('ShaderNodeMixRGB')
-    mix.blend_type='MULTIPLY'
-    mix.location=(-260,430)
-    mix.inputs[0].default_value=.86
-    link(b.outputs[0],mix.inputs[1])
-    link(nodes.get('Noise Texture').outputs[0],mix.inputs[2])
-    link(mix.outputs[0],bs.inputs[0])
-    bump=nodes.new('ShaderNodeBump')
-    bump.location=(-190,-420)
-    bump.invert=True
-    bump.inputs['Distance'].default_value=.016
-    bump.inputs['Strength'].default_value=.6
-    link(b.outputs['Fac'],bump.inputs['Height'])
-    link(nodes.get('Bump').outputs[0],bump.inputs['Normal'])
-    link(bump.outputs[0],bs.inputs['Normal'])
-    return m
+from scenic_look import masonry as brickwork, weather, window_light, pane_uvs
+from town_plan import STREETS, LAMPS, TREES, grade, route
 
 
 brick=brickwork('Fired clay',(.42,.136,.062))
@@ -137,9 +102,8 @@ if day:
     # The glass picks up the surroundings once the gas mantles are off.
     flame=material('Lantern glass',(.201,.24,.272),metal=.39,rough=.21)
     window_mats=[material('Winter reflection',c,metal=.32,rough=.18,texture=True)
-                 for c in [(.178,.223,.24),(.084,.12,.16),(.118,.121,.104),(.039,.05,.065)]]
-star=material('Winter stars',(.7,.815,1),glow=3)
-frost=material('Distant flakes',(.643,.765,.91),glow=1.34)
+                 for c in [(.178,.223,.24),(.054,.084,.119),(.118,.121,.104),(.039,.05,.065)]]
+window_light(window_mats)
 
 # Mesh volumes taper at the mouth and disperse in a common world-space wind.
 def vapor():
@@ -301,10 +265,9 @@ def gaslight(x,y,z):
             ball(berry,x+.82*cos(a),y-.54,z-1.68+.82*sin(a),.089)
     if day:
         return
-    if y>60:
-        light('Lamplight | amber pool',(x,y+1,z+.44),(1,.387,.092),146,1.65,
+    light('Lamplight | amber pool',(x,y+1,z+.44),(1,.387,.092),146,1.65,
               (x*.72,y+22,6.25),radians(64))
-    light('Gaslight',(x+.62,y+.62,z+.51),(1,.416,.131),355,.61)
+    light('Gaslight',(x+.62,y+.62,z+.51),(1,.416,.131),258,.59)
 
 
 def stack(x,y,base,h,wind,mat):
@@ -364,11 +327,9 @@ def bay(x,y,wall,w,lit):
 
 
 palettes=[(buff,pine),(brick,navy),(ash,claret),(soot,pine),(buff,claret),(ash,navy)]
-def cottage(sec,i,x,y,wind):
-    idx='ABCDEF'.index(sec)
-    wall,trim=palettes[(idx+i*5+4)%len(palettes)]
-    side=1 if (i+idx)%2 else -1
-    w=rng.uniform(27.9,31.46)
+def cottage(x,y,wind,wall,trim,w,side):
+    idx=palettes.index((wall,trim))
+    i=side
     z=rng.uniform(10.27,12.51)
     rise=rng.uniform(7.13,8.38)
     box(wall,x,y+8,z/2-.63,w,16,z+1.32,.035)
@@ -382,6 +343,7 @@ def cottage(sec,i,x,y,wind):
             box(iron,p,y-.29,t,.339,.28,.16)
         verts=[(x+s*w/2,yy,zz) for yy,zz in [(y,z-.28),(y+16,z-.28),(y+8,z+rise-.47)]]
         add(wall,verts,[(0,1,2) if s==1 else (2,1,0)])
+        return_windows(x+s*w/2,z,s)
     # A deep cross wing, an asymmetric entrance and a smaller parlour.
     wing=x+side*(w/2-6.43)
     wy=y-rng.uniform(2.45,4.33)
@@ -406,24 +368,174 @@ def cottage(sec,i,x,y,wind):
         leaded(parlour,y-.11,b+1.12,2.54,2.26,rng.choice([1,2,3]),2)
     stack(x-side*rng.uniform(3.22,6.91),y+rng.uniform(3.35,5.03),z-.25,
           rise+rng.uniform(1.66,2.84),wind,brick if wall!=brick else buff)
+
+
+redstone=paint('Rubbed brick',(.34,.145,.07))
+plaster=paint('Lime and horsehair',(.628,.517,.399))
+linen=paint('Sailcloth',(.67,.57,.39))
+clockface=material('Opal clock face',(.93,.638,.291),glow=.4 if day else 3)
+cobble=brickwork('Wet granite paving',(.19,.178,.157),paving=True)
+
+
+setts=[material('Wet sett',col,rough=r,texture=True) for col,r in
+       [((.088,.081,.076),.219),((.13,.128,.124),.32),((.068,.069,.072),.188),
+        ((.109,.11,.112),.26),((.137,.112,.09),.27)]]
+for m in setts:
+    m.node_tree.nodes.get('Bump').inputs['Distance'].default_value=.009
+
+
+def casement(x,z,w,h,lit,y=0):
+    # Deep reveals, individual panes, a projecting wet sill and gauged brick lintel.
+    box(timber,x,y-.071,z,w+.42,.29,h+.47,.043)
+    box(window_mats[lit],x,y-.243,z,w,.098,h)
+    for side in (-1,1):
+        box(dress,x+side*(w/2+.159),y-.198,z,.19,.21,h+.33,.031)
+        for level in (0,h/2):
+            box(timber,x,y-.339,z+level*side,w+.12,.133,.094 if level else .152)
+        box(timber,x+side*w/6,y-.325,z,.055,.078,h)
+        box(timber,x,y-.327,z+side*h/4,w,.086,.059)
+    box(dress,x,y-.37,z-h/2-.196,w+.69,.73,.284,.037)
+    box(snow,x,y-.518,z-h/2-.036,w+.59,.41,.085,.024)
+    for j in range(-4,5):
+        xx=x+j*(w+.55)/9
+        box(dress if not j else redstone,xx,y-.164,z+h/2+.37-.142*(j/4)**2,
+            (w+.52)/9,.37,.61 if not j else .51,.015)
+    if lit!=3 and not day:
+        light('Parlour',(x,y-.99,z-.71),(1,.32,.066),13,.79)
+
+
+def return_windows(x,z,side):
+    for y in (4.21,11.73):
+        for h in [5,13.61] if z>16 else [5]:
+            box(timber,x,y,h,.26,2.84,4.77)
+            box(window_mats[rng.choice([2,3,3])],x+.16*side,y,h,.067,2.45,4.33)
+            box(dress,x+.23*side,y,h-2.34,.68,3.39,.28,.023)
+            for i in (-1,0,1):
+                box(timber,x+.22*side,y+i*.76,h,.067,.071,4.33)
+                box(timber,x+.22*side,y,h+i*1.08,.068,2.48,.071)
+
+
+def townhouse(kind,w,wall,trim,wind):
+    gable=kind=='gable'
+    eaves=rng.uniform(12.35,13.31) if gable else rng.uniform(15.25,17.87)
+    rise=rng.uniform(6.61,8.1) if gable else rng.uniform(4.71,6.22)
+    half=w/2
+    box(wall,0,8,(eaves-3)/2,w,16,eaves+3,.032)
+    box(soot,0,-.185,-.9,w,.53,3.45)
+    box(dress,0,-.26,.95,w,.62,.31,.04)
     for s in (-1,1):
-        for j in range(3):
-            xx=x+s*(11+j)
-            ball(wreath,xx,y-4.26,1,rng.uniform(.77,1.46))
-            ball(snow,xx,y-4.26,1.64,.64)
-        # Keep an open path to the door between low garden railings.
-        post=x-.94*side+3.24*s
-        fy=y-10.63
-        run=w/2-3.24
-        for xx in [post,post+s*run]:
-            box(wall,xx,fy,1.68,.96,.94,3.41,.028)
-            box(dress,xx,fy,3.41,1.17,1.17,.26,.043)
-            box(snow,xx,fy,3.59,1.12,1.11,.16,.052)
-        for zz in [.53,2.57]:
-            box(iron,post+s*run*.5,fy,zz,run,.089,.109)
-        for j in range(1,18):
-            xx=post+s*run*j/18
-            lathe(iron,xx,fy,0,[(0,.045),(2.82,.045),(2.94,.124),(3.27,.008)],6)
+        return_windows(s*half,eaves,s)
+        x=s*(half-.39)
+        cyl(iron,x,-.47,0,.124,eaves-.24,9)
+        for k in range(2,round(eaves),4):
+            box(iron,x,-.43,k,.448,.189,.124)
+    if gable:
+        # Jettied upper storey, lime infill and pegged dark braces.
+        box(plaster,0,-.55,10.45,w+.38,1.38,5.12)
+        prism(plaster,[(-half-.16,12.74),(half+.16,12.74),(0,eaves+rise)],7.38,17.33)
+        roof(0,7.14,eaves-.08,w+1.77,18.54,rise+.58,True)
+        for h in (7.97,8.44,12.74,16.67):
+            box(timber,0,-1.29,h,w+.5 if h<15 else w*.53,.39,.275,.025)
+        for j in range(-5,6):
+            x=j*(w-.19)/10
+            top=eaves+rise-.4-rise*abs(x)/half
+            box(timber,x,-1.315,(top+8.3)/2,.224,.315,top-8.3)
+            box(timber,x,-.738,7.71,.285,1.53,.47,.033)
+        for side in (-1,1):
+            for l,r in [(0,half*.48),(half*.5,half*.986)]:
+                line(timber,[(side*l,-1.48,12.91),(side*r,-1.48,16.27 if not l else 8.43)],.162)
+            leaded(side*w*.23,-1.42,10.58,3.41,3.47,rng.choice([0,2,3]),2)
+        leaded(0,-1.42,15.31,2.28,2.54,2,2)
+    else:
+        roof(0,8,eaves,w+1,17.84,rise)
+        for side in (-1,1):
+            a=side*half
+            add(wall,[(a,0,eaves-.23),(a,16,eaves-.23),(a,8,eaves+rise)],
+                [(0,1,2) if side>0 else (2,1,0)])
+        for z,d,h in [(8.84,.4,.32),(eaves-.44,.72,.21),(eaves-.17,1,.286)]:
+            box(dress,0,-.17,z,w+.17,d,h,.033)
+        for k in range(round(w)):
+            box(timber,k-(round(w)-1)/2,-.37,eaves-.78,.32,.42,.43,.015)
+        front=[-w*.30,0,w*.30] if w>19 else [-w*.23,w*.23]
+        for x in front:
+            casement(x,12.52,3.07,4.68,rng.choice([0,1,2,3,3]))
+    door_x=0 if gable or w>20 else -w*.255
+    box(trim,door_x,-.22,3.54,3.58,.44,6.81,.036)
+    for s in (-1,1):
+        box(dress,door_x+1.9*s,-.32,3.56,.24,.58,6.87,.023)
+        for z in (1.81,4.68):
+            box(timber,door_x+s*.79,-.491,z,1.39,.14,2.33,.033)
+            box(trim,door_x+s*.79,-.58,z,1.15,.14,2.12,.033)
+    box(dress,door_x,-.33,7.12,4.61,1.09,.38,.046)
+    box(stone,door_x,-.76,.11,4.46,1.58,.33,.034)
+    ball(brass,door_x+1.31,-.69,3.51,.15)
+    for side in ([-1,1] if not door_x else [1]):
+        win=side*w*.288 if not door_x else w*.183
+        if gable:
+            leaded(win,0,4.05,4.08,4.55,rng.choice([0,0,1,3]),3)
+        else:
+            casement(win,4.33,4.05 if not door_x else w*.325,5.17,rng.choice([0,1,3]))
+    cx=(-.31 if gable else .32)*w
+    stack(cx,6.76,eaves-1.5,rise+2.71,wind,soot if wall==brick else brick)
+
+
+def passage(w):
+    # The coach entrance is hollow from front to back.
+    radius=5.14
+    for s in (-1,1):
+        box(soot,s*(radius+w/2)/2,7,2.13,w/2-radius,14,10.26)
+    for i in range(26):
+        pts=[(radius*cos(k*pi/26),7.25+radius*sin(k*pi/26)) for k in (i+1,i)]
+        prism(soot,pts+[(pts[1][0],13),(pts[0][0],13)],7,14)
+    arch(dress,0,-.13,7.25,radius,radius,.94,.83,17,.019)
+    for s in (-1,1):
+        for j in range(8):
+            box(dress,s*5.62,-.18,.453+j*.906,1,.81,.881,.029)
+    box(buff,0,7,15.83,w,14,5.7)
+    for x in (-3.41,3.41):
+        casement(x,15.87,2.68,3.34,2)
+    roof(0,7,18.65,w+.8,16,4.86)
+    for s in (-1,1):
+        box(soot,s*7.86,7.42,6.41,1.99,12.54,16.22)
+        box(dress,s*7.86,7.42,14.62,2.09,12.67,.31)
+    if not day:
+        light('Passage lamp',(2.7,4.3,8),(1,.39,.104),75,.48)
+
+
+def landmark(kind,w):
+    clock=kind=='clock'
+    box(soot,0,7,11,w,14,30)
+    for x in (-w*.32,0,w*.32):
+        casement(x,13,2.42,7.73,3)
+    for z in (4,20,21,25.5,26.3):
+        box(dress,0,7,z,w+.8,15,.51,.056)
+    box(ash,0,7,30,w*.86,13,9)
+    for x in (-1,1):
+        for y in (1,13):
+            box(dress,x*(w*.43-.41),y,29.86,1.23,1.6,10.1,.072)
+            lathe(slate,x*(w*.43-.41),y,35,[(0,.89),(3.44,.036)],6)
+    for z in (34.31,34.95):
+        box(dress,0,7,z,w*.93,14.3,.5,.06)
+    if clock:
+        # Compensate the facade scale to keep the dial round.
+        for mat,y,r in [(iron,.15,3.11),(clockface,-.15,2.82)]:
+            prism(mat,[(r*cos(k*TAU/64),30.41+r*sin(k*TAU/64)/.751) for k in range(64)],y,.28)
+        ring(brass,0,-.32,30.41,2.89,3.85,.119)
+        for j in range(12):
+            a=j*pi/6
+            line(iron,[(r*sin(a),-.382,30.41+r*cos(a)/.751) for r in (2.15,2.65)],.122)
+        for a,r in [(-1.23,1.63),(.91,2.35)]:
+            line(iron,[(0,-.5,30.41),(r*sin(a),-.5,30.41+r*cos(a)/.751)],.149)
+        ball(brass,0,-.56,30.41,.289)
+    else:
+        for j in (-1,0,1):
+            box(timber,j*2.97,.33,30.46,2.25,.54,6.32)
+            for k in range(9):
+                box(slate,j*2.97,.04,27.93+k*.63,2.2,.35,.24)
+    h=42.38 if clock else 48
+    lathe(slate,0,7,35,[(0,w*.571),(2,w*.48),(h-35,.23)],8)
+    lathe(brass,0,7,h,[(0,.33),(3,.071)],8)
+    ball(brass,0,7,h+.4,.6)
 
 
 def background():
@@ -440,16 +552,16 @@ def background():
     ramp=grad.color_ramp
     ramp.elements[0].color=(.47,.263,.231,1)
     ramp.elements[1].color=(.016,.044,.132,1)
-    ramp.elements.new(.26).color=(.082,.103,.194,1)
-    ramp.elements.new(.59).color=(.021,.058,.142,1)
+    ramp.elements.new(.26).color=(.136,.157,.234,1)
+    ramp.elements.new(.59).color=(.038,.065,.146,1)
     link(elev.outputs[0],grad.inputs[0])
     path=nodes.new('ShaderNodeLightPath')
     mix=nodes.new('ShaderNodeMixRGB')
     link(path.outputs['Is Camera Ray'],mix.inputs[0])
-    mix.inputs[1].default_value=(.049,.072,.152,1)
+    mix.inputs[1].default_value=(.019,.031,.071,1)
     if day:
-        mix.inputs[1].default_value=(.51,.647,.875,1)
-        for stop,color in zip(ramp.elements,[(1.8,1.61,1.31),(.96,1.186,1.45),
+        mix.inputs[1].default_value=(.309,.404,.621,1)
+        for stop,color in zip(ramp.elements,[(1.8,1.61,1.31),(.888,1.125,1.58),
                                              (.272,.575,1.035),(.12,.291,.625)]):
             stop.color=(*color,1)
         cloud=nodes.new('ShaderNodeTexNoise')
@@ -502,131 +614,346 @@ def tree(x,y,h):
         split(x,y,h*.327,angle,h*rng.uniform(.24,.37),.18,4)
 
 
-def street(sec):
-    idx='ABCDEF'.index(sec)
-    start(sec+'  |  Cottages')
-    a=radians(-120-60*idx)
-    wind=(cos(a-.17),-sin(a-.17))
-    for i in range(-1,2):
-        x=i*34.52
-        y=99+rng.uniform(-2.88,2.88)
-        cottage(sec,i,x,y,wind)
-    for s in [-1,1]:
-        gaslight(s*(11.92+idx%3*1.82),72,10.71)
-        tree(s*30.9,86,rng.uniform(19,27))
+def roadbed(sec):
+    # The plaza and its roads share a terrain surface. Curbs meet raised snowy verges.
+    def cross(y):
+        half=y/sqrt(3)
+        x,w=route(sec,y)
+        left=max(-half+2,min(half-w-2,x-w/2))
+        right=left+w
+        return [-half,left-1,left-.15,left,right,right+.15,right+1,half]
+    for i in range(76):
+        y1,y2=60+i*2.35,60+(i+1)*2.35
+        first,second=cross(y1),cross(y2)
+        for j,mat in enumerate([snow,stone,iron,cobble,iron,stone,snow]):
+            offset=[.36,.46,.074,.11,.074,.46,.36][j]
+            pts=[(x,y,grade(sec,x,y)+offset) for x,y in
+                 [(first[j],y1),(first[j+1],y1),(second[j+1],y2),(second[j],y2)]]
+            if j in [1,5]:
+                add(mat,[(x,y,z-.46) for x,y,z in pts]+pts,
+                    [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],.046)
+            else:
+                add(mat,pts,[(0,1,2,3)])
+    # Individually pitched granite setts near the mouth catch moving highlights.
+    stones=random.Random(9876+ord(sec))
+    for i in range(99):
+        y=60+i*.64
+        for j in range(-14,15):
+            left=(j-.5*(i%2))*1.137
+            pts=[]
+            for u,v in [(0,0),(1,0),(1,1),(0,1)]:
+                yy=y+.012+v*.615
+                center,width=route(sec,yy)
+                center=max(-yy/sqrt(3)+2+width/2,min(yy/sqrt(3)-2-width/2,center))
+                xx=center+max(-width/2+.018,min(width/2-.018,left+.013+u*1.11))
+                pts.append((xx,yy,grade(sec,xx,yy)+.142+stones.uniform(-.009,.018)))
+            if min(pts[1][0]-pts[0][0],pts[2][0]-pts[3][0])>.19:
+                mat=stones.choice(setts)
+                add(mat,[(x,y,z-.133) for x,y,z in pts]+pts,[(0,3,2,1),(4,5,6,7),
+                    (0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],.028)
+    # Flagged apron where the road spills into the square.
+    for i in range(24):
+        pts=[(x,y,grade(sec,x,y)+v)
+             for y,v in [(60,.109),(52,.106)] for x in
+             [(i/12-1)*y/sqrt(3),((i+1)/12-1)*y/sqrt(3)]]
+        add(cobble,pts,[(0,2,3,1)])
+
+
+def barrel(x,y,z):
+    lathe(timber,x,y,z,[(0,.866),(.6,.99),(1.51,1.04),(2.51,.98),(3.12,.862)],16)
+    for h,r in [(.24,.95),(.85,1.04),(2.36,1.04),(2.96,.94)]:
+        cyl(iron,x,y,z+h,r,.119,16)
+    cyl(snow,x,y,z+3.12,.836,.062,16)
+
+
+def handcart():
+    for x in (-2,2):
+        for j in range(12):
+            a=j*pi/6
+            line(timber,[(x,0,1.91),(x,1.73*cos(a),1.91+1.73*sin(a))],.075)
+        for r,mat in [(1.7,timber),(1.841,iron)]:
+            line(mat,[(x,r*cos(a*pi/22),1.91+r*sin(a*pi/22)) for a in range(44)],
+                 .12 if mat==timber else .066,6,True)
+        line(timber,[(x*.74,2.41,2.25),(x*.74,-7.2,1.36)],.142)
+        for j in range(4):
+            box(timber,x*.79,0,2.47+.417*j,.14,5.2,.37,.022)
+        box(snow,x*.79,0,3.96,.19,5.2,.12,.054)
+    box(timber,0,0,2.22,3.4,5.1,.23)
+    box(iron,0,0,1.9,4.74,.36,.36)
+    barrel(.26,.66,2.32)
+
+
+def market():
+    # A striped canvas awning, with crates of winter apples below.
+    for s in (-1,1):
+        for t in (-1,1):
+            box(timber,s*5.3,t*2.14,3.39,.218,.218,7.05)
+        for k in range(13):
+            x=-6.5+k
+            pts=[(x+j,s*d,8.7-d*.59+.12*sin(j*pi)) for j,d in [(0,0),(1,0),(1,3),(0,3)]]
+            add(claret if k%2 else linen,pts,[(0,1,2,3)])
+            box(claret if k%2 else linen,x+.5,s*3,6.65,1,.06,.61)
+    box(timber,0,0,1.56,10.95,4.25,3.26,.051)
+    for j in range(4):
+        x=-3.96+j*2.62
+        box(redstone,x,-.51,3.43,2.47,2.35,.46)
         for k in range(6):
-            xx=s*(10+k*13.37)
-            zz=rng.uniform(12,20)
-            box(soot,xx,142,zz/2,13.66,17,zz)
-            box(slate,xx,142,zz+1,14.21,18,2.1)
-            box(brick,xx+3.1,142,zz+1.37,1.47,1.58,4.6)
+            for p in range(5):
+                ball(berry if j%2 else brass,x+(k-2.5)*.39,-.54+(p-2)*.4,
+                     3.78+rng.random()*.18,.215)
     if not day:
-        light('Moon | rake',(-42,69,39),(.4,.604,1),1420,4.1,(4,95,12),radians(61))
-        light('Moon | roof edge',(36,109,34),(.417,.651,1),910,3.8,(-6,91,17),radians(65))
-        light('Snow bounce',(31,70,8),(.458,.602,1),144,16,(15,97,14))
+        light('Market stall',(0,-1,6.2),(1,.425,.127),68,.55)
+
+
+def street(sec):
+    label,_,_,lots=STREETS[sec]
+    a=radians(-120-60*'ABCDEF'.index(sec))
+    buildings=[]
+    for index,(kind,x,y,turn,w,palette) in enumerate(lots):
+        angle=radians(turn)
+        wall,trim=palettes[palette]
+        wind=(cos(a+angle-.17),-sin(a+angle-.17))
+        start(f'{sec}{index+1}  |  {kind}')
+        if kind=='cottage':
+            cottage(0,0,wind,wall,trim,w,-1 if sec in 'AEC' else 1)
+        elif kind in ('row','gable'):
+            townhouse(kind,w,wall,trim,wind)
+        elif kind=='arch':
+            passage(w)
+        else:
+            landmark(kind,w)
+        if kind not in ('arch','clock','spire'):
+            # Stepped stone footing, threshold and drain against the changing grade.
+            box(stone,0,6,-.98,w+.42,15.88,2.08,.065)
+            box(stone,0,-1.77,-.63,w+.42,2,1.45,.06)
+            if kind=='cottage':
+                box(stone,0,-5.24,-.53,w+1,5.5,1.27,.06)
+            for j in range(3):
+                box(stone,0,-(7.88 if kind=='cottage' else 2.86)-j*.52,
+                    -.92-j*.28,w-.22,.92,1.77,.051)
+        group=finish()
+        pane_uvs(group,window_mats)
+        buildings.append((group,x,y,grade(sec,x,y)+(.08 if kind=='arch' else .85),angle))
+    start(sec+'  |  '+label)
+    for group,x,y,z,angle in buildings:
+        instance(group,x,y,z,angle).scale.z=.833 if y<170 else .751
+    roadbed(sec)
+    for y,x,h in LAMPS[sec]:
+        instance(lamppost,x,y,grade(sec,x,y)+.16).scale.z=h/10
+    for x,y,h in TREES[sec]:
+        instance(elm,x,y,grade(sec,x,y),rng.uniform(-.46,.46)).scale.z=h/28
+    if sec in 'CF':
+        x,y=(-7,76) if sec=='C' else (0,79)
+        instance(stall,x,y,grade(sec,x,y)+.32,.23 if sec=='C' else -.29)
+    if sec in 'ADE':
+        x,y,rot={'A':(11,69,-.41),'D':(-12,77,.57),'E':(16,78,-.56)}[sec]
+        instance(cart,x,y,grade(sec,x,y)+.32,rot)
+    if sec in 'BEF':
+        x,y={'B':(-5,86),'E':(-14,113),'F':(27,83)}[sec]
+        for j in range(3):
+            barrel(x+j*2.23,y+sin(j*4),grade(sec,x,y)+.29)
+    # Winter runoff gathers at the curbs. A low parapet edges the sloping lanes.
+    for side,lo,hi in {'A':[(-1,77,91)],'B':[(1,85,99)],'C':[(1,84,96)],
+                       'D':[(-1,82,99)],'E':[(-1,81,90),(1,110,125)],
+                       'F':[(1,91,106)]}[sec]:
+        run=hi-lo
+        for i in range(run+1):
+            y=lo+i
+            x,w=route(sec,y)
+            x+=side*(w/2+2.1)
+            z=grade(sec,x,y)
+            if i in (0,run):
+                box(soot,x,y,z+1.61,1.48,1.43,3.22,.048)
+                box(dress,x,y,z+3.31,1.68,1.62,.25,.046)
+                box(snow,x,y,z+3.49,1.62,1.55,.164,.053)
+            else:
+                box(soot,x,y,z+.882,.959,1.12,1.76,.032)
+                box(dress,x,y,z+1.83,1.22,1.075,.21,.036)
+                box(snow,x,y,z+1.98,1.23,1.083,.129,.041)
+                lathe(iron,x,y,z,[(1.92,.055),(2.99,.055),(3.1,.104),(3.38,.01)],6)
+        path=[]
+        for i in range(run+1):
+            y=lo+i
+            x,w=route(sec,y)
+            x+=side*(w/2+2.1)
+            path.append((x,y,grade(sec,x,y)+2.82))
+        line(iron,path,.066)
+    # Roofs beyond the first two turns prevent an artificial flat horizon.
+    for k in range(-4,5):
+        xx=k*24+3.5
+        zz=rng.uniform(14,25)+grade(sec,xx,223)
+        box(soot,xx,228,zz/2,23.86,15,zz)
+        prism(slate,[(xx-12,zz-.25),(xx+12,zz-.25),(xx+4,zz+8)],228,16)
+        box(soot,xx-5,222,zz+3,2.69,2.47,10)
+    if not day:
+        light('Moon | grazing edge',(-59,76,49),(.398,.60,1),1390,2.8,(5,102,11),radians(54))
+        light('Moon | chimney rim',(49,133,38),(.49,.69,1),1640,3.5,(-11,94,16),radians(54))
+        light('Back lane',(-24,183,34),(.426,.621,1),930,4,(6,139,16),radians(64))
     else:
-        light('Winter bounce',(19,71,5),(1,.9,.735),1030,19,(0,96,11),radians(117))
-    for k in range(240):
-        # A sparse flurry between the houses and the square.
-        yy=rng.uniform(53,98)
-        xx=rng.uniform(-yy*.54,yy*.54)
-        zz=rng.uniform(.2,35)
-        r=rng.uniform(.018,.048)
-        disc(frost,xx,yy,zz,r,.01,6)
-    for k in range(130):
-        disc(star,rng.uniform(-93,93),168,rng.uniform(34,68),rng.uniform(.019,.077),.015,6)
-    street_group=finish()
-    if day:
-        # Generate the same samples in both cues so all geometry stays registered.
-        for ob in street_group.objects:
-            if ob.type=='MESH' and ob.data.materials[0] in (frost,star):
-                ob.hide_render=True
-                ob.hide_viewport=True
-    return street_group
+        light('Snow bounce',(26,77,7),(1,.849,.657),457,24,(3,102,12),radians(116))
+    return finish()
 
 
-parts.contact_shadows([brick,buff,ash,soot,dress,timber,stone,*tiles],2.35,.75)
+parts.contact_shadows([brick,buff,ash,soot,dress,timber,stone,plaster,redstone,*tiles],2.61,.89)
+parts.contact_shadows([cobble,snow,*setts],1.34,.71)
+start('London | hand cart')
+handcart()
+cart=finish()
+start('London | greengrocer')
+market()
+stall=finish()
+start('London | gas lantern')
+gaslight(0,0,10)
+lamppost=finish()
+start('London | winter elm')
+tree(0,0,28)
+elm=finish()
 streets=[street(s) for s in 'ABCDEF']
 parts.group=land
 if day:
     sun=bpy.data.lights.new('Low winter sun','SUN')
-    sun.color=(1,.787,.56)
-    sun.energy=5.1
-    sun.angle=radians(1.65)
+    sun.color=(1,.757,.484)
+    sun.energy=8.4
+    sun.angle=radians(.86)
     key=put(sun,sun.name,(-63,-39,38))
     key.rotation_euler=Vector((.75,.53,-.57)).to_track_quat('-Z','Y').to_euler()
 for i,c in enumerate(streets):
-    instance(c,theta=radians(-120-60*i)).scale.z=.90
-# Only the cutaway views include the deck and ground under the audience.
-study=start("Square | cobbles and snow")
+    # Keep the other five streets out of the panel BVH. The complete set
+    # still uses these same six collections in the three walkaround scenes.
+    zone=bpy.data.collections.new('Plot '+scenes[i].name[-1])
+    parts.group=zone
+    instance(c,theta=radians(-120-60*i))
+    land.children.link(zone)
+    scenes[i].collection.children.unlink(land)
+    scenes[i].collection.children.link(zone)
+    if day:
+        scenes[i].collection.objects.link(key)
+
+
+def air():
+    # A shallow participating medium scatters actual lamp and sunlight.
+    m=bpy.data.materials.new('Cold air | street mist')
+    nt=m.node_tree
+    nt.nodes.remove(nt.nodes.get('Principled BSDF'))
+    scatter=nt.nodes.new('ShaderNodeVolumeScatter')
+    scatter.inputs['Color'].default_value=(.758,.855,1,1)
+    scatter.inputs['Density'].default_value=.00245 if day else .0051
+    scatter.inputs['Anisotropy'].default_value=.38
+    nt.links.new(scatter.outputs[0],nt.nodes.get('Material Output').inputs['Volume'])
+    start('Town | suspended mist')
+    box(m,0,0,12,495,495,38)
+    fog=finish()
+    for ob in fog.objects:
+        ob.display_type='WIRE'
+    return fog
+
+
+fog=air()
+# The smoke volumes follow the local lot transforms but reside with the fog
+# so the geometric depth pass measures the surfaces behind them.
+for i,street_group in enumerate(streets):
+    a=radians(-120-60*i)
+    for lot in street_group.objects:
+        if lot.instance_type!='COLLECTION':
+            continue
+        for ob in list(lot.instance_collection.objects):
+            if not ob.name.startswith('Smoke |'):
+                continue
+            pos=lot.location + lot.rotation_euler.to_matrix() @ (lot.scale*ob.location)
+            ob.location=(pos.x*cos(a)-pos.y*sin(a),pos.x*sin(a)+pos.y*cos(a),pos.z)
+            ob.rotation_euler.z=a+lot.rotation_euler.z
+            ob.scale.z*=lot.scale.z
+            fog.objects.link(ob)
+            lot.instance_collection.objects.unlink(ob)
+def back_lanes():
+    """Dress the spaces between projection angles for the set study cameras."""
+    from math import atan2
+    def elevation(x,y):
+        # Transform a world point back into the nearest terrain plot.
+        u=round((-atan2(y,x)-pi/6)/(pi/3))
+        angle=radians(-120-60*u)
+        return grade('ABCDEF'[u%6],x*cos(angle)+y*sin(angle),y*cos(angle)-x*sin(angle))
+
+    def strip(path,width,wall=False):
+        # Project the path and its crossfall onto the surrounding grade.
+        prev=None
+        for i,(x,y) in enumerate(path):
+            p=path[max(i-1,0)]
+            q=path[min(i+1,len(path)-1)]
+            dx,dy=q[0]-p[0],q[1]-p[1]
+            off=width*.5/sqrt(dx*dx+dy*dy)
+            pair=[]
+            for s in (-1,1):
+                xx,yy=x+s*dy*off,y-s*dx*off
+                pair.append((xx,yy,elevation(xx,yy)+.47))
+            if prev:
+                points=prev+pair[::-1]
+                if wall:
+                    v=[(xx,yy,zz+h) for h in (-.54,2.67) for xx,yy,zz in points]
+                    add(soot,v,[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)])
+                    add(snow,v[4:],[(0,3,2,1)])
+                else:
+                    add(cobble,points,[(0,3,2,1)])
+            prev=pair
+
+    start('Town | linking lanes and courts')
+    options=[('A2','E3'),('C3','D2'),('B5','C5'),('B1','A2'),('D3','E5'),('E6','C6')]
+    for i,(left,right) in enumerate(options):
+        a=radians(-150-60*i)
+        def at(x,y):
+            return (x*cos(a)-y*sin(a),y*cos(a)+x*sin(a))
+        def place(group,x,y,z,turn,scale):
+            u,v=at(x,y)
+            ob=instance(group,u,v,elevation(u,v)+z,a+radians(turn))
+            ob.scale=scale
+        def template(code):
+            return next(c for c in bpy.data.collections if c.name.startswith(code+'  |'))
+        bend=[-5,4,1,-4,6,2][i]
+        shift=[-7,9,1,11,-3,7][i]
+        if i in (0,2,3,4):
+            strip([at(bend+3*sin(y/17),y) for y in range(60,181,2)],6.8)
+            strip([at(x,72+shift*.35+.12*x) for x in range(-22,23,2)],4.3)
+        else:
+            strip([at(x,118+shift+5*sin(x*.07)) for x in range(-30,32,2)],6.2)
+        place(template(left),-18+bend*.45,145+shift,.81,26-shift,(.94,1,.81))
+        place(template(right),20+bend*.72,166-shift,.87,-33-shift,(1,1,.87))
+        place(template('D4' if i%2 else 'C5'),-2*shift,198,.89,shift,(1.13,1,.891))
+        place(elm,13,108+shift,.12,shift*8,(1,1,.92))
+        place(elm,-12,121-shift,.12,-shift*7,(.75,.75,.71))
+        place(lamppost,-8+bend,90+shift,.22,-8,(1,1,.84))
+        if i in (1,3,4):
+            place(elm,-7,83,.14,12,(.67,.67,.72))
+        for s in (-1,1):
+            strip([at(bend+s*(10+.24*k),104+shift+k) for k in range(18)],1.26,True)
+            strip([at(bend+s*(14+.98*k),121+shift) for k in range(12)],1.26,True)
+    return finish()
+
+
+land.children.link(back_lanes())
+start('Square | paving')
+cyl(cobble,0,0,-1.53,60.17,1.406,6)
+cyl(stone,0,0,-4.71,264,1.1,6)
+finish()
+land.children.link(parts.group)
+study=start("Square | stage cutaway")
 for name in ("Circular stage","Apron trim","Center inlay"):
     study.objects.link(bpy.data.objects[name])
-cyl(snow,0,0,-1.86,138,1.43,6)
-cyl(stone,0,0,-1.98,165,1.46,6)
-paving=[paint('Frosted sett',rgb) for rgb in
-        [(.34,.315,.305),(.41,.367,.34),(.281,.275,.27),(.55,.566,.59)]]
-cyl(stone,0,0,-.59,20.25,.51,128)
-cyl(stone,0,0,-.54,21.12,.27,128)
-for j in range(8):
-    r=21.1+j*1.23
-    count=round(TAU*r/2.22)
-    for k in range(count):
-        a=TAU*(k+j*.5)/count
-        da=pi/count-.012/r
-        vs=[(d*cos(t),d*sin(t),h) for h in [-.49,-.35] for d,t in
-             [(r,a-da),(r+1.20,a-da),(r+1.20,a+da),(r,a+da)]]
-        add(rng.choice(paving),vs,
-            [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],.024)
+cyl(stone,0,0,-.65,20.53,.603,128)
 light("Stage pool",(-8,-3,40),(1,.75,.53),421,27,(0,0,0))
-for idx in range(6):
-    a=radians(-120-60*idx)
-    for s in (-1,1):
-        for x,y,r in [(s*(11.92+idx%3*1.82),72,.47),(s*30.9,86,.68)]:
-            cyl(iron if y==72 else bark,x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),-.5,r,.52)
 finish()
 
-
-def bench(x,y):
-    for s in (-1,1):
-        for dy in [-.71,.71]:
-            cyl(iron,x+s*3,y+dy,-.41,.102,1.74,9)
-        line(iron,[(x+s*3,y-.88,1.31),(x+s*3,y+.87,1.31),(x+s*3,y+1.26,3.21)],.11)
-    for k in range(5):
-        box(timber,x,y-.77+.39*k,1.44,7.54,.337,.124,.033)
-    box(snow,x,y,1.57,7.52,1.94,.143,.065)
-    for k in range(3):
-        box(timber,x,y+1+.096*k,2.13+.455*k,7.54,.158,.38,.03)
-    box(snow,x,y+1.21,3.28,7.59,.224,.13,.04)
-
-
-start('Paved walks and benches')
-box(snow,0,102,-.273,96,36.7,.526,.17)
-for j in range(46):
-    for k in range(-3,4):
-        box(rng.choice(paving),k*1.67+(j%2)*.585,31+j*1.14,-.381,1.63,1.09,.136,.025)
-for j in range(11):
-    for k in range(-22,23):
-        box(rng.choice(paving),k*1.99+(j%2)*.6,71.9+j*1.14,-.32,1.95,1.11,.266,.039)
-for s in (-1,1):
-    bench(s*21.64,70.5)
-    bench(s*13.75,35.5)
-    gaslight(s*17.92,37.25,9.28)
-    cyl(iron,s*17.92,37.25,-.5,.476,.52)
-    for k in ([0,1] if s==1 else [1]):
-        # Boot prints through fresh snow beyond the cleared path.
-        for j in range(15):
-            xx=s*(34.5*k+.38*(-1)**j)+.35*sin(j*.63)
-            box(rng.choice(paving),xx,84+j*.79,-.008,.32,.71,.037)
-walk=finish()
-parts.group=study
-for i in range(6):
-    instance(walk,theta=radians(-120-60*i))
+matte=material('Depth override',(.1,.1,.1),glow=.01)
+for sc in scenes:
+    sc.collection.children.link(fog)
+    weather(sc,day,fog,matte)
+    sc.cycles.volume_bounces=1
+    sc.cycles.use_light_tree=True
 
 studies=[]
 for label,loc,target,lens,ortho,size in [
-    ("Set_overview",(0,-240,289),(0,0,4),45,331,(2000,1600)),
+    ("Set_overview",(0,-358,476),(0,0,4),45,641,(2000,1600)),
     ("Set_inside",(0,-67,13.5),(0,94,10),21,0,(2160,990)),
-    ("Set_street",(-6,62,5.4),(-.75,97,11.2),24,0,(2112,1070))]:
+    ("Set_street",(-5.5,45,5.75),(4,128,13.6),32,0,(2112,1070))]:
     sc=bpy.data.scenes.new(label)
     sc.collection.children.link(study)
     sc.collection.children.link(land)
@@ -638,10 +965,12 @@ for label,loc,target,lens,ortho,size in [
             stop.color=(.008,.014,.032,1)
     sc.view_settings.exposure=-.35
     sc.cycles.volume_step_rate=2
+    if not ortho:
+        sc.collection.children.link(fog)
     sc.render.engine='CYCLES'
     sc.unit_settings.system='IMPERIAL'
     sc.cycles.max_bounces=3
-    sc.cycles.samples=24
+    sc.cycles.samples=20
     sc.cycles.use_denoising=True
     sc.render.resolution_x,sc.render.resolution_y=size
     sc.render.resolution_percentage=100
@@ -653,7 +982,7 @@ for label,loc,target,lens,ortho,size in [
     cam.location=Vector(loc)*FT
     cam.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
     cam.data.lens=lens
-    cam.data.clip_end=200
+    cam.data.clip_end=340
     if ortho:
         cam.data.type='ORTHO'
         cam.data.ortho_scale=ortho*FT
@@ -672,32 +1001,40 @@ def gpu():
             sc.cycles.device='GPU'
 
 
-def render(sc,path,percent=100,samples=16):
+def render(sc,path,percent=100,samples=24):
     bpy.context.window.scene=sc
     sc.render.resolution_percentage=percent
     sc.cycles.samples=samples
     sc.render.filepath=str(path)
+    if sc in scenes and sc.compositing_node_group:
+        dest=next(n for n in sc.compositing_node_group.nodes if n.type=='OUTPUT_FILE')
+        dest.directory=str(path.parent.parent/'depth' if percent==100 else ROOT/'.local'/'depth')
     bpy.ops.render.render(write_still=True,scene=sc.name)
 
 
 gpu()
-if '--full-only' in sys.argv:
+if '--survey' in sys.argv:
     for sc in scenes:
-        render(sc,OUT/'full'/(sc.name[-1]+'.png'),samples=16)
+        render(sc,ROOT/'.local'/('Town_'+sc.name[-1]+'.png'),45,5)
+elif '--full-only' in sys.argv:
+    for sc in scenes:
+        render(sc,OUT/'full'/(sc.name[-1]+'.png'),samples=24)
 elif '--views' in sys.argv:
     for sc in studies:
         render(sc,ROOT/'.local'/(sc.name+'.png'),40,5)
 elif '--test' in sys.argv:
     render(scenes[4], ROOT/'.local'/('day.png' if day else 'study.png'),65,8)
-    if day:
-        render(scenes[1], ROOT/'.local'/'day_reverse.png',65,8)
+    if '--reverse' in sys.argv:
+        render(scenes[1], ROOT/'.local'/'reverse.png',65,8)
 else:
     if '--reuse' not in sys.argv:
         for sc in scenes:
-            render(sc,OUT/'full'/(sc.name[-1]+'.png'),samples=16)
+            render(sc,OUT/'full'/(sc.name[-1]+'.png'),samples=24)
 
     # Preserve the six calibration meshes and their measured UVs in the house.
     bpy.context.window.scene = house
+    for sc in scenes:
+        next(n for n in sc.compositing_node_group.nodes if n.type=='OUTPUT_FILE').directory='//depth/'
     cards.name = "04  Projection surfaces | packed renders"
     for obj in list(cards.objects):
         if obj.name.startswith("Screen "):
@@ -734,7 +1071,7 @@ else:
     house.cycles.samples=24
     house.render.filepath='//Audience.png'
     for sc in scenes:
-        sc.cycles.samples=16
+        sc.cycles.samples=24
         sc.render.filepath='//full/'+sc.name[-1]+'.png'
     for sc in scenes+studies+[house]:
         sc.cycles.device='CPU'  # Portable default on other workstations.
@@ -757,7 +1094,11 @@ else:
     for sc in scenes:
         sec = sc.name[-1]
         sc.compositing_node_group=None
-        sc.collection.children.unlink(land)
+        sc.view_layers.remove(sc.view_layers['Solid depth'])
+        sc.collection.children.unlink(bpy.data.collections['Plot '+sec])
+        if day:
+            sc.collection.objects.unlink(key)
+        sc.collection.children.unlink(fog)
         surf = bpy.data.objects['Screen '+sec]
         sc.collection.objects.link(surf)
         sc.world=None
