@@ -13,6 +13,33 @@ the scenery surrounding the round wooden stage. These open-roof studies
 omit the seating and projection hardware. The added stone paving, steps and
 lower gates are scenic design choices. The stage is shared with the house.
 
+## Lower-level framing studies
+
+The two variants use the same seat, lens and physical screen positions as
+[the original audience preview](Audience.png). Each shifts the six scenic
+camera windows down by the specified amount at the gallery plane 57 ft from
+stage center. This changes the virtual framing only. The effect varies with
+depth. The calibrated camera framing remains in the original file.
+
+| Framing | Audience | Detail | Lighting |
+| --- | --- | --- | --- |
+| 4 ft lower | [Wide](Lower_4ft/Audience.png) | [Center screen](Lower_4ft/Detail.png) | Original |
+| 8.5 ft lower | [Wide](Lower_8.5ft/Audience.png) | [Center screen](Lower_8.5ft/Detail.png) | Added light on the gates |
+
+Each variant contains an independent Blender file and full and masked
+frames. The eye object's **Lower framing (ft)** property controls the
+scenery cameras. As in the original study, the House uses packed stills.
+To create both sets from the original saved file, run from the repository root.
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup Christmas_Carol\Mausoleum.blend --python-exit-code 1 -P scripts/crypt_framing.py -- 4 8.5
+```
+
+Substitute a single number above 0 and up to 12 to try another framing.
+Offsets of 7 ft and greater get extra gate light. Use `--test` with the
+offset for a quick Panel E preview in `.local`. Regenerating the same
+offset replaces that variant's generated files.
+
 ## Viewing and playback
 
 Open [Mausoleum.blend](Mausoleum.blend) in Blender 5.3. The House scene

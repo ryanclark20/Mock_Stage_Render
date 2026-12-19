@@ -1,10 +1,31 @@
-# Mock Stage Render
+# A Christmas Carol
 
-Blender 5.3 study for six flat projection screens in a theater in the round.
-Open [Mock_Stage.blend](Mock_Stage.blend) to inspect the model. It works without MCP.
+**Scenic review · Six projections in the round**
 
-The [A Christmas Carol study](Christmas_Carol/README.md) uses the same cameras
-to render a weathered stone mausoleum and preview it across the house.
+The audience previews show the artwork on the six separate screens in the
+mock theater. The set views show the modeled scenery around the stage with
+the seats and projection equipment hidden. Screen size, placement and corner
+cuts are provisional. Click any image for the full-size render.
+
+## The mausoleum
+
+![A view across the balcony to Marley's monument](Christmas_Carol/full/E.png)
+
+Chalk-grey stone, bare branches and a single candle frame Marley's name.
+The three views below use the same audience seat. Compare how much of the
+balcony and the iron gates you want above the actors.
+
+| Original gallery | 4 ft lower | 8.5 ft lower |
+| --- | --- | --- |
+| [![Gallery](Christmas_Carol/Audience.png)](Christmas_Carol/Audience.png) | [![Both levels](Christmas_Carol/Lower_4ft/Audience.png)](Christmas_Carol/Lower_4ft/Audience.png) | [![Iron gates](Christmas_Carol/Lower_8.5ft/Audience.png)](Christmas_Carol/Lower_8.5ft/Audience.png) |
+| Tall windows and urns | Arches and inscription | Gates with added light |
+
+[Inside the set](Christmas_Carol/Set_inside.png) · [All six screens](Christmas_Carol/Six_projections.png) · [Close-up at 4 ft](Christmas_Carol/Lower_4ft/Detail.png) · [Close-up at 8.5 ft](Christmas_Carol/Lower_8.5ft/Detail.png) · [Blender file](Christmas_Carol/Mausoleum.blend) · [Scene notes and exports](Christmas_Carol/README.md)
+
+## Theater model
+
+Open [Mock_Stage.blend](Mock_Stage.blend) in Blender 5.3 to inspect the stage,
+seating, test cards and cameras. It works without MCP.
 
 ![Overview with the pit toward sections A and B](preview/house.png)
 
