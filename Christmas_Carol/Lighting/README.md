@@ -10,6 +10,17 @@ The camera still faces E. The new crop includes the uphill road. The
 elevated clock tower and lit windows behind the first row carry the eye
 into the distance. [Inspect the 16-bit depth map](../London/depth/E.png).
 
+## The close vault
+
+| Original gallery | Close vault |
+| --- | --- |
+| [![Wide gallery](../full/E.png)](../full/E.png) | [![The memorial in scattered light](../Vault/full/E.png)](../Vault/full/E.png) |
+
+The two versions share the chalk limestone shader. The new room has a
+projecting balcony, a steeper sightline and stronger contact shadows.
+The shaft of light is visible in the dust. Compare the illuminated lip
+of the parapet to the dark recess beneath it. [Inspect the vault](../Vault/README.md).
+
 ## Earlier lighting studies
 
 These pairs hold the geometry and framing fixed within each row.

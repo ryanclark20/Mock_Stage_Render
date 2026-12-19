@@ -40,11 +40,25 @@ For review on GitHub, use the images and links below.
 
 ## The mausoleum
 
-![A view across the balcony to Marley's monument](Christmas_Carol/full/E.png)
+![Light falling across the close vault and Jacob Marley’s memorial](Christmas_Carol/Vault/full/E.png)
 
-Chalk-grey stone, bare branches and a single candle frame Marley's name.
-The three views below use the same audience seat. Compare how much of the
-balcony and the iron gates you want above the actors.
+The balcony is about 6 ft beyond the edge of the stage. Looking up from
+beneath the parapet, the eye follows the fluted pillars past the top of
+the screens. Narrow beams cut through suspended dust. The original chalk
+limestone catches the light along the reliefs and falls into shadow
+beneath the stonework.
+
+| Original gallery | Close vault |
+| --- | --- |
+| [![Gallery from the audience](Christmas_Carol/Audience.png)](Christmas_Carol/Audience.png) | [![Vault from the same seat](Christmas_Carol/Vault/Audience.png)](Christmas_Carol/Vault/Audience.png) |
+
+[All six projections](Christmas_Carol/Vault/Six_projections.png) · [Inside](Christmas_Carol/Vault/Set_inside.png) · [Overhead](Christmas_Carol/Vault/Set_overview.png) · [Blender file](Christmas_Carol/Vault/Mausoleum.blend) · [Scene notes and depth maps](Christmas_Carol/Vault/README.md)
+
+Open the [comparison viewer](Christmas_Carol/Vault/review.html) from a local
+checkout and select **Compare** to move between versions. The audience seat
+and physical screens stay fixed. The scenic lenses and room change.
+
+### Earlier framing studies
 
 | Original gallery | 4 ft lower | 8.5 ft lower |
 | --- | --- | --- |
@@ -115,6 +129,11 @@ against Blender's camera projection at the configured eye, at a displaced eye
 and again after restoring it. The second command writes six PNGs to `renders/`.
 These are screen-space tests. Confirm projector resolution, output assignment,
 masking and playback warping separately.
+
+For each set, choose the room size and angle of view together. London leaves
+open ground for roads and distant roofs. The vault brings the stonework
+close and tilts the scenic lenses up. Keep the calibrated Output cameras
+for the final mask. See the [vault camera setup](scripts/vault.py).
 
 For a future set, use a copy of the project. Add objects to **06 Scenery** and
 exclude **04 Screen test cards** in the panel view layers. Panel scenes omit the

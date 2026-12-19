@@ -1,5 +1,11 @@
 # A Christmas Carol · The mausoleum
 
+**[See the new close vault](Vault/README.md)** · [Audience](Vault/Audience.png) · [Six projections](Vault/Six_projections.png) · [Local comparison](Vault/review.html)
+
+![Close vault around the stage](Vault/Set_inside.png)
+
+## Original gallery
+
 This is a still projection study for the six screens in the round. The editable
 scene uses chalk-grey limestone, stepped capitals, interrupted balustrades, iron
 chains, barred windows and two surviving flames. Angled daylight catches

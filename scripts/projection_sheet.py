@@ -5,6 +5,8 @@ import sys
 from math import pi
 
 base=Path(__file__).resolve().parents[1]/"Christmas_Carol"
+if '--vault' in sys.argv:
+    base=base/'Vault'
 if '--london' in sys.argv:
     base=base/'London'
     if '--day' in sys.argv:

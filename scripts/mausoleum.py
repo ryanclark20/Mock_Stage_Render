@@ -9,6 +9,9 @@ from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Christmas_Carol"
+vault = '--vault' in sys.argv
+if vault:
+    OUT /= 'Vault'
 FT = .3048
 TAU = 2*pi
 rng = random.Random(1843)
@@ -429,22 +432,22 @@ def centerpiece(sec):
                 tendril(x,y-.06,z,a+winter.choice([-1,1])*winter.uniform(.5,1.12),
                         length*winter.uniform(.23,.55),r*.56,depth-1)
         line(root,path,r,5)
-    for x in (-19.72,-6.58,6.58,19.72):
+    for x in (() if vault else (-19.72,-6.58,6.58,19.72)):
         if winter.random()<.27:
             continue
         for i in range(winter.randint(3,6)):
             tendril(x+winter.uniform(-1,1),54.73,22.49,winter.uniform(-1.15,1.15),
                     winter.uniform(1,4.7),winter.uniform(.02,.052),2)
-    for side in (-1,1):
+    for side in (() if vault else (-1,1)):
         # Silhouettes across a few of the high, clouded panes.
         for i in range(3):
             tendril(15.7*side+winter.choice([-3,3]),66.88,20,winter.uniform(2.43,3.75),
                     winter.uniform(3.8,7),winter.uniform(.032,.082),3)
-    for x in [-16,6,12,-3]:
+    for x in ([] if vault else [-16,6,12,-3]):
         for _ in range(winter.randint(2,4)):
             tendril(x+winter.uniform(-.5,.5),56.49,15.91,winter.uniform(-.71,.71),
                     winter.uniform(.48,2.18),winter.uniform(.016,.041),2)
-    for side in (-1,1):
+    for side in (() if vault else (-1,1)):
         x = side*14.54
         if sec in 'BE' or (sec=='F' and side==1) or (sec=='D' and side==-1):
             instance(urn,x,62.9,18.82)
@@ -464,7 +467,7 @@ def centerpiece(sec):
                 candles(x,60.65,20.51,5)
         for j in (-1,1):
             swag(side*13.16+j*2.44,56.56,18.19,4.87,1.12,gold)
-    for x in [-4.72,4.72]:
+    for x in ([] if vault else [-4.72,4.72]):
         box(gray,x,57.44,17.34,1.0,1.42,2.02,.05)
         box(stone,x,57.44,18.48,1.34,1.61,.24,.03)
         candles(x,57.26,18.6,3 if sec in "BE" else 2)
@@ -482,7 +485,7 @@ def centerpiece(sec):
         letters("JACOB  MARLEY" if sec=="E" else "TEMPUS  FUGIT",0,58.685,20.11,.609,chalk)
         light("Inscription",(-2.32,56.31,21.95),(1,1,1),9.5,1.1,(0,59,19.85))
         for side in (-1,1):
-            candles(side*2.57,59.36,21.59,4)
+            candles(side*2.57,58.71 if vault else 59.36,21.59,4)
         if sec=="E":
             prism(stone,[(-2.3,21.56),(2.3,21.56),(0,22.55)],60,2.66,.025)
             prism(dark,[(-1.76,21.69),(1.76,21.69),(0,22.41)],58.62,.12)
@@ -510,8 +513,9 @@ def centerpiece(sec):
             instance(urn,0,61,19.6)
             for sign in (-1,1):
                 candles(sign*1.58,60,19.61,2)
-                chain(12.85*sign,56.25,24.1,11.9,3.51)
-                chain(12.85*sign,56.3,24.1,11.9,2.8)
+                if not vault:
+                    chain(12.85*sign,56.25,24.1,11.9,3.51)
+                    chain(12.85*sign,56.3,24.1,11.9,2.8)
         elif sec=="C":
             # An hourglass against the barred opening.
             for z in (19.62,19.88,23.84,24.1):
@@ -539,16 +543,19 @@ def centerpiece(sec):
 
             swag(0,60.11,21.33,2.6,.64,gold)
             candles(0,59.63,19.61,6)
-    for s in (-1,1):
+    for s in (() if vault else (-1,1)):
         x = s*(10.02 if sec in 'AFD' else 16.55)
         candles(x,57.37,18.42,rng.randint(2,4))
     return finish()
 
 
-parts.contact_shadows([stone,ivory,gray,dark,bronze,gold],1.36,.67)
+parts.contact_shadows([stone,ivory,gray,dark,bronze,gold],2.25 if vault else 1.36,.91 if vault else .67)
 features = {s:centerpiece(s) for s in "ABCDEF"}
 parts.group = land
-for i,sec in enumerate("ABCDEF"):
+if vault:
+    import vault as rotunda
+    fog, physical = rotunda.build(land,scenes,features,chain,stone,ivory,gray,dark,void,bronze,gold,iron,root)
+for i,sec in enumerate("" if vault else "ABCDEF"):
     # Align to original house bearings. Adjusting the eye never moves masonry.
     a = radians(-120-60*i)
     instance(module,theta=a).name = sec+" | Arcade"
@@ -560,9 +567,9 @@ for i,sec in enumerate("ABCDEF"):
 study=start("Crypt floor | presentation")
 for name in ("Circular stage","Apron trim","Center inlay"):
     study.objects.link(bpy.data.objects[name])
-cyl(void,0,0,-2.61,67,1,6)
+cyl(void,0,0,-2.61,30 if vault else 67,1,6)
 # Concentric flagstone courses between the stage and the perimeter gates.
-for j in range(16):
+for j in range(4 if vault else 16):
     r=20.9+j*2.77
     count=round(TAU*r/4.8)
     for k in range(count):
@@ -575,7 +582,7 @@ for j in range(16):
 for r,z in [(21.38,-1.05),(20.63,-.56),(19.88,-.14)]:
     cyl(gray,0,0,-1.55,r,1.55+z,128)
     cyl(stone,0,0,z-.16,r+.06,.16,128)
-for j in range(6):
+for j in range(0 if vault else 6):
     angle=TAU*j/6+pi/6
     v=Vector((cos(angle),sin(angle),0))
     light("Gallery bounce",v*37+Vector((0,0,18)),(1,.99,.96),45,16,
@@ -583,17 +590,28 @@ for j in range(6):
     light("Soft spill",v*45+Vector((0,0,39)),(1,1,1),41,17,
           v*58+Vector((0,0,23)))
 light("Stage pool",(-8,-3,40),(1,.97,.89),245,23,(0,0,0))
-light("Skylight",(0,-32,96),(1,1,1),640,57,(0,0,0))
-light("Architectural fill",(-48,-112,73),(1,1,1),3260,64,(0,-67,12))
+if not vault:
+    light("Skylight",(0,-32,96),(1,1,1),640,57,(0,0,0))
+    light("Architectural fill",(-48,-112,73),(1,1,1),3260,64,(0,-67,12))
+else:
+    light("Exterior wash",(-54,-74,78),(1,.97,.94),1265,54,(0,-29,15))
+    light("Atrium bounce",(-12,-9,30),(1,.99,.97),163,16,(0,12,13))
 finish()
 studies=[]
 for label,loc,target,lens,ortho,size in [
     ("Set_overview",(0,-150,200),(0,0,14),45,193,(2048,1560)),
     ("Set_inside",(0,-51,16),(0,50,4.2),20,0,(2160,1010)),
     ("Set_gallery",(-12.7,-62,21.5),(1,26,9),15,0,(2000,1070))]:
+    if vault:
+        loc,target,lens,ortho=rotunda.views[label]
     sc=bpy.data.scenes.new(label)
     sc.collection.children.link(study)
     sc.collection.children.link(land)
+    if vault and ortho:
+        parts.group=sc.collection
+        light("Open roof",(6,-19,81),(1,.99,.97),1260,46,(0,0,18))
+    if vault and not ortho:
+        sc.collection.children.link(fog)
     sc.world=bpy.data.worlds.new("Black box")
     sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.006,.006,.006,1)
     sc.render.engine='CYCLES'
@@ -635,15 +653,21 @@ def render(sc,path,percent=100,samples=32):
     sc.render.resolution_percentage=percent
     sc.cycles.samples=samples
     sc.render.filepath=str(path)
+    if vault and sc in scenes and sc.compositing_node_group:
+        dest=next(n for n in sc.compositing_node_group.nodes if n.type=='OUTPUT_FILE')
+        dest.directory=str(path.parent.parent/'depth' if percent==100 else ROOT/'.local'/'depth')
     bpy.ops.render.render(write_still=True,scene=sc.name)
 
 
 gpu()
-if '--views' in sys.argv:
+if '--survey' in sys.argv:
+    for sc in scenes:
+        render(sc,ROOT/'.local'/('Vault_'+sc.name[-1]+'.png'),48,7)
+elif '--views' in sys.argv:
     for sc in studies:
         render(sc,ROOT/'.local'/(sc.name+'.png'),40,5)
 elif '--test' in sys.argv:
-    render(scenes[4], ROOT/'.local'/'study_crypt.png',65,8)
+    render(scenes[4], ROOT/'.local'/('vault.png' if vault else 'study_crypt.png'),65,10)
 else:
     if '--reuse' not in sys.argv:
         for sc in scenes:
@@ -688,6 +712,8 @@ else:
     house.render.filepath='//Audience.png'
     for sc in scenes:
         sc.cycles.samples=48
+        if vault:
+            next(n for n in sc.compositing_node_group.nodes if n.type=='OUTPUT_FILE').directory='//depth/'
         sc.render.filepath='//full/'+sc.name[-1]+'.png'
     for sc in scenes+studies+[house]:
         sc.cycles.device='CPU'  # Portable default on other workstations.
@@ -710,6 +736,10 @@ else:
     for sc in scenes:
         sec = sc.name[-1]
         sc.compositing_node_group=None
+        if vault:
+            sc.view_layers.remove(sc.view_layers['Solid depth'])
+            sc.collection.children.unlink(fog)
+            sc.camera=physical[sec]
         sc.collection.children.unlink(land)
         surf = bpy.data.objects['Screen '+sec]
         sc.collection.objects.link(surf)

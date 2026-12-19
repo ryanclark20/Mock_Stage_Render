@@ -421,8 +421,12 @@ def townhouse(kind,w,wall,trim,wind):
     rise=rng.uniform(6.61,8.1) if gable else rng.uniform(4.71,6.22)
     half=w/2
     box(wall,0,8,(eaves-3)/2,w,16,eaves+3,.032)
-    box(soot,0,-.185,-.9,w,.53,3.45)
-    box(dress,0,-.26,.95,w,.62,.31,.04)
+    # Return the projecting plinth into the two jambs. Leave the whole leaf clear.
+    door_x=0 if gable or w>20 else -w*.255
+    for left,right in [(-half,door_x-1.90),(door_x+1.90,half)]:
+        mid=(left+right)/2
+        box(soot,mid,-.185,-.9,right-left,.53,3.45)
+        box(dress,mid,-.26,.95,right-left,.62,.31,.04)
     for s in (-1,1):
         return_windows(s*half,eaves,s)
         x=s*(half-.39)
@@ -459,16 +463,16 @@ def townhouse(kind,w,wall,trim,wind):
         front=[-w*.30,0,w*.30] if w>19 else [-w*.23,w*.23]
         for x in front:
             casement(x,12.52,3.07,4.68,rng.choice([0,1,2,3,3]))
-    door_x=0 if gable or w>20 else -w*.255
-    box(trim,door_x,-.22,3.54,3.58,.44,6.81,.036)
+    box(trim,door_x,-.22,3.59,3.58,.44,6.72,.036)
     for s in (-1,1):
         box(dress,door_x+1.9*s,-.32,3.56,.24,.58,6.87,.023)
-        for z in (1.81,4.68):
-            box(timber,door_x+s*.79,-.491,z,1.39,.14,2.33,.033)
-            box(trim,door_x+s*.79,-.58,z,1.15,.14,2.12,.033)
+        for z,h in ((1.99,2.28),(5.13,2.76)):
+            box(trim,door_x+s*.78,-.463,z,1.36,.12,h,.027)
+            box(trim,door_x+s*.78,-.535,z,1.14,.08,h-.22,.026)
     box(dress,door_x,-.33,7.12,4.61,1.09,.38,.046)
     box(stone,door_x,-.76,.11,4.46,1.58,.33,.034)
-    ball(brass,door_x+1.31,-.69,3.51,.15)
+    disc(brass,door_x+1.39,-.47,3.43,.19,.08)
+    ball(brass,door_x+1.39,-.58,3.43,.14,14)
     for side in ([-1,1] if not door_x else [1]):
         win=side*w*.288 if not door_x else w*.183
         if gable:
