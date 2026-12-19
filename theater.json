@@ -1,0 +1,24 @@
+{
+  "units": "feet",
+  "stage_diameter": 38,
+  "stage_above_auditorium": 1.5,
+  "eye_xyz_above_stage": [0, 0, 5],
+  "floor_rise_per_row": 0.45,
+  "pit_drop_below_auditorium": 4.5,
+  "lift_position": "pit",
+  "screen_defaults": {
+    "radius": 45,
+    "section_width_fraction": 0.70,
+    "bottom_above_stage": 11,
+    "height": 11,
+    "outline_uv": [[0,0], [0.77,0], [1,0.12], [1,0.61], [0.80,1], [0,1]]
+  },
+  "sections": {
+    "A": {"azimuth": -30, "mirror": true},
+    "B": {"azimuth": -90, "mirror": false},
+    "C": {"azimuth": -150, "mirror": true},
+    "D": {"azimuth": 150, "mirror": false},
+    "E": {"azimuth": 90, "mirror": true},
+    "F": {"azimuth": 30, "mirror": false}
+  }
+}
