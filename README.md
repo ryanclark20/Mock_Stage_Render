@@ -3,6 +3,9 @@
 Blender 5.3 study for six flat projection screens in a theater in the round.
 Open [Mock_Stage.blend](Mock_Stage.blend) to inspect the model. It works without MCP.
 
+The [A Christmas Carol study](Christmas_Carol/README.md) uses the same cameras
+to render a weathered stone mausoleum and preview it across the house.
+
 ![Overview with the pit toward sections A and B](preview/house.png)
 
 ## Try the rig

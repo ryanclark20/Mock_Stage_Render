@@ -6,3 +6,4 @@ __pycache__/
 /.local/
 /.codex/
 /IMG_*.JPEG
+/optix7cache.db*
