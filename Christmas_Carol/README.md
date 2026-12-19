@@ -1,12 +1,17 @@
 # A Christmas Carol · The mausoleum
 
 This is a still projection study for the six screens in the round. The editable
-scene uses weathered limestone, stained ribs, interrupted balustrades, iron
-chains, clouded windows and two surviving flames. A cold light grazes the
+scene uses chalk-grey limestone, stepped capitals, interrupted balustrades, iron
+chains, barred windows and two surviving flames. Neutral light grazes the
 relief on the stone. The relief comes from procedural surface shading and
 modeled ornament.
 
-![Jacob Marley's memorial](full/E.png)
+![Complete mausoleum](Set_overview.png)
+
+The [interior](Set_inside.png) and [walkway](Set_gallery.png) views show
+the scenery surrounding the round wooden stage. These open-roof studies
+omit the seating and projection hardware. The added stone paving, steps and
+lower gates are scenic design choices. The stage is shared with the house.
 
 ## Viewing and playback
 
@@ -17,6 +22,8 @@ The gallery is shared across all six cameras. Its repeated architectural
 parts use collection instances. Changes to the source geometry affect all copies.
 
 ![View across the stage](Audience.png)
+
+[Stage center](Stage_center.png) · [All six masked outputs](Six_projections.png)
 
 Each PNG is 1920 × 581. Keep the artwork upright on every channel. The
 alternating cut corners are already accounted for. Use one of these sets.
@@ -32,7 +39,7 @@ alternating cut corners are already accounted for. Use one of these sets.
 | C | Hourglass | Left cut |
 | D | Crescent moon relief | Right cut |
 | E | Jacob Marley monument | Left cut |
-| F | Carved rosette | Right cut |
+| F | Stone cross | Right cut |
 
 The demo uses the provisional stage-center eye, 5 ft above the deck, and the
 screen layout stored in the master. Actual projection size, physical masks,
@@ -47,6 +54,7 @@ and its images. Save any custom edits in a separate copy first.
 ```powershell
 $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 & $blender -b --factory-startup Mock_Stage.blend --python-exit-code 1 -P scripts/mausoleum.py --
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/projection_sheet.py
 ```
 
 The generator uses the saved master, leaving it unchanged. After updating

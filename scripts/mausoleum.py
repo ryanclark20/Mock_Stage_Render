@@ -34,7 +34,7 @@ for sc in scenes:
     sc.render.image_settings.color_mode = 'RGB'
     sc.render.image_settings.color_depth = '8'
     sc.world = bpy.data.worlds.new("Winter night")
-    sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.016,.021,.027,1)
+    sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.021,.021,.021,1)
     nt = bpy.data.node_groups.new("Candle diffusion "+sc.name,'CompositorNodeTree')
     sc.compositing_node_group = nt
     nt.interface.new_socket(name="Image",in_out='OUTPUT',socket_type='NodeSocketColor')
@@ -100,7 +100,7 @@ def limestone(name,tint):
     m=material(name,tint,rough=.91)
     nodes,link=m.node_tree.nodes,m.node_tree.links.new
     bs=nodes.get('Principled BSDF')
-    bs.inputs['Specular IOR Level'].default_value=.21
+    bs.inputs['Specular IOR Level'].default_value=.095
     def node(kind,x,y,label):
         n=nodes.new("ShaderNode"+kind)
         n.location=(x,y)
@@ -148,8 +148,8 @@ def limestone(name,tint):
     grain=noise(pos,26,-1720,73,'Spalling')
     sand=noise(pos,112,-1720,-323,'Fine grit')
     water=calc('ADD',calc('MULTIPLY',drips,.4,-1510,840),calc('MULTIPLY',age,.6,-1510,635),-1320,710)
-    colors=curve(water,[(.32,(.037,.035,.028)),(.436,(.114,.105,.091)),
-                 (.497,tuple(v*.66 for v in tint)),(.58,tint),(.68,tuple(v*1.23 for v in tint))],
+    colors=curve(water,[(.32,(.045,.044,.042)),(.436,(.145,.142,.136)),
+                 (.497,tuple(v*.76 for v in tint)),(.58,tint),(.68,tuple(v*1.17 for v in tint))],
                  -1080,750,'Bare limestone')
     pores=curve(grain,[(.33,.1),(.42,.55),(.48,.83),(.63,1.08)],-1350,290,'Pitted surface')
     grit=curve(sand,[(.31,.43),(.59,1.03)],-1350,-14,'Granules')
@@ -179,17 +179,15 @@ def limestone(name,tint):
     return m
 
 
-stone = limestone("Hewn limestone",(.41,.375,.324))
-ivory = limestone("Exposed limestone edges",(.55,.508,.444))
-gray = limestone("Waterlogged ashlar",(.28,.262,.231))
-dark = limestone("Soot-darkened stone",(.126,.121,.111))
+stone = limestone("Unpainted chalk limestone",(.52,.509,.487))
+ivory = limestone("Exposed chalk edges",(.63,.617,.592))
+gray = limestone("Weathered ashlar",(.36,.353,.336))
+dark = limestone("Soot-darkened stone",(.153,.15,.144))
 void = material("Deep recess",(.009,.009,.009))
 bronze = material("Oxidised iron",(.065,.055,.044),.39,.7,True)
 gold = material("Corroded relief",(.196,.166,.125),.27,.81,True)
 iron = material("Lead came",(.03,.032,.032),.48,.63)
-glass = material("Dirty glass",(.53,.61,.65),glow=.61,texture=True)
-sky = material("Winter sky",(.65,.73,.77),glow=1.11,texture=True)
-blue = material("Grime",(.092,.113,.117),glow=.69,texture=True)
+glass = material("Dusty glazing",(.72,.719,.701),glow=.68,texture=True)
 fire = material("Remnant flame",(1,.52,.18),glow=26)
 ember = material("Clock | tarnished dial",(.72,.629,.429),glow=.9,texture=True)
 wax = material("Spent wax",(.33,.305,.247),texture=True)
@@ -341,18 +339,6 @@ def letters(body,x,y,z,size,mat):
     put(me,body,(x,y,z)).rotation_euler.x = pi/2
 
 
-def flower(x,y,z,r,mat=ivory,n=8):
-    for i in range(n):
-        a = TAU*i/n
-        pts = []
-        for k in range(12):
-            b = TAU*k/12
-            rad = r*(.55+.45*cos(b))
-            t = r*.17*sin(b)
-            pts.append((x+rad*cos(a)-t*sin(a),z+rad*sin(a)+t*cos(a)))
-        prism(mat,pts,y,r*.12)
-    disc(gold,x,y-r*.1,z,r*.22,r*.15,16)
-
 
 def swag(x,y,z,w,h,mat):
     path = [(x+w*(k/20-.5),y,z-h*(1-(k/10-1)**2)) for k in range(21)]
@@ -387,15 +373,15 @@ for i in range(-4,5):
     x = i*1.32
     box(gray,x,0,14.23,.44,.85,.52,.044)
     box(stone,x,-.37,14.32,.53,.49,.22,.032)
-    flower(x,-.63,14.29,.19)
+
 for x in (-3.35,3.35):
     box(gray,x,0,17.16,.63,.75,1.55,.04)
     box(stone,x,-.37,17.16,.48,.15,1.36,.024)
     box(dark,x,-.45,17.16,.32,.055,1.15)
-    flower(x,-.5,17.16,.16,gold)
+
 balcony = finish()
 
-start("03 | Fluted order and acanthus capital")
+start("03 | Fluted shaft and stepped capital")
 box(dark,0,0,12.35,2.62,2.6,3.7,.05)
 for z,w,h,m in [(14.12,2.82,.18,stone),(14.3,2.98,.2,ivory),(14.49,2.58,.19,gray),
                 (14.65,2.4,.14,stone),(21.97,2.45,.18,stone),(22.14,2.7,.14,gray),
@@ -406,26 +392,9 @@ lathe(stone,0,0,14.7,[(0,1.14),(.1,1.16),(.18,1.12),(.24,.94),(.3,.89),
 lathe(stone,0,0,15.3,[(0,.86),(1,.865),(4,.79),(5.1,.755)],120,.103)
 lathe(ivory,0,0,20.38,[(0,.79),(.07,.86),(.16,.86),(.2,.8),(.4,.85),(.74,.95),
                       (1.18,1.08),(1.35,1.22),(1.48,1.24)],48)
-for i in range(16):
-    angle = TAU*i/16
-    for tier in range(2):
-        a = angle+tier*.19
-        vs,fs = [],[]
-        for k in range(9):
-            f=k/8
-            rad=.82+tier*.12+f*.17+.22*f**3
-            for t in range(-2,3):
-                r=rad+.05*(2-abs(t))
-                u=a+t*.081*(.38+sin(pi*f)**.45*.64)
-                vs.append((r*cos(u),r*sin(u),20.6+tier*.45+.83*f-.15*f**6-.042*abs(t)))
-                if t>-2 and k:
-                    p=len(vs)-1
-                    fs.append((p-6,p-5,p,p-1))
-        add(stone if tier else ivory,vs,fs)
-for sign in (-1,1):
-    line(ivory,[(sign*(.88+(.39-.31*i/39)*cos(i*.28)),-1.065,
-                 21.61+(.39-.31*i/39)*sin(i*.28)) for i in range(40)],.072)
-flower(0,-1.21,21.65,.315,gold)
+# Plain concentric courses and a heavy square impost.
+for z,r,h in [(20.64,.86,.089),(20.91,.98,.11),(21.32,1.07,.12),(21.53,1.15,.16)]:
+    cyl(stone,0,0,z,r,h,48)
 for h in (14.43,15.04,20.64,21.82,22.36):
     cyl(gold,0,0,h,.912 if h<21 else 1.24,.039,40)
 pillar = finish()
@@ -442,14 +411,9 @@ for side in (-1,1):
     if side==1:
         path.reverse()
     prism(gray,[(x*side,z) for x,z in path],.38,.9)
-    disc(dark,side*5.34,-.16,26.16,.88,.2)
-    ring(ivory,side*5.34,-.31,26.16,.84,.84,.082)
-    flower(side*5.34,-.35,26.16,.68)
-    for i in range(1,10):
-        a = i*pi/21
-        disc(gold,side*5.65*cos(a),-.795,22.55+3.33*sin(a),.078,.075,12)
+    box(stone,side*5.29,-.115,26.12,1.48,.26,.94,.055)
 prism(ivory,[(-.35,25.29),(.35,25.29),(.58,26.83),(-.58,26.83)],-.71,.88,.03)
-flower(0,-1.19,26.14,.37,gold)
+
 archway = finish()
 
 start("05 | Caged votive lantern")
@@ -465,8 +429,8 @@ for i in range(8):
 
 lantern = finish()
 
-start("06 | Traceried clerestory")
-# Ashlar wall with a recessed, double-lancet window and leaded rose.
+start("06 | Barred clerestory")
+# A single arch with iron uprights sunk into a deep stone reveal.
 box(dark,0,.63,23.4,15.8,.8,18)
 for j in range(13):
     for sign in [-1,1]:
@@ -478,43 +442,21 @@ def opening(mat,x,y,z,r,base):
     path += [(x+r*cos(i*pi/40),z+r*sin(i*pi/40)) for i in range(41)]
     prism(mat,path,y,.08)
 opening(void,0,-.14,24.49,4.42,17)
-opening(blue,0,-.24,24.49,3.52,17)
+opening(glass,0,-.24,24.49,3.52,17)
 for r,t,m,y in [(3.47,.18,iron,-.43),(3.65,.18,ivory,-.57),(3.83,.44,stone,-.38),
                 (4.27,.16,ivory,-.49),(4.43,.17,dark,-.41)]:
     arch(m,0,y,24.49,r,r,t,.64,17 if t==.44 else 1)
     for s in [-1,1]:
         box(m,s*(r+t/2),y,20.73,t,.64,7.52,.02)
-for s in [-1,1]:
-    x=1.71*s
-    opening(glass,x,-.36,22.67,1.48,17)
-    arch(stone,x,-.49,22.67,1.48,1.48,.2,.3)
-    for t in (-1,1):
-        box(stone,x+t*1.56,-.49,19.85,.18,.32,5.69)
-    for i in range(-3,4):
-        u=i*.4
-        z=22.67+sqrt(1.48**2-u*u)
-        line(iron,[(x+u,-.51,17),(x+u,-.51,z)],.024)
-    for i in range(12):
-        z=17.17+i*.58
-        w=sqrt(1.48**2-max(0,z-22.67)**2)
-        line(iron,[(x-w,-.51,z),(x+w,-.51,z)],.026)
-    for h in (19.4,21.73):
-        ring(iron,x,-.53,h,.65,.65,.042)
-        flower(x,-.56,h,.5,blue)
-    for u in [-1,1]:
-        ring(stone,s*2.14+u*.43,-.61,25.15,.41,.41,.085)
-disc(sky,0,-.53,25.51,1.79)
-for r,t,m in [(1.83,.16,stone),(1.61,.07,iron),(.46,.08,iron),(.31,.035,gold)]:
-    ring(m,0,-.69,25.51,r,r,t)
-for i in range(12):
-    a=i*pi/6
-    loop=[]
-    for j in range(24):
-        t=j*TAU/24
-        r=1.02+.55*cos(t)
-        u=.24*sin(t)
-        loop.append((r*cos(a)-u*sin(a),-.685,25.51+r*sin(a)+u*cos(a)))
-    line(iron,loop,.05,6,True)
+for i in range(-5,6):
+    x = i*.616
+    high=24.49+sqrt(3.49**2-x*x)
+    line(iron,[(x,-.53,17),(x,-.53,high)],.053 if i%3 else .077,8)
+for z in (19.43,22.6,25.68):
+    w=sqrt(3.49**2-max(z-24.49,0)**2)
+    box(iron,0,-.58,z,w*2,.12,.128)
+    for i in range(-5,6):
+        disc(bronze,i*.616,-.656,z,.073,.05,10)
 for s in [-1,1]:
     box(stone,s*4.14,-.52,24.45,1.34,.91,.23,.021)
     x=5.88*s
@@ -522,8 +464,7 @@ for s in [-1,1]:
     box(gray,x,-.42,23.68,1.48,.27,8.45,.04)
     box(stone,x,-.63,23.68,.2,.2,4.32,.023)
     box(stone,x,-.63,24.64,1.26,.2,.2,.023)
-    flower(x,-.78,24.64,.25,gold)
-light("Cold light through glass",(0,-1.17,24.3),(.65,.79,.88),100,3.1,(0,-13,17.8))
+light("Winter daylight",(0,-1.17,24.3),(1,1,1),82,3.1,(0,-13,17.8))
 window = finish()
 
 chalk=material("Carved lettering",(.62,.57,.49),rough=.87,texture=True)
@@ -542,7 +483,7 @@ for i in range(12):
     a=i*pi/6
     line(gold,[(r*cos(a),r*sin(a),h) for r,h in [(.76,1.28),(1.14,1.45),
          (1.37,1.76),(1.48,2.29),(1.48,2.45)]],.022)
-flower(0,-1.45,2.57,.28)
+
 urn=finish()
 
 start("08 | Chapel of the dead")
@@ -554,7 +495,35 @@ for i in range(-2,3):
     instance(archway,x,57.15)
     instance(window,x*68/57,68)
     box(dark,x,62.59,15.5,span+.08,10,.99)
-    box(void,x,61,10,span+.05,.6,10)
+    box(void,x,61.5,6.1,span+.05,.6,17.5)
+    box(gray,x,57.53,14.57,span,.99,.78,.03)
+    for sign in [-1,1]:
+        # Close each haunch and tie the columns into the ground-floor piers.
+        pts=[(x+sign*5.47*cos(j*pi/48),10.62+3.54*sin(j*pi/48)) for j in range(25)]
+        pts += [(x+sign*span/2,14.18),(x+sign*span/2,10.62)]
+        prism(gray,pts,57.62,1.03)
+        for j in range(11):
+            box(stone if j%3==0 else gray,x+sign*5.79,57.55,-1.08+j*1.11,1.58,1.19,1.08,.035)
+        for z,d,h in [(-.96,1.99,.75),(-.31,1.71,.46),(9.91,1.82,.27),(10.33,2.01,.46)]:
+            box(stone,x+sign*5.79,57.54,z,d,1.7,h,.047)
+    box(stone,x,57.45,-.91,10,1.82,.62,.05)
+    for q in [-1,1]:
+        box(bronze,x+q*2.43,57.75,3.67,4.78,.16,8.54,.04)
+        box(dark,x+q*2.43,57.62,3.67,4.22,.16,7.92,.06)
+        for j in range(9):
+            box(iron,x+q*(.49+j*.48),57.45,3.68,.37,.19,7.68,.038)
+        for z in (.28,3.8,7.16):
+            box(bronze,x+q*2.43,57.31,z,4.76,.2,.29,.029)
+            for j in range(8):
+                disc(gold,x+q*(.45+j*.56),57.18,z,.066,.08,12)
+        ring(gold,x+q*.52,57.15,3.35,.235,.31,.047)
+    for z,w,h in [(8.02,10.5,.38),(8.31,10.9,.23)]:
+        box(stone,x,57.54,z,w,1.8,h,.037)
+    box(gray,x,57.5,29.18,span,1.4,4.26,.033)
+    for z,h,d in [(27.55,.24,1.95),(28,.42,2.29),(29.45,.37,2.17),(30.71,.41,2.82),(31.15,.36,3.03)]:
+        box(stone,x,57.45,z,span,d,h,.039)
+    for j in range(-6,7):
+        box(gray,x+j,56.48,30.03,.45,.71,.76,.048)
     arch(stone,x,57.6,10.62,4.97,3.04,.58,1.22,21,.012)
     arch(ivory,x,57.6,10.62,4.85,2.92,.12,1.39)
     for j in range(-11,12):
@@ -569,14 +538,28 @@ for i in range(-2,2):
         instance(lantern,x,55.51,17.54)
     box(gray,x,57.7,24.85,2.26,1.15,4.95)
     box(dark,x,57.05,24.82,1.38,.24,3.99,.055)
-    flower(x,56.81,24.6,.57)
-    line(gold,[(x,56.81,23.15),(x,56.81,26.4)],.04)
-    light("Up-light | blue",(x-1.84,54.44,15.36),(.54,.73,.83),9,.8,(x,56.55,21.3))
+
+    light("Reflected light",(x-1.84,54.44,15.36),(1,1,1),6,.8,(x,56.55,21.3))
 for j in (-1,1):
-    light("Raking light",(j*15.8,53.5,25.65),(.59,.78,.92),77 if j<0 else 44,2.5,(j*9,57,20))
-    light("Crypt candle",(j*13,59,12.3),(.64,.74,.77),2,.45)
-light("Cornice light",(-4.9,53.36,19.4),(.6,.77,.93),51,2.9,(0,57,23.5))
-light("Lower fill",(0,48,10),(.62,.74,.79),52,6,(0,57,15))
+    light("Raking light",(j*15.8,53.5,25.65),(1,1,1),56 if j<0 else 32,2.5,(j*9,57,20))
+    light("Crypt candle",(j*13,59,12.3),(1,1,1),2,.45)
+light("Cornice light",(-4.9,53.36,19.4),(1,1,1),35,2.9,(0,57,23.5))
+light("Lower fill",(0,48,10),(1,1,1),36,6,(0,57,15))
+# Hexagonal returns, corner pilasters and connected gallery floor.
+for z,h,d in [(30.42,.5,2.01),(31.18,.8,2.36),(32.1,.92,3.04)]:
+    box(stone,0,68,z,79.2,d,h,.06)
+box(dark,0,68.95,6.44,80,1.15,17.38)
+box(gray,0,68.95,22.64,80,1.15,16.1)
+box(stone,0,68.95,-1.03,81,3,1.9,.074)
+for j in range(-5,6):
+    x=j*7.81
+    box(gray,x,69.54,14.64,1.36,1.39,31.21,.063)
+    box(stone,x,69.6,15.65,1.73,1.58,.72,.05)
+box(gray,0,69.45,15.54,81,.87,.48)
+for sign in [-1,1]:
+    box(gray,sign*32.51,56.85,14.94,1.8,2.2,32,.034)
+    cyl(stone,sign*32,55.8,-1.63,1.3,32.95,12)
+    box(gray,sign*35,64.91,15.52,5.39,6.62,1.02)
 module = finish()
 
 
@@ -656,7 +639,7 @@ def centerpiece(sec):
                 box(ivory,x,61.6,22.51,.38,.63,4.03,.03)
                 box(ivory,x,61.6,23.12,2.35,.63,.38,.03)
                 ring(bronze,x,61.52,23.12,.89,.89,.084)
-                flower(x,61.14,23.12,.315,gold)
+
                 candles(x,60.65,20.51,5)
         for j in (-1,1):
             swag(side*13.16+j*2.44,56.56,18.19,4.87,1.12,gold)
@@ -671,19 +654,18 @@ def centerpiece(sec):
             box(m,0,60,h,w,2.95,.19,.03)
         for s in [-1,1]:
             box(stone,s*2.78,58.67,20.12,.34,.45,1.68,.025)
-            for j in range(3):
-                flower(s*2.78,58.41,19.62+.51*j,.184,gold)
+
         for w,h in [(4.95,1.32),(4.78,1.15)]:
             line(gold,[(-w/2,58.69,20.12-h/2),(w/2,58.69,20.12-h/2),
                        (w/2,58.69,20.12+h/2),(-w/2,58.69,20.12+h/2)],.026,6,True)
         letters("JACOB  MARLEY" if sec=="E" else "TEMPUS  FUGIT",0,58.685,20.11,.609,chalk)
-        light("Inscription",(0,56.31,20.95),(.89,.87,.77),11,2.5,(0,59,19.85))
+        light("Inscription",(0,56.31,20.95),(1,1,1),8,2.5,(0,59,19.85))
         for side in (-1,1):
             candles(side*2.57,59.36,21.59,4)
         if sec=="E":
             prism(stone,[(-2.3,21.56),(2.3,21.56),(0,22.55)],60,2.66,.025)
             prism(dark,[(-1.76,21.69),(1.76,21.69),(0,22.41)],58.62,.12)
-            flower(0,58.5,22,.27)
+
             box(bronze,0,60,23.56,.33,.52,2.8,.037)
             box(bronze,0,60,24.05,1.8,.52,.33,.037)
             box(gold,0,59.72,23.56,.088,.06,2.56)
@@ -710,7 +692,7 @@ def centerpiece(sec):
                 chain(12.85*sign,56.25,24.1,11.9,3.51)
                 chain(12.85*sign,56.3,24.1,11.9,2.8)
         elif sec=="C":
-            # A brass hourglass silhouetted against the rose window.
+            # An hourglass against the barred opening.
             for z in (19.62,19.88,23.84,24.1):
                 cyl(bronze,0,61,z,1.66,.25,36)
                 cyl(gold,0,61,z+.035,1.7,.062,36)
@@ -728,11 +710,12 @@ def centerpiece(sec):
             arch(stone,0,61,22.34,1.35,1.35,.29,1.82,13)
             disc(dark,0,61,22.34,1.35,1.5)
             if sec=='F':
-                flower(0,60.15,22.26,1.1,gold,12)
+                box(stone,0,60.14,22.21,.236,.19,2.01,.019)
+                box(stone,0,60.14,22.53,1.47,.19,.245,.018)
             else:
                 disc(ivory,0,60.14,22.26,.98)
                 disc(dark,.31,60.06,22.46,.88)
-                flower(.46,59.98,22.46,.46,gold,6)
+
             swag(0,60.11,21.33,2.6,.64,gold)
             candles(0,59.63,19.61,6)
     for s in (-1,1):
@@ -750,6 +733,70 @@ for i,sec in enumerate("ABCDEF"):
     instance(features[sec],theta=a)
 
 
+# Scenic study only. The actual projection scenes share the architecture,
+# but omit the stage, flagstones and the presentation lighting.
+study=start("Crypt floor | presentation")
+for name in ("Circular stage","Apron trim","Center inlay"):
+    study.objects.link(bpy.data.objects[name])
+cyl(void,0,0,-2.61,67,1,6)
+# Concentric flagstone courses between the stage and the perimeter gates.
+for j in range(16):
+    r=20.9+j*2.77
+    count=round(TAU*r/4.8)
+    for k in range(count):
+        a=TAU*(k+j*.5)/count
+        da=pi/count-.016/r
+        vs=[(d*cos(t),d*sin(t),h) for h in [-1.62,-1.50] for d,t in
+             [(r,a-da),(r+2.74,a-da),(r+2.74,a+da),(r,a+da)]]
+        add([gray,gray,dark,gray,stone,gray][(73*k+13*j+int(42*sin(k*j)))%6],vs,
+            [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],.018)
+for r,z in [(21.38,-1.05),(20.63,-.56),(19.88,-.14)]:
+    cyl(gray,0,0,-1.55,r,1.55+z,128)
+    cyl(stone,0,0,z-.16,r+.06,.16,128)
+for j in range(6):
+    angle=TAU*j/6+pi/6
+    v=Vector((cos(angle),sin(angle),0))
+    light("Gallery bounce",v*37+Vector((0,0,18)),(1,.99,.96),91,16,
+          v*57+Vector((0,0,7)))
+    light("Soft spill",v*45+Vector((0,0,39)),(1,1,1),87,17,
+          v*58+Vector((0,0,23)))
+light("Stage pool",(-8,-3,40),(1,.97,.89),245,23,(0,0,0))
+light("Skylight",(0,-32,96),(1,1,1),640,57,(0,0,0))
+light("Architectural fill",(-48,-112,73),(1,1,1),3260,64,(0,-67,12))
+finish()
+studies=[]
+for label,loc,target,lens,ortho,size in [
+    ("Set_overview",(0,-150,200),(0,0,14),45,193,(2048,1560)),
+    ("Set_inside",(0,-51,16),(0,50,4.2),20,0,(2160,1010)),
+    ("Set_gallery",(-12.7,-62,21.5),(1,26,9),15,0,(2000,1070))]:
+    sc=bpy.data.scenes.new(label)
+    sc.collection.children.link(study)
+    sc.collection.children.link(land)
+    sc.world=bpy.data.worlds.new("Black box")
+    sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.006,.006,.006,1)
+    sc.render.engine='CYCLES'
+    sc.unit_settings.system='IMPERIAL'
+    sc.cycles.max_bounces=3
+    sc.cycles.samples=24
+    sc.cycles.use_denoising=True
+    sc.render.resolution_x,sc.render.resolution_y=size
+    sc.render.resolution_percentage=100
+    sc.render.filepath='//'+label+'.png'
+    sc.view_settings.view_transform='AgX'
+    sc.view_settings.look='AgX - Medium High Contrast'
+    cam=bpy.data.objects.new(label,bpy.data.cameras.new(label))
+    sc.collection.objects.link(cam)
+    cam.location=Vector(loc)*FT
+    cam.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
+    cam.data.lens=lens
+    cam.data.clip_end=200
+    if ortho:
+        cam.data.type='ORTHO'
+        cam.data.ortho_scale=ortho*FT
+    sc.camera=cam
+    studies.append(sc)
+
+
 def gpu():
     pref=bpy.context.preferences.addons["cycles"].preferences
     pref.refresh_devices()
@@ -757,7 +804,7 @@ def gpu():
         pref.compute_device_type='OPTIX'
         for dev in pref.devices:
             dev.use = dev.type=='OPTIX'
-        for sc in scenes+[house]:
+        for sc in scenes+studies+[house]:
             sc.cycles.device='GPU'
 
 
@@ -770,7 +817,10 @@ def render(sc,path,percent=100,samples=32):
 
 
 gpu()
-if '--test' in sys.argv:
+if '--views' in sys.argv:
+    for sc in studies:
+        render(sc,ROOT/'.local'/(sc.name+'.png'),40,5)
+elif '--test' in sys.argv:
     render(scenes[4], ROOT/'.local'/'study.png',65,8)
 else:
     if '--reuse' not in sys.argv:
@@ -800,12 +850,12 @@ else:
     for obj in house.objects:
         if obj.type=='LIGHT':
             obj.data.energy *= .022
-            obj.data.color = (.41,.54,1)
+            obj.data.color = (1,1,1)
         elif obj.name.startswith('Section '):
             obj.hide_render = True
     group = next(c for c in house.collection.children if c.name.startswith("05 "))
-    light("Pool of moonlight",(0,0,28),(.75,.76,1),222,17,(0,0,0))
-    house.world.node_tree.nodes['Background'].inputs[0].default_value=(.002,.003,.006,1)
+    light("Pool of moonlight",(0,0,28),(1,1,1),185,17,(0,0,0))
+    house.world.node_tree.nodes['Background'].inputs[0].default_value=(.003,.003,.003,1)
     house.camera = bpy.data.objects["House | across stage"]
     house.camera.data.lens=18
     house.camera.rotation_euler=(Vector((0,45,9.9))*FT-house.camera.location).to_track_quat('-Z','Y').to_euler()
@@ -817,7 +867,7 @@ else:
     for sc in scenes:
         sc.cycles.samples=48
         sc.render.filepath='//full/'+sc.name[-1]+'.png'
-    for sc in scenes+[house]:
+    for sc in scenes+studies+[house]:
         sc.cycles.device='CPU'  # Portable default on other workstations.
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':
@@ -825,6 +875,8 @@ else:
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Mausoleum.blend'),compress=True,relative_remap=False)
     gpu()
+    for sc in studies:
+        render(sc,OUT/(sc.name+'.png'),samples=20)
     render(house,OUT/'Audience.png',samples=24)
     house.camera=bpy.data.objects["House | from center"]
     house.camera.data.lens=12.4
