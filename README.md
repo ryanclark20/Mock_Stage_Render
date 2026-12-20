@@ -1,6 +1,6 @@
 # A Christmas Carol
 
-**Scenic review · Six projections in the round**
+**[Open the interactive scenic review](https://ryanclark20.github.io/Mock_Stage_Render/)** · Six projections in the round
 
 The audience previews show the artwork on the six separate screens in the
 mock theater. The set views show the modeled scenery around the stage with
@@ -13,21 +13,21 @@ cuts are provisional. Click any image for the full-size render.
 
 ### The ghost’s entrance
 
-[![Cold mist, smoking wicks and the last embers](Christmas_Carol/Bedchamber/Ghost/Motion/Hearth.webp)](Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4)
+[![Cold mist, smoking wicks and the last embers](Christmas_Carol/Bedchamber/Ghost/Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4)
 
 The flames have gone out. Smoke rises from the wicks as mist rolls
 through the room. A few coals still glow beneath the mantel.
 
-[Six stills and loops](Christmas_Carol/Bedchamber/Ghost/) · [Audience view](Christmas_Carol/Bedchamber/Ghost/Audience.png) · [Audience loop](Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Local gallery](Christmas_Carol/Bedchamber/Ghost/index.html)
+[Play the ghost cue](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#ghost) · [Six stills and loops](Christmas_Carol/Bedchamber/Ghost/) · [Audience view](Christmas_Carol/Bedchamber/Ghost/Audience.png) · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Open the gallery](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html)
 
 ### Before the entrance
 
-**Firelight study** · [Audience loop](Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Hearth projection](Christmas_Carol/Bedchamber/Motion/D.mp4) · [All six loops and Blender playback](Christmas_Carol/Bedchamber/Motion/)
+**Firelight study** · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Hearth projection](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) · [All six loops and Blender playback](Christmas_Carol/Bedchamber/Motion/)
 
-[![A low fire behind the grate and two mantel candles](Christmas_Carol/Bedchamber/Motion/Hearth.webp)](Christmas_Carol/Bedchamber/Motion/D.mp4)
+[![A low fire behind the grate and two mantel candles](Christmas_Carol/Bedchamber/Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4)
 
 The ten-second loop carries the flicker of sixteen candles around the room.
-Open [the motion viewer](Christmas_Carol/Bedchamber/Motion/index.html) locally
+Open [the motion viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html)
 to switch between the hearth detail, individual screens and the audience view.
 
 ![Late evening in the paneled recess](Christmas_Carol/Bedchamber/full/E.png)
@@ -42,7 +42,7 @@ red velvet. Screen E leaves a quiet paneled recess behind the physical bed.
 
 [Six projections](Christmas_Carol/Bedchamber/Six_projections.png) · [Side seat](Christmas_Carol/Bedchamber/Side_seat.png) · [Interior](Christmas_Carol/Bedchamber/Set_inside.png) · [Blender file](Christmas_Carol/Bedchamber/Bedchamber.blend) · [Room notes and depth maps](Christmas_Carol/Bedchamber/README.md)
 
-Open the [bedchamber viewer](Christmas_Carol/Bedchamber/review.html) locally
+Open the [bedchamber viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html)
 to switch between the unmasked artwork, screen cuts and depth maps.
 
 ## London square
@@ -52,9 +52,8 @@ other screens the road narrows into an alley, passes under a coach arch,
 or bends past a striped market stall. A single street plan drives both
 lighting cues. There are no signs or lettering on the buildings.
 
-Open [the comparison viewer](Christmas_Carol/London/review.html) from a
-local checkout to slide between daylight and dusk or inspect scene depth.
-For review on GitHub, use the images and links below.
+Open [the comparison viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/London/review.html) to
+slide between daylight and dusk or inspect scene depth.
 
 ### Winter daylight
 
@@ -90,8 +89,8 @@ beneath the stonework.
 
 [All six projections](Christmas_Carol/Vault/Six_projections.png) · [Inside](Christmas_Carol/Vault/Set_inside.png) · [Overhead](Christmas_Carol/Vault/Set_overview.png) · [Blender file](Christmas_Carol/Vault/Mausoleum.blend) · [Scene notes and depth maps](Christmas_Carol/Vault/README.md)
 
-Open the [comparison viewer](Christmas_Carol/Vault/review.html) from a local
-checkout and select **Compare** to move between versions. The audience seat
+Open the [comparison viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html)
+and select **Compare** to move between versions. The audience seat
 and physical screens stay fixed. The scenic lenses and room change.
 
 ### Earlier framing studies

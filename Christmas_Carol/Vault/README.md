@@ -1,6 +1,6 @@
 # A Christmas Carol · The close vault
 
-[Open the local comparison](review.html) · [Editable Blender scene](Mausoleum.blend) · [Earlier gallery](../README.md)
+[Open the comparison](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html) · [Editable Blender scene](Mausoleum.blend) · [Earlier gallery](../README.md)
 
 ![Marley's memorial, section E](full/E.png)
 
@@ -18,9 +18,8 @@ The theater, seats and physical screens remain in their original locations.
 [Oblique close-up from section D, row D, seat 13](Side_seat.png) · [Stage center](Stage_center.png) · [Inside the set](Set_inside.png) · [Gallery](Set_gallery.png) · [Overhead](Set_overview.png)
 
 The wide studies show an open-top scenic model. The audience preview shows
-the actual images mapped to the six provisional screen shapes. For a local
-comparison, open **review.html** with the parent Christmas_Carol folder
-intact. Try **Audience** and **Compare**, then move the divider. The same
+the actual images mapped to the six provisional screen shapes. Open the
+[comparison viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html). Try **Audience** and **Compare**, then move the divider. The same
 seat is used for both audience views. The set study viewpoints change with
 the size of the room.
 

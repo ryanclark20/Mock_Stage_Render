@@ -1,8 +1,8 @@
 # The ghost’s entrance
 
-[Audience view](Audience.png) · [Stage center](Stage_center.png) · [Audience loop](Motion/Audience.mp4) · [Blender playback](Motion/Ghost_Loop.blend)
+[Audience view](Audience.png) · [Stage center](Stage_center.png) · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Blender playback](Motion/Ghost_Loop.blend)
 
-[![The last embers beneath the extinguished mantel candles](Motion/Hearth.webp)](Motion/D.mp4)
+[![The last embers beneath the extinguished mantel candles](Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4)
 
 The room is already dark when this cue begins. The sash casts cold shadows
 over the walnut, smoke trails from sixteen wicks, and thin banks of mist
@@ -11,19 +11,19 @@ The stage remains open for the physical bed and the performer.
 
 ## Stills and loops
 
-Open [the gallery](index.html) locally with the Bedchamber folder intact.
+Open [the gallery](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html) in a browser.
 Choose **Play the ghost cue** to switch between firelight and the ghost
 cue at the same playback position. Use **Open still** for the matching
 full, masked or audience image.
 
 | Projection | Still | Masked still | Loop |
 | --- | --- | --- | --- |
-| A · Sash window | [Full](full/A.png) | [Masked](masked/A.png) | [A](Motion/A.mp4) |
-| B · Door knocker | [Full](full/B.png) | [Masked](masked/B.png) | [B](Motion/B.mp4) |
-| C · Linen press | [Full](full/C.png) | [Masked](masked/C.png) | [C](Motion/C.mp4) |
-| D · Hearth | [Full](full/D.png) | [Masked](masked/D.png) | [D](Motion/D.mp4) |
-| E · Paneled recess | [Full](full/E.png) | [Masked](masked/E.png) | [E](Motion/E.mp4) |
-| F · Drawn velvet | [Full](full/F.png) | [Masked](masked/F.png) | [F](Motion/F.mp4) |
+| A · Sash window | [Full](full/A.png) | [Masked](masked/A.png) | [A](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/A.mp4) |
+| B · Door knocker | [Full](full/B.png) | [Masked](masked/B.png) | [B](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/B.mp4) |
+| C · Linen press | [Full](full/C.png) | [Masked](masked/C.png) | [C](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/C.mp4) |
+| D · Hearth | [Full](full/D.png) | [Masked](masked/D.png) | [D](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4) |
+| E · Paneled recess | [Full](full/E.png) | [Masked](masked/E.png) | [E](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/E.mp4) |
+| F · Drawn velvet | [Full](full/F.png) | [Masked](masked/F.png) | [F](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/F.mp4) |
 
 ## Calling the cue
 

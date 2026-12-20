@@ -1,22 +1,21 @@
 # Firelight · Scrooge’s bedchamber
 
-[Across the stage](Audience.mp4) · [Hearth](D.mp4) · [Offline viewer](index.html) · [Blender playback](Bedchamber_Loop.blend)
+[Across the stage](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Hearth](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) · [Play the loops](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html) · [Blender playback](Bedchamber_Loop.blend)
 
 ![The mantel candles and the fire behind the iron grate](Hearth.webp)
 
 **10 seconds · 24 fps · 240 frames · silent**
 
-Download the Bedchamber folder and open **Motion/index.html** locally.
+Open [the motion viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html) in a browser.
 Select **Ghost cue** to compare [the room after the lights go out](../Ghost/).
-The hearth
-detail opens first. Select **Full** for the whole projection, **Masked** for
+The hearth detail opens first. Select **Full** for the whole projection, **Masked** for
 the provisional outline, or **Audience** for D, E and F across the stage.
 Pause and use **−1** or **+1** to step through the join in either direction.
 The viewer uses WebM on browsers without H.264 support.
 
 | A | B | C | D | E | F |
 | --- | --- | --- | --- | --- | --- |
-| [Sash](A.mp4) | [Door](B.mp4) | [Linen press](C.mp4) | [Hearth](D.mp4) | [Recess](E.mp4) | [Velvet](F.mp4) |
+| [Sash](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/A.mp4) | [Door](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/B.mp4) | [Linen press](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/C.mp4) | [Hearth](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) | [Recess](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/E.mp4) | [Velvet](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/F.mp4) |
 
 ## Playback and projection
 

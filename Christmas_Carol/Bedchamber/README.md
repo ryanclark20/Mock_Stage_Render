@@ -1,10 +1,10 @@
 # Scrooge’s bedchamber
 
-[The ghost’s entrance](Ghost/) · [Cold stills](Ghost/index.html) · [Audience loop in mist](Ghost/Motion/Audience.mp4)
+[The ghost’s entrance](Ghost/) · [Cold stills](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html) · [Audience loop in mist](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4)
 
-[Late evening in the theater](Audience.png) · [Editable Blender set](Bedchamber.blend) · [Local viewer](review.html) · [Six masked projections](Six_projections.png)
+[Late evening in the theater](Audience.png) · [Editable Blender set](Bedchamber.blend) · [Still viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html) · [Six masked projections](Six_projections.png)
 
-[Firelight animation](Motion/) · [Hearth loop](Motion/D.mp4) · [Audience loop](Motion/Audience.mp4) · [Local motion viewer](Motion/index.html)
+[Firelight animation](Motion/) · [Hearth loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Motion viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html)
 
 ![Frosted window, red velvet and candlelight](Set_drapery.png)
 
@@ -19,7 +19,7 @@ no exterior view or lettering in the projections.
 | --- | --- |
 | [![Original drapery](study/first_A.png)](study/first_A.png) | [![Gathered velvet](full/A.png)](full/A.png) |
 
-Open **Compare curtains** in the [local viewer](review.html) and drag the
+Open **Compare curtains** in the [still viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html) and drag the
 divider across screen A. The hanging points now have different spacing,
 with folds shaped independently from the brass rings to the hem. The
 cords gather the fabric at different heights. Compare the tied pair here
@@ -45,9 +45,9 @@ around the 38 ft stage.
 
 ## Projection files
 
-Open **review.html** from the local Bedchamber folder. Choose A–F and
+Open the [bedchamber viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html). Choose A–F and
 **Full**, **Masked** or **Depth**. Click the picture for its original size.
-On GitHub, use the links in the table.
+The table below links to individual images.
 
 ![All six bedchamber screens](Six_projections.png)
 

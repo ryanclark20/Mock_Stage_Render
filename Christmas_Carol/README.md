@@ -1,6 +1,8 @@
 # A Christmas Carol · The mausoleum
 
-**[See the new close vault](Vault/README.md)** · [Audience](Vault/Audience.png) · [Six projections](Vault/Six_projections.png) · [Local comparison](Vault/review.html)
+**[Open all five previews](https://ryanclark20.github.io/Mock_Stage_Render/)**
+
+**[See the new close vault](Vault/README.md)** · [Audience](Vault/Audience.png) · [Six projections](Vault/Six_projections.png) · [Compare views](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html)
 
 ![Close vault around the stage](Vault/Set_inside.png)
 

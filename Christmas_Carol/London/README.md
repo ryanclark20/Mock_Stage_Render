@@ -5,10 +5,8 @@ brick houses, timber-framed gables and an arch over the coach entrance.
 Follow the lettering on the comparison sheets to find each street. No
 letters appear on the buildings or in the playback files.
 
-**For local review**, open [review.html](review.html) in a browser with
-the London folder intact. Select a section, choose **Compare** and move
+Open the [London viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/London/review.html) in a browser. Select a section, choose **Compare** and move
 the divider. Switch to **Depth** to check the distance to the facades.
-On GitHub, use the images and table below.
 
 ## Winter daylight
 
