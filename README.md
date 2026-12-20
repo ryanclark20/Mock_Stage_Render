@@ -11,15 +11,15 @@ cuts are provisional. Click any image for the full-size render.
 
 ## Scrooge’s bedchamber
 
-![Late evening in the four-poster recess](Christmas_Carol/Bedchamber/full/E.png)
+![Late evening in the paneled recess](Christmas_Carol/Bedchamber/full/E.png)
 
 A few coals still glow in the grate. Brass sconces light the walnut
 paneling, and cold light filters through frosted glass between folds of
-red velvet. The bed sits just beyond the stage in a shallow recess.
+red velvet. Screen E leaves a quiet paneled recess behind the physical bed.
 
 | From the audience | Inside the room |
 | --- | --- |
-| [![From the seats](Christmas_Carol/Bedchamber/Audience.png)](Christmas_Carol/Bedchamber/Audience.png) | [![The bed and drapes](Christmas_Carol/Bedchamber/Set_bed.png)](Christmas_Carol/Bedchamber/Set_bed.png) |
+| [![From the seats](Christmas_Carol/Bedchamber/Audience.png)](Christmas_Carol/Bedchamber/Audience.png) | [![Tied velvet and candlelight](Christmas_Carol/Bedchamber/Set_drapery.png)](Christmas_Carol/Bedchamber/Set_drapery.png) |
 
 [Six projections](Christmas_Carol/Bedchamber/Six_projections.png) · [Side seat](Christmas_Carol/Bedchamber/Side_seat.png) · [Interior](Christmas_Carol/Bedchamber/Set_inside.png) · [Blender file](Christmas_Carol/Bedchamber/Bedchamber.blend) · [Room notes and depth maps](Christmas_Carol/Bedchamber/README.md)
 

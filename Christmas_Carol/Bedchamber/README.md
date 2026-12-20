@@ -2,12 +2,28 @@
 
 [Late evening in the theater](Audience.png) · [Editable Blender set](Bedchamber.blend) · [Local viewer](review.html) · [Six masked projections](Six_projections.png)
 
-![The bed recess seen from the stage](Set_bed.png)
+![Frosted window, red velvet and candlelight](Set_drapery.png)
 
-Warm candlelight catches the fluting around the bed. A line of cold light
-falls across the wool coverlet. A polished brass knocker catches
-the light across the room, and a few embers glow beneath the looking glass.
-The window glass is opaque, with no exterior and no lettering in the scene.
+The bed is a physical stage prop. Screen E leaves the center of the walnut
+recess clear, framed by two brass sconces and tied velvet. The other walls
+hold the closed door, linen press, hearth and frosted sash windows. There is
+no exterior view or lettering in the projections.
+
+## Lighting and drapery study
+
+| First pass | Second pass |
+| --- | --- |
+| [![Original drapery](study/first_A.png)](study/first_A.png) | [![Gathered velvet](full/A.png)](full/A.png) |
+
+Open **Compare curtains** in the [local viewer](review.html) and drag the
+divider across screen A. The hanging points now have different spacing,
+with folds shaped independently from the brass rings to the hem. The
+cords gather the fabric at different heights. Compare the tied pair here
+with the nearly closed curtains on [F](full/F.png).
+
+The raised walnut panels catch narrow highlights along their beveled edges.
+Grain, wax and tarnish vary across the surfaces. Each sash pane has its
+own frosted rim, and the light through the glass falls off toward the sill.
 
 ## From the seats
 
@@ -37,7 +53,7 @@ On GitHub, use the links in the table.
 | B · Door knocker | [Full](full/B.png) | [Masked](masked/B.png) | [16-bit](depth/B.png) |
 | C · Linen press | [Full](full/C.png) | [Masked](masked/C.png) | [16-bit](depth/C.png) |
 | D · Last embers | [Full](full/D.png) | [Masked](masked/D.png) | [16-bit](depth/D.png) |
-| E · Four-poster | [Full](full/E.png) | [Masked](masked/E.png) | [16-bit](depth/E.png) |
+| E · Paneled recess | [Full](full/E.png) | [Masked](masked/E.png) | [16-bit](depth/E.png) |
 | F · Drawn velvet | [Full](full/F.png) | [Masked](masked/F.png) | [16-bit](depth/F.png) |
 
 Each 1920 × 581 still stays upright. Use **full** when the playback system
@@ -52,12 +68,13 @@ and projector alignment.
 
 Open **Bedchamber.blend** in Blender 5.3. The **House** scene uses packed
 stills. **Panel A** through **Panel F** share the same modeled room.
-**Set_inside** and **Set_bed** show the room with its coffered ceiling.
+**Set_inside** and **Set_drapery** show the room with its coffered ceiling.
 **Set_overview** omits the ceiling. The side-seat camera is in House.
 
 The main walls stand 23.5 ft from stage center with an 11.5 ft ceiling.
-The bed wall steps back to 27.22 ft, with the front posts 19.8 ft from
-the center along the E axis. These are scenic choices. All six scenic
+The wall behind E steps back to 27.22 ft. This is a scenic choice.
+The physical bed’s size and blocking are independent of the model.
+All six scenic
 cameras share the 5 ft center eye. Their near-level framing keeps a
 domestic scale. The original calibrated Output cameras handle the masks.
 

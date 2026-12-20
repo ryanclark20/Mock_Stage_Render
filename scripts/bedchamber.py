@@ -47,47 +47,84 @@ def surface(name,base,kind='wood',cross=False):
         albedo=ramp(figure,[(.24,c(.3)),(.4,c(.55)),(.49,base),(.54,c(.69)),(.64,c(1.56)),(.75,c(.79))],
                     -1450,410,'Walnut figure')
         fibres=ramp(pores,[(.33,.32),(.44,.73),(.54,1.18),(.68,.67)],-1450,33,'Fine grain')
-        feed(bs.inputs[0],tint(albedo,fibres,.74,-980,365,'Heartwood'))
-        feed(bs.inputs['Roughness'],ramp(wear,[(.28,.22),(.68,.49)],-1000,-54,'Wax'))
-        feed(bs.inputs['Normal'],relief(pores,-650,-364,.0012,.34,'Raised grain'))
-        bs.inputs['Coat Weight'].default_value=.19
-        bs.inputs['Coat Roughness'].default_value=.29
+        growth=node('TexWave',-1700,1070,'Cut through growth rings')
+        growth.wave_type='BANDS'
+        growth.bands_direction='Z' if cross else 'X'
+        feed(growth.inputs[0],stretch.outputs[0])
+        for key,value in [('Scale',.715),('Distortion',5.6),('Detail',3.8),('Detail Scale',.64)]:
+            growth.inputs[key].default_value=value
+        rings=ramp(growth.outputs['Fac'],[(.09,.51),(.21,.807),(.78,1.124),(.95,1.18)],
+                   -1390,881,'Latewood')
+        grain=tint(albedo,fibres,.84,-1090,370,'Heartwood')
+        feed(bs.inputs[0],tint(grain,rings,.66,-796,478,'Rift cut'))
+        polish=calc('ADD',calc('MULTIPLY',wear,.61,-1480,-452,'Wax'),
+                    calc('MULTIPLY',figure,.39,-1480,-654,'Oil'),-1255,-450,'Polish')
+        feed(bs.inputs['Roughness'],ramp(polish,[(.32,.246),(.53,.387),(.7,.545)],-1000,-54,'Wear'))
+        micro=relief(pores,-907,-457,.00177,.43,'Open grain')
+        feed(bs.inputs['Normal'],relief(rings,-599,-377,.00146,.38,'Annual rings',micro))
+        bs.inputs['Coat Weight'].default_value=.127
+        bs.inputs['Coat Roughness'].default_value=.32
     elif kind=='brass':
         bs.inputs['Metallic'].default_value=.94
-        feed(bs.inputs['Roughness'],ramp(wear,[(.29,.13),(.65,.275)],-900,-40,'Hand polished'))
-        feed(bs.inputs['Base Color'],ramp(wear,[(.32,c(.59)),(.55,base),(.74,c(1.2))],-840,360,'Tarnish'))
+        feed(bs.inputs['Roughness'],ramp(wear,[(.29,.113),(.56,.231),(.68,.378)],-900,-40,'Hand polished'))
+        feed(bs.inputs['Base Color'],ramp(wear,[(.295,c(.29)),(.443,c(.8)),(.568,base),(.74,c(1.2))],-840,360,'Tarnish'))
         feed(bs.inputs['Normal'],relief(pores,-550,-310,.00032,.17,'Burnishing'))
     else:
-        nap=noise(pos,110,2,-1450,-810,'Short pile')
-        bs.inputs['Sheen Weight'].default_value=.42 if kind=='velvet' else .18
-        bs.inputs['Sheen Roughness'].default_value=.48
-        bs.inputs['Sheen Tint'].default_value=(*c(2.1),1)
+        nap=noise(pos,84,3,-1450,-810,'Short pile')
+        bs.inputs['Sheen Weight'].default_value=.43 if kind=='velvet' else .18
+        bs.inputs['Sheen Roughness'].default_value=.34
+        bs.inputs['Sheen Tint'].default_value=(.362,.033,.024,1) if kind=='velvet' else (*c(1.63),1)
         bs.inputs['Roughness'].default_value=.79
-        feed(bs.inputs['Base Color'],ramp(wear,[(.26,c(.76)),(.67,c(1.13))],-840,360,'Dye'))
-        feed(bs.inputs['Normal'],relief(nap,-550,-310,.00066,.28,'Weave'))
+        feed(bs.inputs['Base Color'],ramp(wear,[(.28,c(.784)),(.51,base),(.68,c(1.155))],-840,360,'Dye'))
+        feed(bs.inputs['Normal'],relief(nap,-550,-310,.00089,.39,'Weave'))
     return m
 
 
 oak=surface('Dark walnut | stiles',(.105,.040,.017))
-burl=surface('Bookmatched walnut',(.158,.061,.025))
+burl=surface('Bookmatched walnut',(.145,.057,.024))
 rail=surface('Walnut | rail',(.129,.046,.017),cross=True)
 edge=surface('Polished bead',(.208,.087,.032))
 ebony=surface('Ebonised moulding',(.028,.012,.007))
 brass=surface('Polished brass',(.93,.562,.185),'brass')
 gilt=surface('Aged golden braid',(.442,.235,.055),'linen')
-ruby=surface('Oxblood velvet',(.268,.004,.009),'velvet')
+ruby=surface('Oxblood velvet',(.176,.0041,.0065),'velvet')
 wine=surface('Shadow velvet',(.114,.0038,.008),'velvet')
-linen=surface('Unbleached linen',(.382,.299,.226),'linen')
-quilt=surface('Quilted wool',(.114,.072,.049),'linen')
 iron=material('Cast iron',(.017,.015,.013),.52,.41,True)
 void=material('Cold recess',(.004,.003,.002))
 wax=material('Tallow',(.81,.65,.41),rough=.49)
 flame=material('Candle core',(1,.53,.176),glow=38)
-blue=material('Frosted inner glass',(.264,.435,.774),texture=True,glow=.372)
+def frost():
+    m=material('Frost | obscured glass',(.32,.54,.85),glow=.74)
+    nt=m.node_tree
+    node,feed,calc,noise,ramp,tint,_=scenic_look.build(nt)
+    p=node('TexCoord',-1810,300,'Sash').outputs['Object']
+    axes=node('SeparateXYZ',-1630,660,'Height')
+    feed(axes.inputs[0],p)
+    height=calc('MULTIPLY',axes.outputs['Z'],.11,-1390,736,'Height fraction')
+    lightfall=ramp(height,[(0,(.033,.065,.113)),(.49,(.145,.278,.467)),(.85,(.58,.735,.987)),
+        (1,(.291,.435,.593))],-1080,787,'Moonlit upper pane')
+    frost=noise(p,2.67,6,-1550,250,'Condensation')
+    ice=ramp(frost,[(.26,.305),(.432,.718),(.607,1.03),(.75,1.39)],-1230,259,'Frost')
+    fine=noise(p,54,3,-1550,-217,'Crystals')
+    film=tint(ice,fine,.382,-894,232,'Uneven film')
+    # Condensation collects near the timber muntins, with granular edges.
+    uv=node('TexCoord',-1650,-725,'One pane').outputs['UV']
+    dist=node('VectorMath',-1380,-728,'Distance to pane centre')
+    dist.operation='DISTANCE'
+    feed(dist.inputs[0],uv)
+    dist.inputs[1].default_value=(.5,.5,0)
+    crystal=calc('MULTIPLY',frost,.197,-1330,-457,'Clouded edges')
+    border=calc('ADD',dist.outputs['Value'],crystal,-1070,-605,'Ice line')
+    rim=ramp(border,[(.33,1.18),(.54,.94),(.565,1.25),(.624,.72),(.71,.41)],-875,-538,'Frozen perimeter')
+    pane=tint(lightfall,film,.86,-572,480,'Opaque glass')
+    feed(nt.nodes.get('Emission').inputs[0],tint(pane,rim,.75,-313,377,'Edge diffusion'))
+    return m
+
+blue=frost()
 coal=material('Banked coals',(1,.137,.012),texture=True,glow=1.74)
 slate=material('Veined black marble',(.062,.051,.041),.08,.29,True)
 mirror=material('Foxed silver',(.145,.131,.111),.84,.39,True)
-parts.contact_shadows([oak,burl,rail,edge,ebony,ruby,wine,quilt,slate],1.06,.77)
+parts.contact_shadows([oak,burl,rail,edge,ebony,ruby,wine,slate],.84,.69)
 
 
 def cloth(mat,point,nu,nv):
@@ -100,8 +137,12 @@ def cloth(mat,point,nu,nv):
 
 def smooth(group):
     for obj in group.objects:
-        if obj.type=='MESH' and obj.data.materials[0] in (ruby,wine,quilt,linen):
+        if obj.type=='MESH' and obj.data.materials[0] in (ruby,wine):
             obj.data.polygons.foreach_set('use_smooth',[True]*len(obj.data.polygons))
+            if obj.data.materials[0]==ruby:
+                hem=obj.modifiers.new('Lined edges','SOLIDIFY')
+                hem.thickness=.017
+                hem.offset=0
     return group
 
 
@@ -118,6 +159,15 @@ def panel(x,y,z,w,h,ornate=False):
     frame(x,y-.112,z,w-.39,h-.39,.108,oak)
     frame(x,y-.09,z,w-.68,h-.68,.045,edge,.076)
     if ornate and w>1.65:
+        # A stepped, sloping field catches the light inside the flat rails.
+        if w>2.09 and h>2.08:
+            corners=[(-1,-1),(1,-1),(1,1),(-1,1)]
+            profile=[(.42,.065),(.48,.083),(.515,.112),(.68,.158),(.727,.171)]
+            vs=[(x+s*(w/2-inset),y-depth,z+t*(h/2-inset))
+                for inset,depth in profile for s,t in corners]
+            fs=[(j*4+k,j*4+(k+1)%4,j*4+(k+1)%4+4,j*4+k+4)
+                for j in range(len(profile)-1) for k in range(4)]
+            add(burl,vs,fs+[(16,17,18,19)])
         a,b=w/2-.465,h/2-.465
         for s in [-1,1]:
             for t in [-1,1]:
@@ -166,7 +216,7 @@ def candle(x,y,z,h):
     cyl(wax,x,y,z,.084,h,24)
     cyl(iron,x,y,z+h,.012,.089,10)
     lathe(flame,x,y,z+h+.042,[(0,.021),(.06,.058),(.13,.037),(.229,.004)],18)
-    light('Tallow | warm falloff',(x,y-.052,z+h+.197),(1,.416,.117),7.4,.176)
+    light('Tallow | warm falloff',(x,y-.052,z+h+.197),(1,.445,.161),8.67,.192)
 
 
 def sconce(x,y,z):
@@ -190,114 +240,147 @@ def sconce(x,y,z):
     disc(brass,x,y-.147,z-.06,.146,.183,24)
 
 
-def curtain(x,y,top,bottom,w,side,pulled=.68):
-    # Coordinates run from outer edge to the opening. Compress the folds
-    # into a tied waist and let them fan back out at the hem.
-    def p(u,v):
-        tie=exp(-((v-.61)/.222)**2)
-        t=1-pulled*tie-.04*sin(pi*u)*sin(pi*v*2+side)
-        phase=TAU*(6.52*u+.128*sin(12*u+6*v)+.098*cos(5*v)+.143*sin(17*u-2*v+side))
-        xx=x+side*w*(u*t+.032*sin(6*v+.1)-.059*tie+.016*side*sin(v*8))
-        yy=y-(.162*sin(phase)+.045*cos(phase*2)+.037*sin(16*u+v*5))*(.65+.67*t)-.171*sin(pi*v)-.044*sin(77*u+4*v)-.046*sin(21*u+11*v)
-        if w<1.5:
-            # Gather the inner bed hanging clear of the footboard.
-            xx-=side*.762*max(0,(v-.583)/.417)**.731*u
-            yy-=.267*max(0,(v-.44)/.56)
-        zz=top-(top-bottom)*v+.073*(v**8)*sin(phase+1.04)-.103*sin(pi*u)*sin(pi*v)
-        return xx,yy,zz
-    cloth(ruby,p,126,63)
-    for u in [.96,.99]:
-        line(gilt,[p(u,j/88) for j in range(89)],.014)
-    if pulled<.36:
+def drape(x,y,top,w,side,gather,seed):
+    """Loft irregular rolled folds between individual brass rings and the hem."""
+    r=random.Random(seed)
+    count=max(5,round(w*2.42))
+    widths=[r.uniform(.43,1.53) for _ in range(count)]
+    spans=[w*d/sum(widths) for d in widths]
+    waist=r.uniform(.545,.64)
+    pulled=gather>.38
+    # Each hanging point has a different take-up. A high ridge can divide
+    # into two lower ones or flatten as the bolt opens toward the hem.
+    knots=[]
+    offset=0
+    for i,dx in enumerate(spans):
+        depth=r.uniform(.233,.531)
+        lean=r.uniform(-.095,.115)
+        apex=r.uniform(.18,.77)
+        elbow=r.uniform(-.099,.194)
+        toe=r.uniform(-.114,.134)
+        if i%3==0:
+            depth*=.59
+        peak=apex*dx
+        profile=[(0,.022),(.16*peak,-.29),(.63*peak,-.921),(peak,-1),
+                 (peak+.19*(dx-peak),-.90),(peak+.59*(dx-peak),-.34),
+                 (dx*.85,-.27),(dx*.934,-.14)]
+        for k,(a,d) in enumerate(profile):
+            notch=[0,.04,.31,1,.72,.286,.14,0][k]
+            knots.append((offset+a,d*depth,lean,elbow,toe,notch,dx))
+        offset+=dx
+    knots.append((w,-.198,0,0,.026,0,.22))
+    # Interpolate curved surfaces through the pinch, face and return.
+    def spline(k,t):
+        a,b,c,d=[knots[max(0,min(len(knots)-1,j))] for j in [k-1,k,k+1,k+2]]
+        return tuple(bi+.5*t*((ci-ai)+t*((2*ai-5*bi+4*ci-di)+
+               t*(3*(bi-ci)+di-ai))) for ai,bi,ci,di in zip(a,b,c,d))
+    def point(k,t,v):
+        u,d,lean,elbow,toe,notch,dx=spline(k,t)
+        f=u/w
+        # The cord is a local constraint. Below it the drop is almost vertical.
+        if pulled:
+            lower=max(0,(v-waist)/(1-waist))
+            lift=min(1,v/waist)
+            ease=lift**3.44 if v<waist else 1-.235*lower**.41
+            compression=exp(-((v-waist)/.046)**2)
+            gather_at_v=gather*ease
+            tip=.05*f*ease+.128*lower**2
+            draw=f**1.52*(1-lift)*lift
+            tension=v-waist+.18*f
+            wrinkle=(.089*exp(-(tension/.016)**2)-.135*exp(-((tension+.041)/.03)**2)
+                     +.083*exp(-((tension+.141)/.043)**2))*f**.84
+        else:
+            ease=0
+            compression=0
+            gather_at_v=gather*v**.79
+            tip=.082*v*v
+            draw=wrinkle=0
+        slack=4*v*(1-v)
+        fullness=.89-.54*compression+.34*v-.41*slack*notch*elbow
+        pos=u*(1-gather_at_v)-tip+lean*slack+toe*v*v
+        pos+=v**12*(toe+.038)*2.33+notch*dx*.121*exp(-v*17)
+        pos+=.215*elbow*exp(-((v-.84)/.118)**2)
+        front=d*fullness-.55*draw+.045*compression-wrinkle
+        front+=.082*notch*exp(-v*13)
+        front-=elbow*exp(-((v-.285-.248*f)/.196)**2)
+        front+=lean*notch*exp(-((v-.391+.132*f)/.153)**2)
+        front-=v**8*(.18+toe)
+        drop=top*(1-v)+v**9*(.058+toe*.31)-1.086*draw
+        drop-=notch*(.056+dx*.063)*exp(-v*12)
+        return (x+side*pos,y+front,drop)
+    # Sewn hem, narrow double braid down the leading edge, rounded lining.
+    nu,nv=(len(knots)-1)*3,114
+    def shape(u,v):
+        idx=min(nu,round(u*nu))
+        return point(idx//3,(idx%3)/3,v)
+    cloth(ruby,shape,nu,nv)
+    for idx,rad,m in [(nu,.027,wine),(nu-1,.014,gilt),(0,.029,wine)]:
+        line(m,[shape(idx/nu,j/nv) for j in range(nv+1)],rad,8)
+    line(wine,[shape(j/nu,1) for j in range(nu+1)],.028,8)
+    for i in range(count+1):
+        a=x+side*knots[8*i][0]
+        line(brass,[(a,y+.119*cos(j*TAU/28),top+.122+.129*sin(j*TAU/28)) for j in range(28)],.021,8,True)
+        cyl(brass,a,y,top-.076,.033,.131,12)
+    if not pulled:
         return
-    z=top-.61*(top-bottom)
-    a=p(0,.61)[0]
-    b=p(1,.61)[0]
-    tx=.32*a+.68*b
-    ty=y-.515
-    for h in [0,.062,.124]:
-        path=[]
-        for j in range(64):
-            f=j*TAU/64
-            path.append(((a+b)/2+side*(abs(b-a)/2+.036)*cos(f),
-                         y-.18-.349*sin(f),z+h-.107*sin(f)))
-        line(gilt,path,.033,9,True)
-    z-=.056
-    line(gilt,[(tx,ty,z),(tx+.114*side,ty-.08,z-.31),(tx+.086*side,ty-.11,z-.57)],.029)
-    lathe(gilt,tx+.086*side,ty-.11,z-1.01,[(0,.124),(.31,.069),(.345,.087),(.4,.095),(.47,.04)],24)
-    cyl(brass,tx+.086*side,ty-.11,z-.71,.093,.054)
+    # Rope follows the bundle width, with a separate tasseled drop.
+    pts=[shape(i/nu,waist) for i in range(nu+1)]
+    mid=Vector([(min(p[j] for p in pts)+max(p[j] for p in pts))/2 for j in range(3)])
+    a=(max(p[0] for p in pts)-min(p[0] for p in pts))/2+.065
+    b=(max(p[1] for p in pts)-min(p[1] for p in pts))/2+.118
+    def cord(t,h):
+        return (mid.x+a*cos(t),mid.y+b*sin(t),mid.z+.116*sin(t)+.083*side*cos(t)+h)
+    for h in [-.042,.035]:
+        line(gilt,[cord(TAU*j/72,h) for j in range(72)],.042,10,True)
+    tx,ty,tz=cord(-pi/2,0)
+    for i in [-1,1]:
+        ax=tx+side*i*.095
+        bz=tz-.46-.115*i
+        line(gilt,[(tx,ty,tz),(ax,ty-.052,tz-.16),(ax,ty-.084,bz+.081)],.026)
+        lathe(gilt,ax,ty-.084,bz,[(-.47,.117),(-.39,.12),(-.073,.067),(0,.087),
+                                    (.046,.108),(.097,.06),(.131,.039)],32,.136)
+        cyl(brass,ax,ty-.084,bz-.05,.098,.066)
 
 
-def swag(x,y,z,w,drop):
-    def p(u,v):
-        sag=sin(pi*u)**.81
-        return (x+w*(u-.5),y-.22*sag-.084*sin(5.5*pi*v+.3)*(.32+.68*sag),
-                z-.057*v-(.14+v*(drop-.14))*sag)
-    cloth(ruby,p,98,45)
-    for v in [.88,1]:
-        line(gilt,[p(j/100,v) for j in range(101)],.022)
-    for j in range(1,56):
-        a,b,c=p(j/56,1)
-        cyl(gilt,a,b,c-.082,.012,.088,6)
+def pole(x,y,z,w):
+    line(brass,[(x-w/2-.42,y,z),(x+w/2+.42,y,z)],.047,20)
+    for side in [-1,1]:
+        a=x+side*w/2
+        disc(brass,a+.439*side,y,z,.116,.189)
+        line(brass,[(a+.211*side,y,z),(a+.211*side,y+.976,z-.096)],.048,12)
 
 
-def window(x,y,w,pulled=.68):
-    # Opaque emissive frost behind a closed sash. No exterior is modeled.
-    box(ebony,x,y-.32,5.85,w+.587,.413,8.87,.04)
-    box(blue,x,y-.543,5.83,w,.064,8.37,.021)
-    frame(x,y-.585,5.83,w+.24,8.55,.13,oak,.18)
+def window(x,y,w,left,right,opening,top):
+    # A closed sash with opaque, unevenly frosted glazing.
+    z=5.36
+    box(ebony,x,y-.32,z,w+.72,.457,7.729,.046)
+    for i in range(4):
+        for j in range(4):
+            box(blue,x+(i-1.5)*w/4,y-.566,z+(j-1.5)*1.834,w/4,.064,1.834)
+    frame(x,y-.654,z,w+.24,7.53,.13,oak,.187)
     for i in [-1,0,1]:
-        box(ebony,x+i*w/4,y-.628,5.8,.071 if i else .175,.113,8.3,.012)
-        box(oak,x,y-.628,5.8+i*2.06,w,.111,.097 if i else .206,.013)
-    box(rail,x,y-.595,1.56,w+.85,.779,.222,.03)
-    rod=y-1.062
-    line(brass,[(x-w*.5-.842,rod,10.08),(x+w*.5+.842,rod,10.08)],.06,16)
+        box(ebony,x+i*w/4,y-.685,z,.062 if i else .134,.119,7.302,.012)
+        box(oak,x,y-.691,z+i*1.834,w,.133,.082 if i else .171,.014)
+    box(rail,x,y-.605,1.572,w+.884,.838,.23,.041)
+    box(edge,x,y-.613,1.746,w+.994,.92,.103,.018)
+    # The left and right drops have independent widths, gathers and seeds.
+    rod=y-1.186
+    width=w+1.37
+    pole(x,rod,top+.122,width)
+    shift=.068 if x>0 else -.178
+    for side,pull in [(-1,left),(1,right)]:
+        extent=width/2-opening/2+shift*side
+        drape(x+side*width/2,rod,top,extent,-side,pull,round((x+10)*100)+side)
+    cool=(.392,.524,.909)
+    light('Through the frost',(x,rod+.229,6.315),cool,29,2.72,(x+1,y-10,4))
     for s in [-1,1]:
-        disc(brass,x+s*(w*.5+.857),rod,10.08,.148,.24,24)
-        curtain(x+s*(w/2+.56),rod-.07,10.06,.152,w/2+(.58 if pulled<.1 else .5),-s,pulled)
-        swag(x+s*w*.24,rod-.43,10.15,w*.553,1.485)
-    light('Winter glass',(x,y-1.84,6.47),(.284,.533,1),51,3.39,(x+1,y-11,4))
-    for s in [-1,1]:
-        light('Blue selvedge',(x+s*.428,y-2.55,6.95),(.314,.556,1),2.5,.93,(x+s*w*.49,y-1,5.04))
+        light('Silvery edge',(x+s*.218,rod-1.866,6.73),cool,1.64,2.84,
+              (x+s*w*.36,rod,5.08),radians(116))
 
 
-def bedding():
-    # A draped coverlet with a turned-back sheet and two independently
-    # stuffed pillows. The front fold drops past the edge of the mattress.
-    def cover(u,v):
-        a=2*u-1
-        b=2*v-1
-        turn=max(0,abs(a)-.86)/.14
-        fall=max(0,.14-v)/.14
-        ripple=.056*sin(28*u+2.3*sin(v*7))+.027*sin(61*u+9*v)+.024*cos(v*37+9*u)
-        return (3.29*(a-.115*turn**1.7*(1 if a>0 else -1)),
-                19.01+7.576*(v+.107*fall**1.7),
-                3.04-1.14*turn**1.57-1.044*fall**1.72+.119*(1-b*b)+ripple)
-    cloth(quilt,cover,105,92)
-    for v in [.06,.08]:
-        line(gilt,[cover(j/101,v) for j in range(102)],.018)
-    def fold(u,v):
-        x,y,z=cover(u,.558+.188*v+.036*sin(6*u)+.018*cos(12*u))
-        return x,y,z+.013+.061*sin(pi*v)+.024*cos(u*23+2*v)*sin(pi*v)
-    cloth(linen,fold,106,37)
-    for s in [-1,1]:
-        # The front and back skins meet along the same stitched seam.
-        def pillow(u,v,face=1):
-            a=2*u-1
-            b=2*v-1
-            p=max(0,(1-a*a)*(1-b*b))
-            pleat=.037*sin(a*21+b*5+s)*abs(a)**3+.018*sin(21*b-a*3)*abs(b)**3
-            loft=face*.434*p**.47+pleat
-            return (s*1.189+1.167*a*(1-.125*b*b),
-                    25.16+.678*b+.213*a*s-.814*loft,
-                    3.478+.612*b+.51*loft-.11*a*s+.049*cos(5*a)*b+.073*s)
-        for face in [-1,1]:
-            cloth(linen,lambda u,v:pillow(u,v,face),54,32)
-        for edgepath in [lambda t:pillow(t,1),lambda t:pillow(0,t),lambda t:pillow(1,t)]:
-            line(linen,[edgepath(j/56) for j in range(57)],.019)
-
-
-def bed():
+def recess():
+    # Leave the center entirely clear for the real prop. The returns frame
+    # the acting area with low-key walnut panels, no duplicate silhouette.
     wall(-W/2,-4.96)
     wall(4.96,W/2)
     wall(-5.07,5.07,27.22)
@@ -308,53 +391,13 @@ def bed():
     box(ebony,0,23.23,10.83,10.58,.71,1.51,.043)
     for z,h,d,m in [(10.1,.2,.84,edge),(10.32,.16,.92,rail),(10.99,.23,1.04,edge)]:
         box(m,0,23.25,z,10.5,d,h,.025)
-    # Turned posts and polished collars sit beyond the deck perimeter.
-    for s in [-1,1]:
-        for y in [19.8,26.46]:
-            x=s*3.096
-            lathe(oak,x,y,0,[(0,.23),(.15,.301),(.31,.22),(.58,.17),(1,.246),
-                    (1.3,.24),(1.47,.28),(2.49,.204),(2.62,.229),(2.69,.245),
-                    (2.83,.182),(3.16,.287),(3.37,.257),(3.57,.147),(3.61,.176),
-                    (3.72,.17),(3.84,.124),(5.99,.111),(6.056,.151),(6.23,.139),
-                    (6.49,.216),(6.74,.181),(6.87,.14),(7.21,.236),(7.42,.253),
-                    (7.69,.271),(8.32,.275),(8.48,.146),(8.53,.113),(8.67,.19),
-                    (8.821,.121),(8.937,.019)],48,.047)
-            for h,r in [(2.67,.253),(3.62,.189),(6.055,.161),(6.86,.161),(7.37,.267),(8.4,.207)]:
-                cyl(brass,x,y,h,r,.062,32)
-            cyl(brass,x,y,8.87,.077,.067,24)
-        box(oak,s*3.04,23.12,1.74,.33,6.86,.824,.04)
-        box(rail,s*3.16,23.1,8.11,.38,7.24,.55,.052)
-        curtain(s*3.021,20.041,7.924,.162,1.26,-s,.735)
-        curtain(s*3.031,26.134,7.925,.19,1.36,-s,.58)
-    box(wine,0,23.125,8.18,6.46,6.68,.198)
-    for z,h,w,d,m in [(1.65,1.29,5.936,.35,oak),(2.25,.172,6.04,.44,edge),
-                      (7.86,.241,6.847,.38,ebony),(8.09,.319,6.89,.468,rail),
-                      (8.24,.048,6.97,.53,brass),(8.39,.202,7.08,.663,edge)]:
-        box(m,0,19.748,z,w,d,h,.021)
-    box(linen,0,23.236,2.571,5.803,6.56,.742,.205)
-    for s in [-1,1]:
-        panel(s*1.439,19.53,1.61,2.76,1.01)
-    # Shaped crown and raised concentric borders of the walnut bed head.
-    for j,(m,y) in enumerate([(edge,26.66),(ebony,26.5),(burl,26.36)]):
-        w=3.04-.141*j
-        top=[(w*cos(i*pi/68),5.021+1.216*sin(i*pi/68)**4-.134*j) for i in range(69)]
-        prism(m,[(-w,1.3),(w,1.3)]+top,y,.19,.038)
-        line(brass if j==1 else rail,[(x,y-.119,z) for x,z in top],.032 if j==1 else .059)
-    for x in [-2.25,-1.74,1.74,2.25]:
-        box(oak,x,26.227,3.848,.186,.18,1.744,.05)
-    for r,t,m in [(1.01,.079,oak),(.863,.049,edge),(.72,.021,brass)]:
-        ring(m,0,26.188,5.031,r,.713*r,t)
-    for j in range(19):
-        a=TAU*j/19
-        line(oak,[(r*cos(a),26.174,5.031+.713*r*sin(a)) for r in [.207,.61]],.031,8)
-    disc(brass,0,26.146,5.031,.145,.081,32)
-    for s in [-1,1]:
-        swag(s*1.58,19.57,7.942,3.28,1.079)
-    for j in range(39):
-        box(edge,(j-19)*.17,19.487,8.065,.088,.135,.191,.014)
-    bedding()
-    light('Moon | folded linen',(-4.34,21.29,6.3),(.318,.563,1),9,1.74,(.8,25.73,3.94),radians(76))
-    light('Bed head | amber bounce',(1.68,21.6,6.54),(1,.491,.205),6.8,2.02,(0,26.47,4.636))
+    pole(0,23.31,9.53,8.82)
+    for side in [-1,1]:
+        drape(4.41*side,23.31,9.408,2.515 if side<0 else 2.26,-side,.602,118+side)
+    light('Velvet | side graze',(-5.41,20.48,8.79),(1,.59,.258),8,1.46,
+          (1.5,23.57,4.742),radians(53))
+    light('Recess | reflected candle',(-3.42,23.73,6.78),(1,.43,.146),15,2.12,
+          (.58,27,5.031),radians(91))
 
 
 def door(x,y):
@@ -398,28 +441,41 @@ def fireplace(x,y):
                       (4.41,.415,7.781,2.087,rail),(4.683,.12,8.12,2.448,brass),
                       (4.826,.20,8.56,2.73,rail)]:
         box(m,x,y-d*.5,z,w,d,h,.041)
-    for j in range(7):
+    for j in range(9):
         for k in range(-3,4):
             a=.771*k+.381*(j%2)
             if abs(a)<1.836:
-                box(iron,x+a,y-2.047,1.99+j*.296,.742,.069,.266,.016)
+                box(iron,x+a,y-2.047,1.399+j*.296,.742,.069,.266,.016)
+    for sign in [-1,1]:
+        a=x+2.201*sign
+        box(iron,a,y-2.196,1.924,.304,.587,3.405,.052)
+        lathe(iron,a,y-2.538,.245,[(0,.145),(.217,.137),(.273,.112),
+              (2.33,.104),(2.418,.127),(2.56,.139),(2.863,.119)],24,.069)
+        for z in [1.314,3.122]:
+            cyl(brass,a,y-2.538,z,.134,.034)
+    box(iron,x,y-2.22,3.502,4.819,.608,.435,.052)
+    for j in range(-12,13):
+        disc(iron,x+.173*j,y-2.56,3.526,.058,.071)
     for j in range(35):
         r=.05+.041*cos(34*j)
         disc(coal,x+1.76*sin(j*3.736),y-2.392,1.021+.064*cos(j*2.6),r,.04,9)
     for j in [-1,1]:
         line(iron,[(x+.76*j,y-2.311,1.01),(x+1.71*j,y-2.328,1.316)],.129,12)
-    for i in range(143):
+    for i in range(269):
         a=x+rng.uniform(-1.7,1.7)
         b=y-rng.uniform(2.32,2.46)
         z=rng.uniform(.473,1.172)
-        r=rng.uniform(.069,.161)
+        r=rng.uniform(.038,.148)
         prism(coal if i%4==1 else iron,[(a+r*rng.uniform(.83,1.28)*cos(j*TAU/7),
               z+r*rng.uniform(.41,.89)*sin(j*TAU/7)) for j in range(7)],b,.114,.011)
     for j in range(-7,8):
         cyl(iron,x+j*.26,y-2.667,.36,.042,1.091,9)
     for h in [.45,.86,1.25]:
         box(iron,x,y-2.709,h,4.217,.13,.123,.025)
-    light('Last coal',(x,y-2.59,1.186),(1,.155,.021),22,.77)
+    for i in range(3):
+        light('Embers',(x+(i-1)*1.04,y-2.592,1.213),(1,.186,.018),[9,16,7][i],.41)
+    light('Hearth spill',(x,y-2.99,.74),(1,.191,.028),18,1.93,
+          (x,y-6.471,.018),radians(121))
     light('Grate reflection',(x-.17,y-2.66,1.535),(1,.22,.042),3.4,1.268,(x+.61,y-1.89,2.8))
     # Smoky oval looking glass with a plain metal slip.
     for r,b,m in [(1.602,.136,ebony),(1.448,.108,edge),(1.34,.04,brass)]:
@@ -460,14 +516,16 @@ def moon(sec,origin,aim,power):
     source=Vector(origin)
     direction=(Vector(aim)-source).normalized()
     lamp=bpy.data.lights.new('Raking sash light '+sec,'SPOT')
-    lamp.color=(.337,.571,1)
+    lamp.color=(.359,.548,.927)
     lamp.energy=power
     lamp.spot_size=radians(29)
-    lamp.spot_blend=.52
-    lamp.shadow_soft_size=.012
+    lamp.spot_blend=.74
+    lamp.shadow_soft_size=.029
+    lamp.volume_factor=.19
     ob=put(lamp,lamp.name,origin)
+    ob.visible_volume_scatter=False
     ob.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
-    block=instance(flag,*(source+direction*4.4))
+    block=instance(flag,*(source+direction*5.46))
     block.rotation_euler=direction.to_track_quat('Y','Z').to_euler()
 
 
@@ -475,13 +533,13 @@ def moon(sec,origin,aim,power):
 for i,sec in enumerate('ABCDEF'):
     start('Chamber | '+sec)
     if sec=='E':
-        bed()
+        recess()
     else:
         wall(-W/2,W/2)
         for x in [-11.462,11.462]:
             pilaster(x,R-.272)
     if sec=='A':
-        window(-2.51,R,6.82,.571)
+        window(-2.51,R,6.82,.682,.558,.395,9.114)
         pilaster(4.479,R-.292)
         sconce(4.479,R-.786,5.348)
     if sec=='B':
@@ -490,38 +548,38 @@ for i,sec in enumerate('ABCDEF'):
         sconce(6.159,R-.326,5.572)
     if sec=='C':
         press(-3.83,R)
-        window(5.646,R,4.963,.175)
+        window(5.646,R,4.963,.483,.059,.51,9.01)
         sconce(1.339,R-.352,5.631)
     if sec=='D':
         fireplace(-1.399,R)
-        window(7.165,R,4.854,.331)
+        window(7.165,R,4.854,.106,.524,.846,8.94)
     if sec=='F':
-        window(1.316,R,7.312,.057)
+        window(1.316,R,7.312,.032,.16,.287,9.19)
         pilaster(-5.843,R-.264)
         sconce(-5.843,R-.749,5.74)
     pilaster(-W/2+.396,R-.414)
     # Grazing accents reveal the raised joinery without filling the room.
     warm=(1,.481,.198)
-    cool=(.32,.533,1)
-    light('Candle bounce',(-6.843,16.32,8.326),warm,23,2.62,(1.437,R,5.03),radians(98))
-    light('Moon | rake',(10.303,18.27,9.71),cool,25,1.958,(.12,R,4.183),radians(88))
-    light('Bounce from below',(4.55,16.67,1.861),warm,6,4.76,(-.82,22.37,6.3))
+    cool=(.423,.61,1)
+    light('Candle bounce',(-6.843,16.32,8.326),warm,19,3.86,(1.437,R,5.03),radians(98))
+    light('Moon | rake',(10.303,18.27,9.71),cool,29,2.55,(.12,R,4.183),radians(88))
+    light('Bounce from below',(4.55,16.67,1.861),warm,5,4.76,(-.82,22.37,6.3))
     if sec in 'ACDF':
         # A narrow strip of moonlight cuts across the haze beside the glass.
         x={'A':-2.51,'C':5.646,'D':7.165,'F':1.316}[sec]
         lamp=bpy.data.lights.new('Sash light '+sec,'SPOT')
         lamp.color=cool
-        lamp.energy=401 if sec=='A' else 289
+        lamp.energy=210 if sec=='A' else 74
         lamp.spot_size=radians(24)
         lamp.spot_blend=.755
-        lamp.shadow_soft_size=.18
-        location=(x,R-2.104,7.773)
+        lamp.shadow_soft_size=.36
+        location=(x,R-.918,7.46)
         obj=put(lamp,lamp.name,location)
         target=(x+(8 if sec=='A' else -8),9.7,1.76)
         obj.rotation_euler=(Vector(target)-Vector(location)).to_track_quat('-Z','Y').to_euler()
     # Break up the frontal planes with the last light through the curtains.
     if sec=='E':
-        moon(sec,(13.5,12.7,10.8),(-6.82,22.9,4.01),3820)
+        moon(sec,(8.35,11.13,10.07),(-1.56,26.66,4.77),3090)
     if sec=='B':
         moon(sec,(-13.6,12.7,10.57),(3.61,22.86,3.4),3500)
     if sec=='D':
@@ -529,6 +587,7 @@ for i,sec in enumerate('ABCDEF'):
     if sec=='A':
         moon(sec,(-10.51,15.1,8.39),(7.877,22.84,4.31),2680)
     group=smooth(finish())
+    scenic_look.pane_uvs(group,[blue])
     parts.group=land
     instance(group,theta=radians(-120-60*i))
 
@@ -570,7 +629,7 @@ matte=material('Depth override',(.1,.1,.1),glow=.01)
 physical={}
 for sc in scenes:
     sc.collection.children.unlink(cards)
-    rig.settings(sc,-.46)
+    rig.settings(sc,-.365)
     sec=sc.name[-1]
     sc.view_settings.look='AgX - High Contrast'
     physical[sec]=rig.interior(sc,fog,matte,{'D':28.86,'E':29.77}.get(sec,31.37),
@@ -580,11 +639,11 @@ studies=[]
 for name,loc,target,lens,ortho,size in [
         ('Set_overview',(0,-42,143),(0,0,4.8),45,76,(2048,1590)),
         ('Set_inside',(0,-9,4.9),(0,22,5.42),16.9,0,(2140,920)),
-        ('Set_bed',(-9,7.53,4.72),(0,22.36,4.65),28.9,0,(1880,1120))]:
+        ('Set_drapery',(3.08,-3.15,5.16),(18.57,-13.85,5.075),31.8,0,(1880,1120))]:
     sc=rig.study(name,loc,target,lens,ortho,size,[land] if ortho else [land,fog])
     if not ortho:
         sc.collection.children.link(ceiling)
-    rig.settings(sc,-.16)
+    rig.settings(sc,-.18)
     parts.group=sc.collection
     if ortho:
         light('Cutaway wash',(0,-4,44),(1,.735,.531),896,31,(0,0,2))
@@ -592,4 +651,4 @@ for name,loc,target,lens,ortho,size in [
         light('Bare stage',(-2,-3,10.76),(1,.609,.307),29,10,(0,2,0))
     studies.append(sc)
 
-rig.output(OUT,house,land,cards,scenes,studies,physical,fog)
+rig.output(OUT,house,land,cards,scenes,studies,physical,fog,samples=56)
