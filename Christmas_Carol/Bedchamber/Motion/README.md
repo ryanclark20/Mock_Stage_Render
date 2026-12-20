@@ -6,7 +6,9 @@
 
 **10 seconds · 24 fps · 240 frames · silent**
 
-Download the Motion folder and open **index.html** locally. The hearth
+Download the Bedchamber folder and open **Motion/index.html** locally.
+Select **Ghost cue** to compare [the room after the lights go out](../Ghost/).
+The hearth
 detail opens first. Select **Full** for the whole projection, **Masked** for
 the provisional outline, or **Audience** for D, E and F across the stage.
 Pause and use **−1** or **+1** to step through the join in either direction.

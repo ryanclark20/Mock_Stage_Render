@@ -3,14 +3,14 @@ import subprocess
 from bedchamber_motion import OUT, MASTERS, N
 
 
-def fallback(name):
-    source = (OUT if name == 'Audience' else MASTERS/'full') / (name+'.mp4')
+def fallback(name, masters=MASTERS, out=OUT):
+    source = (out if name == 'Audience' else masters/'full') / (name+'.mp4')
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(source),'-an',
                     '-vf','pad=iw:ceil(ih/2)*2:0:0:black,scale=out_color_matrix=bt709',
                     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
                     '-pix_fmt','yuv420p','-c:v','libvpx-vp9','-row-mt','1','-threads','8',
                     '-tile-columns','2','-g',str(N),'-cpu-used','5','-b:v','0','-crf','14',
-                    str(OUT/(name+'.webm'))],check=True)
+                    str(out/(name+'.webm'))],check=True)
     print(name, flush=True)
 
 

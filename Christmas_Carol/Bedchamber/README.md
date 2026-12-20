@@ -1,5 +1,7 @@
 # Scrooge’s bedchamber
 
+[The ghost’s entrance](Ghost/) · [Cold stills](Ghost/index.html) · [Audience loop in mist](Ghost/Motion/Audience.mp4)
+
 [Late evening in the theater](Audience.png) · [Editable Blender set](Bedchamber.blend) · [Local viewer](review.html) · [Six masked projections](Six_projections.png)
 
 [Firelight animation](Motion/) · [Hearth loop](Motion/D.mp4) · [Audience loop](Motion/Audience.mp4) · [Local motion viewer](Motion/index.html)

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The ghost’s entrance · Scrooge’s bedchamber</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{background:#0b1018;color:#e8eff4;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(94%,1540px);margin:4vh auto}
+header,nav,figcaption,div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid #334253}
+h1{font:normal clamp(32px,4vw,57px)/1.15 Georgia,serif;margin:8px 0 0}
+small{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#a2c5dc}
+a{color:#a2c5dc;text-underline-offset:4px}
+.play{background:#a2c5dc;color:#0b1018;padding:12px 18px;border-radius:4px;text-decoration:none}
+section{display:grid;gap:24px 18px;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 35px}
+figure{margin:0}
+img{width:100%;height:auto;display:block}
+figcaption{margin-top:8px}
+p{color:#c0c9d3;margin:20px 0 0}
+@media(max-width:940px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<header><article><small>A Christmas Carol · Scrooge’s bedchamber</small>
+<h1>The ghost’s entrance</h1></article>
+<a class="play" href="../Motion/index.html#ghost">Play the ghost cue</a></header>
+<section>
+<figure><a href="Audience.png"><img src="Audience.png" alt="Screens D, E and F cast in cold light across the stage"></a>
+<figcaption>From the audience<a href="Motion/Audience.mp4">Audience loop</a></figcaption></figure>
+<figure><a href="Stage_center.png"><img src="Stage_center.png" alt="Looking up from the stage at the projection surfaces"></a>
+<figcaption>From stage center<a href="../Motion/index.html#firelight">Compare firelight</a></figcaption></figure>
+</section>
+<small>Six projections · 1920 × 581</small>
+<p>Select an image for the full frame. Each still matches the opening frame of its lossless loop.</p>
+<section id="panels"></section>
+</main>
+<script>
+const names={A:"The sash window",B:"The door knocker",C:"The linen press",D:"The hearth",E:"The paneled recess",F:"Drawn velvet"};
+for(const [letter,name] of Object.entries(names)){
+  const figure=document.createElement("figure");
+  figure.innerHTML='<a href="full/'+letter+'.png"><img src="full/'+letter+'.png" alt="'+name+'"></a>'+
+    '<figcaption>'+letter+' · '+name+'<div><a href="masked/'+letter+'.png">Masked still</a>'+
+    '<a href="Motion/'+letter+'.mp4">Loop</a></div></figcaption>';
+  document.getElementById("panels").append(figure);
+}
+</script>
+</html>

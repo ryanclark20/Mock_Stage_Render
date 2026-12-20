@@ -11,6 +11,17 @@ cuts are provisional. Click any image for the full-size render.
 
 ## Scrooge’s bedchamber
 
+### The ghost’s entrance
+
+[![Cold mist, smoking wicks and the last embers](Christmas_Carol/Bedchamber/Ghost/Motion/Hearth.webp)](Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4)
+
+The flames have gone out. Smoke rises from the wicks as mist rolls
+through the room. A few coals still glow beneath the mantel.
+
+[Six stills and loops](Christmas_Carol/Bedchamber/Ghost/) · [Audience view](Christmas_Carol/Bedchamber/Ghost/Audience.png) · [Audience loop](Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Local gallery](Christmas_Carol/Bedchamber/Ghost/index.html)
+
+### Before the entrance
+
 **Firelight study** · [Audience loop](Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Hearth projection](Christmas_Carol/Bedchamber/Motion/D.mp4) · [All six loops and Blender playback](Christmas_Carol/Bedchamber/Motion/)
 
 [![A low fire behind the grate and two mantel candles](Christmas_Carol/Bedchamber/Motion/Hearth.webp)](Christmas_Carol/Bedchamber/Motion/D.mp4)

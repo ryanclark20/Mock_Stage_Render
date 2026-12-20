@@ -5,6 +5,7 @@
 <title>Firelight · Scrooge’s bedchamber</title>
 <style>
 :root{color-scheme:dark;--paper:#f7ecda;--gold:#e7b476;--ink:#151211;--rule:#493830}
+:root.cold{--paper:#e8eff4;--gold:#a2c5dc;--ink:#0b1018;--rule:#334253}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.45 system-ui,sans-serif}
 main{width:min(94%,1660px);margin:3vh auto}
@@ -37,6 +38,7 @@ footer{padding-top:14px}
 <main>
 <header><div><small>A Christmas Carol · Scrooge’s bedchamber</small>
 <h1 id="title" aria-live="polite">D · The hearth</h1></div>
+<section id="cues" aria-label="Lighting cue"></section>
 <section id="panels" aria-label="Screen"></section></header>
 <nav><section id="views" aria-label="View"></section><span>10 seconds · 24 fps · Silent loop</span></nav>
 <div id="stage" data-mode="Hearth"><video id="clip" autoplay loop muted playsinline preload="auto"></video></div>
@@ -48,14 +50,14 @@ footer{padding-top:14px}
 <output id="counter">001 / 240</output>
 </div>
 <footer><span id="note">Use −1 and +1 to step across the loop.</span>
-<section><a id="link" href="D.mp4">Open clip</a> · <a href="../review.html">Still gallery</a></section></footer>
+<section><a id="link" href="D.mp4">Open clip</a> · <a id="still" href="../full/D.png">Open still</a> · <a id="gallery" href="../review.html">Still gallery</a></section></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id), player=el("clip"), stage=el("stage");
 const extension=player.canPlayType('video/mp4; codecs="avc1.640028"')?".mp4":".webm";
 const names={A:"The sash window",B:"The door knocker",C:"The linen press",D:"The hearth",E:"The paneled recess",F:"Drawn velvet"};
 const sources=["Hearth","Full","Masked","Audience"];
-let panel="D", mode="Hearth", current="";
+let panel="D", mode="Hearth", current="", ghost=location.hash==="#ghost";
 function buttons(container,labels,action){
   return labels.map(label=>{
     const button=document.createElement("button");
@@ -65,6 +67,13 @@ function buttons(container,labels,action){
     return button;
   });
 }
+const cues=buttons("cues",["Firelight","Ghost cue"],name=>{
+  location.hash=name==="Ghost cue"?"ghost":"firelight";
+});
+window.onhashchange=()=>{
+  ghost=location.hash==="#ghost";
+  show();
+};
 const panels=buttons("panels",Object.keys(names),letter=>{
   panel=letter;
   if(mode!=="Masked")mode="Full";
@@ -77,7 +86,12 @@ const views=buttons("views",sources,name=>{
 });
 function show(){
   const house=mode==="Audience";
-  const key=house?"Audience":panel;
+  const key=(ghost?"../Ghost/Motion/":"")+(house?"Audience":panel);
+  document.documentElement.classList.toggle("cold",ghost);
+  document.title=(ghost?"Ghost cue":"Firelight")+" · Scrooge’s bedchamber";
+  cues.forEach((b,i)=>b.setAttribute("aria-pressed",i===Number(ghost)));
+  el("still").href=(ghost?"../Ghost/":"../")+(house?"Audience.png":(mode==="Masked"?"masked/":"full/")+panel+".png");
+  el("gallery").href=ghost?"../Ghost/index.html":"../review.html";
   const time=player.currentTime;
   const playing=!current ? !matchMedia("(prefers-reduced-motion: reduce)").matches : !player.paused;
   if(current!==key){

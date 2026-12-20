@@ -216,7 +216,7 @@ class Panel:
 
 
 class Movie:
-    def __init__(self, path, width=W, height=H, master=False):
+    def __init__(self, path, width=W, height=H, master=False, intra=False):
         path.parent.mkdir(parents=True, exist_ok=True)
         command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
                    '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{width}x{height}',
@@ -227,8 +227,9 @@ class Movie:
         else:
             command += ['-vf', 'pad=iw:ceil(ih/2)*2:0:0:black,scale=out_color_matrix=bt709',
                         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'fast', '-qp', '7',
-                        '-g', str(N), '-sc_threshold', '0', '-movflags', '+faststart']
+                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast' if intra else 'fast',
+                        '-qp', '14' if intra else '7', '-g', '1' if intra else str(N),
+                        '-sc_threshold', '0', '-movflags', '+faststart']
         self.process = subprocess.Popen(command+[str(path)], stdin=subprocess.PIPE)
 
     def push(self, frame):
@@ -240,13 +241,13 @@ class Movie:
             raise RuntimeError('Video encoding failed')
 
 
-def render(sec):
-    panel = Panel(sec)
+def render(sec, make_panel=Panel, masters=MASTERS, out=OUT, intra=False):
+    panel = make_panel(sec)
     first = panel.frame(0)
     assert np.array_equal(first, panel.frame(1)), f'Phase mismatch on {sec}'
-    master = Movie(MASTERS/'full'/f'{sec}.mp4', master=True)
-    masked = Movie(MASTERS/'masked'/f'{sec}.mp4', master=True)
-    review = Movie(OUT/f'{sec}.mp4')
+    master = Movie(masters/'full'/f'{sec}.mp4', master=True)
+    masked = Movie(masters/'masked'/f'{sec}.mp4', master=True)
+    review = Movie(out/f'{sec}.mp4', intra=intra)
     try:
         for i in range(N):
             frame = panel.frame(i/N)
@@ -259,10 +260,10 @@ def render(sec):
     print(f'{sec} | rendered {N} frames, endpoint identical', flush=True)
 
 
-def audience():
+def audience(room=SET, masters=MASTERS, out=OUT, intra=False):
     # Reproject the changing light through the screen planes from the House
     # camera. Reuse its Cycles plate for the seats, stage and static scenery.
-    base = cv.imread(str(SET/'Audience.png'))
+    base = cv.imread(str(room/'Audience.png'))
     transforms = []
     for sec in 'DEF':
         src = np.float32([[u*W, (1-v)*H] for u, v, *_ in LIGHTS['house'+sec]])
@@ -271,10 +272,10 @@ def audience():
         left, top = max(0, x), max(0, y)
         width, height = min(base.shape[1]-left, x+w-left), y+h-top
         mat = cv.findHomography(src, dst-[left, top])[0]
-        video = cv.VideoCapture(str(MASTERS/'masked'/f'{sec}.mp4'))
-        transforms.append((video, read(SET/'masked'/f'{sec}.png'), mat, (width, height),
+        video = cv.VideoCapture(str(masters/'masked'/f'{sec}.mp4'))
+        transforms.append((video, read(room/'masked'/f'{sec}.png'), mat, (width, height),
                            np.s_[top:top+height, left:left+width]))
-    movie = Movie(OUT/'Audience.mp4', base.shape[1], base.shape[0])
+    movie = Movie(out/'Audience.mp4', base.shape[1], base.shape[0], intra=intra)
     try:
         for i in range(N):
             result = base.copy()
@@ -291,14 +292,14 @@ def audience():
             video.release()
 
 
-def hearth_detail():
+def hearth_detail(masters=MASTERS, out=OUT):
     """Inline review animation for the repository, from the RGB master."""
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(MASTERS/'full/D.mp4'),
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(masters/'full/D.mp4'),
                     '-vf', 'crop=760:580:480:0', '-c:v', 'libwebp_anim', '-q:v', '88',
-                    '-compression_level', '3', '-loop', '0', str(OUT/'Hearth.webp')], check=True)
+                    '-compression_level', '3', '-loop', '0', str(out/'Hearth.webp')], check=True)
     # WebP stores frame delays in whole milliseconds. Explicitly distribute
     # the rounding over the loop, including the final frame's hold.
-    path = OUT/'Hearth.webp'
+    path = out/'Hearth.webp'
     data = bytearray(path.read_bytes())
     pos, frames = 12, 0
     while pos < len(data):

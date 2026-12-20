@@ -1,6 +1,7 @@
 """Bake clean plates, light response and projected wick positions from the approved set."""
 from pathlib import Path
 import json
+import sys
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
@@ -62,15 +63,57 @@ for ob in bpy.data.objects:
 lamps = [ob.data for ob in bpy.data.objects if ob.type == 'LIGHT'
          and ob.name.startswith(('Tallow', 'Embers', 'Hearth spill', 'Grate reflection'))]
 assert lamps and all(coords.values())
-for mode in ['clean', 'dark']:
+ghost = '--ghost' in sys.argv
+if ghost:
+    work = work.parent / 'ghost'
+    work.mkdir(exist_ok=True)
+    for ob in bpy.data.objects:
+        if ob.type != 'LIGHT':
+            continue
+        lamp = ob.data
+        if ob.name.startswith(('Tallow', 'Recess | reflected candle')):
+            lamp.energy = 0
+        elif ob.name.startswith(('Candle bounce', 'Bounce from below')):
+            lamp.energy *= .68
+            lamp.color = (.16, .48, .91)
+            ob.name = 'Moon | reflected fill'
+        elif ob.name.startswith(('Embers', 'Hearth spill', 'Grate reflection')):
+            lamp.energy *= .052
+            lamp.color = (1, .091, .016)
+        elif ob.name.startswith('Raking sash'):
+            lamp.energy *= 1.32
+            lamp.color = (.207, .548, .91)
+            lamp.volume_factor = .33
+            ob.visible_volume_scatter = False
+        elif ob.name.startswith(('Moon |', 'Silvery', 'Through the frost', 'Sash light')):
+            lamp.color = (.245, .55, .96)
+            lamp.energy *= 1.38 if ob.name.startswith('Sash light') else .86
+        elif ob.name.startswith(('Velvet |', 'Bare stage', 'Cutaway wash', 'Stage pool')):
+            lamp.color = (.27, .53, .87)
+            lamp.energy *= .56
+    nodes = bpy.data.materials['Banked coals'].node_tree.nodes
+    emission = next(n for n in nodes if n.type == 'EMISSION')
+    emission.inputs[0].default_value = (1, .083, .008, 1)
+    emission.inputs[1].default_value = .48
+    dust = bpy.data.materials['Dust | bedchamber'].node_tree.nodes
+    scatter = next(n for n in dust if n.type == 'VOLUME_SCATTER')
+    scatter.inputs['Density'].default_value = .018
+    scatter.inputs['Anisotropy'].default_value = .48
+    for scene in bpy.data.scenes:
+        if scene.name.startswith('Panel '):
+            scene.view_settings.exposure = -.67
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(work/'Cold.blend'), compress=True, relative_remap=False)
+
+for mode in (['cold'] if ghost else ['clean', 'dark']):
     if mode == 'dark':
         for lamp in lamps:
             lamp.energy = 0
-    for sec in 'DABCEF':
+    for sec in 'DEABCF':
         scene = bpy.data.scenes['Panel '+sec]
         bpy.context.window.scene = scene
         scene.render.resolution_percentage = 100
-        scene.cycles.samples = 14
+        scene.cycles.samples = 44 if ghost else 14
         scene.cycles.device = 'GPU' if gpu else 'CPU'
         scene.render.filepath = str(work/(mode+sec+'.png'))
         bpy.ops.render.render(write_still=True, scene=scene.name)

@@ -1,10 +1,13 @@
 """Make a separate Blender playback file with cyclic movies on all six screens."""
 from pathlib import Path
+import sys
 import bpy
 
 scene = next(s for s in bpy.data.scenes if 'Screen D' in s.objects)
 bpy.context.window.scene = scene
-folder = Path(bpy.data.filepath).parent / 'Motion'
+ghost = '--ghost' in sys.argv
+folder = (Path(__file__).resolve().parents[1]/'Christmas_Carol/Bedchamber/Ghost/Motion'
+          if ghost else Path(bpy.data.filepath).parent / 'Motion')
 scene.render.fps = 24
 scene.render.fps_base = 1
 scene.frame_start, scene.frame_end = 1, 240
@@ -17,7 +20,7 @@ for sec in 'ABCDEF':
     clip = bpy.data.images.load(str(folder/f'{sec}.mp4'), check_existing=False)
     clip.source = 'MOVIE'
     print(sec, clip.source, tuple(clip.size), clip.frame_duration, flush=True)
-    assert tuple(clip.size) == (1920, 582)
+    assert tuple(clip.size) == (1920, 582) and clip.frame_duration == 240
     tex.image = clip
     user = tex.image_user
     user.frame_duration = 240
@@ -38,7 +41,7 @@ for sec in 'ABCDEF':
     clip.filepath = '//' + sec + '.mp4'
 
 scene.frame_set(1)
-scene.timeline_markers.new('Start • hearth and tallow', frame=1)
+scene.timeline_markers.new('Start • ghost cue' if ghost else 'Start • hearth and tallow', frame=1)
 for area in bpy.context.screen.areas:
     if area.type == 'VIEW_3D':
         space = area.spaces.active
@@ -49,5 +52,6 @@ for area in bpy.context.screen.areas:
         space.region_3d.view_perspective = 'CAMERA'
         space.region_3d.view_camera_zoom = 16
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(folder/'Bedchamber_Loop.blend'),
+name = 'Ghost_Loop.blend' if ghost else 'Bedchamber_Loop.blend'
+bpy.ops.wm.save_as_mainfile(filepath=str(folder/name),
                           compress=True, relative_remap=False)
