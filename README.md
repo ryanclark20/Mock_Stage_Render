@@ -7,7 +7,24 @@ mock theater. The set views show the modeled scenery around the stage with
 the seats and projection equipment hidden. Screen size, placement and corner
 cuts are provisional. Click any image for the full-size render.
 
-[London square](#london-square) · [The mausoleum](#the-mausoleum) · [Theater model](#theater-model)
+[London square](#london-square) · [The mausoleum](#the-mausoleum) · [Scrooge’s bedchamber](#scrooges-bedchamber) · [Theater model](#theater-model)
+
+## Scrooge’s bedchamber
+
+![Late evening in the four-poster recess](Christmas_Carol/Bedchamber/full/E.png)
+
+A few coals still glow in the grate. Brass sconces light the walnut
+paneling, and cold light filters through frosted glass between folds of
+red velvet. The bed sits just beyond the stage in a shallow recess.
+
+| From the audience | Inside the room |
+| --- | --- |
+| [![From the seats](Christmas_Carol/Bedchamber/Audience.png)](Christmas_Carol/Bedchamber/Audience.png) | [![The bed and drapes](Christmas_Carol/Bedchamber/Set_bed.png)](Christmas_Carol/Bedchamber/Set_bed.png) |
+
+[Six projections](Christmas_Carol/Bedchamber/Six_projections.png) · [Side seat](Christmas_Carol/Bedchamber/Side_seat.png) · [Interior](Christmas_Carol/Bedchamber/Set_inside.png) · [Blender file](Christmas_Carol/Bedchamber/Bedchamber.blend) · [Room notes and depth maps](Christmas_Carol/Bedchamber/README.md)
+
+Open the [bedchamber viewer](Christmas_Carol/Bedchamber/review.html) locally
+to switch between the unmasked artwork, screen cuts and depth maps.
 
 ## London square
 
