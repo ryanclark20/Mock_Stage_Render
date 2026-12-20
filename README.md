@@ -11,6 +11,14 @@ cuts are provisional. Click any image for the full-size render.
 
 ## Scrooge’s bedchamber
 
+**Firelight study** · [Audience loop](Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Hearth projection](Christmas_Carol/Bedchamber/Motion/D.mp4) · [All six loops and Blender playback](Christmas_Carol/Bedchamber/Motion/)
+
+[![A low fire behind the grate and two mantel candles](Christmas_Carol/Bedchamber/Motion/Hearth.webp)](Christmas_Carol/Bedchamber/Motion/D.mp4)
+
+The ten-second loop carries the flicker of sixteen candles around the room.
+Open [the motion viewer](Christmas_Carol/Bedchamber/Motion/index.html) locally
+to switch between the hearth detail, individual screens and the audience view.
+
 ![Late evening in the paneled recess](Christmas_Carol/Bedchamber/full/E.png)
 
 A few coals still glow in the grate. Brass sconces light the walnut

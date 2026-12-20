@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firelight · Scrooge’s bedchamber</title>
+<style>
+:root{color-scheme:dark;--paper:#f7ecda;--gold:#e7b476;--ink:#151211;--rule:#493830}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(94%,1660px);margin:3vh auto}
+header,nav,footer,section,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,nav{justify-content:space-between}
+header{padding-bottom:17px;border-bottom:1px solid var(--rule)}
+small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:normal clamp(30px,3vw,52px)/1.12 Georgia,serif;margin:7px 0 0}
+button{font:inherit;cursor:pointer;padding:8px 13px;min-width:44px;min-height:44px;border:1px solid var(--rule);background:none;color:inherit;border-radius:4px}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+nav{padding:13px 0}
+section{gap:5px}
+a{color:var(--gold);text-underline-offset:4px}
+#stage{margin:auto;position:relative;overflow:hidden;background:#000;aspect-ratio:1920/581}
+video{display:block;position:absolute;top:0;width:100%}
+#stage[data-mode="Hearth"]{max-width:110vh;aspect-ratio:1000/581}
+#stage[data-mode="Hearth"] video{width:192%;left:-36%}
+#stage[data-mode="Audience"]{aspect-ratio:2000/850}
+#stage[data-mode="Masked"] video{clip-path:polygon(0 0,80% 0,100% 38.93%,100% 87.85%,77% 99.83%,0 99.83%)}
+#stage[data-mode="Masked"].flip video{clip-path:polygon(20% 0,100% 0,100% 99.83%,23% 99.83%,0 87.85%,0 38.93%)}
+.row{padding:13px 0;border-bottom:1px solid var(--rule)}
+#play{width:80px}
+input{flex:1;min-width:85px;accent-color:var(--gold);cursor:pointer}
+output{font-variant-numeric:tabular-nums}
+footer,nav span{font-size:14px;color:#c9bfb6}
+footer{padding-top:14px}
+@media(max-width:550px){.row,section{gap:4px}button{padding:7px 9px}output{font-size:13px}#play{width:62px}}
+</style>
+<main>
+<header><div><small>A Christmas Carol · Scrooge’s bedchamber</small>
+<h1 id="title" aria-live="polite">D · The hearth</h1></div>
+<section id="panels" aria-label="Screen"></section></header>
+<nav><section id="views" aria-label="View"></section><span>10 seconds · 24 fps · Silent loop</span></nav>
+<div id="stage" data-mode="Hearth"><video id="clip" autoplay loop muted playsinline preload="auto"></video></div>
+<div class="row">
+<button id="play">Play</button>
+<button id="back" aria-label="Previous frame">−1</button>
+<button id="next" aria-label="Next frame">+1</button>
+<input id="seek" aria-label="Frame" type="range" min="1" max="240" value="1">
+<output id="counter">001 / 240</output>
+</div>
+<footer><span id="note">Use −1 and +1 to step across the loop.</span>
+<section><a id="link" href="D.mp4">Open clip</a> · <a href="../review.html">Still gallery</a></section></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), player=el("clip"), stage=el("stage");
+const extension=player.canPlayType('video/mp4; codecs="avc1.640028"')?".mp4":".webm";
+const names={A:"The sash window",B:"The door knocker",C:"The linen press",D:"The hearth",E:"The paneled recess",F:"Drawn velvet"};
+const sources=["Hearth","Full","Masked","Audience"];
+let panel="D", mode="Hearth", current="";
+function buttons(container,labels,action){
+  return labels.map(label=>{
+    const button=document.createElement("button");
+    button.textContent=label;
+    button.onclick=()=>action(label);
+    el(container).append(button);
+    return button;
+  });
+}
+const panels=buttons("panels",Object.keys(names),letter=>{
+  panel=letter;
+  if(mode!=="Masked")mode="Full";
+  show();
+});
+const views=buttons("views",sources,name=>{
+  mode=name;
+  if(name==="Hearth")panel="D";
+  show();
+});
+function show(){
+  const house=mode==="Audience";
+  const key=house?"Audience":panel;
+  const time=player.currentTime;
+  const playing=!current ? !matchMedia("(prefers-reduced-motion: reduce)").matches : !player.paused;
+  if(current!==key){
+    current=key;
+    player.autoplay=playing;
+    player.src=el("link").href=key+extension;
+    player.currentTime=time;
+    if(playing)player.play().catch(()=>{});
+  }
+  stage.dataset.mode=mode;
+  stage.classList.toggle("flip","ACE".includes(panel));
+  el("title").textContent=house?"From the audience":panel+" · "+names[panel];
+  panels.forEach(b=>b.setAttribute("aria-pressed",!house&&b.textContent===panel));
+  views.forEach(b=>b.setAttribute("aria-pressed",b.textContent===mode));
+  el("note").textContent=house?"Across the stage · Screens D, E and F":mode==="Masked"?
+      "Provisional screen outline · Review only":"Use −1 and +1 to step across the loop.";
+}
+function display(frame){
+  el("seek").value=frame+1;
+  el("counter").value=String(frame+1).padStart(3,"0")+" / 240";
+}
+function scrub(frame){
+  player.pause();
+  frame=(frame+240)%240;
+  player.currentTime=(frame+.25)/24;
+  display(frame);
+}
+el("seek").oninput=e=>scrub(Number(e.target.value)-1);
+el("back").onclick=()=>scrub(Number(el("seek").value)-2);
+el("next").onclick=()=>scrub(Number(el("seek").value));
+player.onpause=()=>el("play").textContent="Play";
+player.onplay=()=>el("play").textContent="Pause";
+player.onerror=()=>el("note").textContent="Open this page locally with the video files in the same folder.";
+el("play").onclick=()=>player.paused?player.play():player.pause();
+function tick(){
+  if(!player.paused&&!player.seeking)display(Math.floor(player.currentTime*24)%240);
+  requestAnimationFrame(tick);
+}
+show();
+tick();
+</script>
+</html>

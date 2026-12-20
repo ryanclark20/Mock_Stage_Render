@@ -2,6 +2,8 @@
 
 [Late evening in the theater](Audience.png) · [Editable Blender set](Bedchamber.blend) · [Local viewer](review.html) · [Six masked projections](Six_projections.png)
 
+[Firelight animation](Motion/) · [Hearth loop](Motion/D.mp4) · [Audience loop](Motion/Audience.mp4) · [Local motion viewer](Motion/index.html)
+
 ![Frosted window, red velvet and candlelight](Set_drapery.png)
 
 The bed is a physical stage prop. Screen E leaves the center of the walnut
