@@ -1,0 +1,10 @@
+# Only the review pages and their media belong on the public preview site.
+exclude:
+  - scripts
+  - preview
+  - theater.json
+  - "*.jpg"
+  - "*.blend"
+  - "**/*.blend"
+  - "*.md"
+  - "**/*.md"
