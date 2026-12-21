@@ -3,23 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firelight · Scrooge’s bedchamber</title>
+<link rel="stylesheet" href="../../review.css">
 <style>
-:root{color-scheme:dark;--paper:#f7ecda;--gold:#e7b476;--ink:#151211;--rule:#493830}
-:root.cold{--paper:#e8eff4;--gold:#a2c5dc;--ink:#0b1018;--rule:#334253}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.45 system-ui,sans-serif}
-main{width:min(94%,1660px);margin:3vh auto}
-header,nav,footer,section,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header,footer,nav{justify-content:space-between}
-header{padding-bottom:17px;border-bottom:1px solid var(--rule)}
-small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-h1{font:normal clamp(30px,3vw,52px)/1.12 Georgia,serif;margin:7px 0 0}
-button{font:inherit;cursor:pointer;padding:8px 13px;min-width:44px;min-height:44px;border:1px solid var(--rule);background:none;color:inherit;border-radius:4px}
-button:hover{border-color:var(--gold)}
-button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-nav{padding:13px 0}
-section{gap:5px}
-a{color:var(--gold);text-underline-offset:4px}
 #stage{margin:auto;position:relative;overflow:hidden;background:#000;aspect-ratio:1920/581}
 video{display:block;position:absolute;top:0;width:100%}
 #stage[data-mode="Hearth"]{max-width:110vh;aspect-ratio:1000/581}
@@ -31,23 +16,30 @@ video{display:block;position:absolute;top:0;width:100%}
 #play{width:80px}
 input{flex:1;min-width:85px;accent-color:var(--gold);cursor:pointer}
 output{font-variant-numeric:tabular-nums}
-footer,nav span{font-size:14px;color:#c9bfb6}
-footer{padding-top:14px}
-@media(max-width:550px){.row,section{gap:4px}button{padding:7px 9px}output{font-size:13px}#play{width:62px}}
+
+.row {gap:8px}
+@media(max-width:560px){.row{gap:4px}#play{width:62px}output{font-size:13px}}
 </style>
 <main>
-<header><div><small>A Christmas Carol · Scrooge’s bedchamber</small>
+<nav class="shelf" aria-label="Scene directory">
+<a class="home" href="../../../index.html">A Christmas Carol</a>
+<div class="links"><a href="../../Vault/review.html">The mausoleum</a>
+<a href="../../London/review.html">London square</a>
+<a href="../../Bedchamber/review.html" aria-current="page">Scrooge’s bedchamber</a></div>
+<a href="https://github.com/ryanclark20/Mock_Stage_Render/blob/main/Christmas_Carol/Bedchamber/Motion/README.md">Scene notes ↗</a>
+</nav>
+<header><div><small>03 &nbsp; / &nbsp; Scrooge’s bedchamber · Motion</small>
 <h1 id="title" aria-live="polite">D · The hearth</h1></div>
-<section id="cues" aria-label="Lighting cue"></section>
+
 <section id="panels" aria-label="Screen"></section></header>
-<nav><section id="views" aria-label="View"></section><span>10 seconds · 24 fps · Silent loop</span></nav>
+<nav aria-label="Preview settings"><section id="views" aria-label="View"></section><section id="cues" aria-label="Lighting cue"></section></nav>
 <div id="stage" data-mode="Hearth"><video id="clip" autoplay loop muted playsinline preload="auto"></video></div>
 <div class="row">
 <button id="play">Play</button>
 <button id="back" aria-label="Previous frame">−1</button>
 <button id="next" aria-label="Next frame">+1</button>
 <input id="seek" aria-label="Frame" type="range" min="1" max="240" value="1">
-<output id="counter">001 / 240</output>
+<output id="counter">001 / 240</output><span class="kicker">10 s · 24 fps · Silent</span>
 </div>
 <footer><span id="note">Use −1 and +1 to step across the loop.</span>
 <section><a id="link" href="D.mp4">Open clip</a> · <a id="still" href="../full/D.png">Open still</a> · <a id="gallery" href="../review.html">Still gallery</a></section></footer>
@@ -55,7 +47,7 @@ footer{padding-top:14px}
 <script>
 const el=id=>document.getElementById(id), player=el("clip"), stage=el("stage");
 const extension=player.canPlayType('video/mp4; codecs="avc1.640028"')?".mp4":".webm";
-const names={A:"The sash window",B:"The door knocker",C:"The linen press",D:"The hearth",E:"The paneled recess",F:"Drawn velvet"};
+const names={A:"Sash window",B:"Door knocker",C:"Linen press",D:"Hearth",E:"Paneled recess",F:"Drawn velvet"};
 const sources=["Hearth","Full","Masked","Audience"];
 let panel="D", mode="Hearth", current="", ghost=location.hash==="#ghost";
 function buttons(container,labels,action){
@@ -88,6 +80,7 @@ function show(){
   const house=mode==="Audience";
   const key=(ghost?"../Ghost/Motion/":"")+(house?"Audience":panel);
   document.documentElement.classList.toggle("cold",ghost);
+  document.querySelector(".shelf a:last-child").href="https://github.com/ryanclark20/Mock_Stage_Render/blob/main/Christmas_Carol/Bedchamber/"+(ghost?"Ghost":"Motion")+"/README.md";
   document.title=(ghost?"Ghost cue":"Firelight")+" · Scrooge’s bedchamber";
   cues.forEach((b,i)=>b.setAttribute("aria-pressed",i===Number(ghost)));
   el("still").href=(ghost?"../Ghost/":"../")+(house?"Audience.png":(mode==="Masked"?"masked/":"full/")+panel+".png");

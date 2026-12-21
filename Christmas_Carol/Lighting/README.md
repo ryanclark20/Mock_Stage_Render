@@ -1,5 +1,7 @@
 # Layout and lighting comparison
 
+[Scene directory](../README.md) · [Live demos](https://ryanclark20.github.io/Mock_Stage_Render/)
+
 ## London square
 
 | Earlier layout | New high street |
@@ -10,7 +12,7 @@ The camera still faces E. The new crop includes the uphill road. The
 elevated clock tower and lit windows behind the first row carry the eye
 into the distance. [Inspect the 16-bit depth map](../London/depth/E.png).
 
-## The close vault
+## The mausoleum
 
 | Original gallery | Close vault |
 | --- | --- |
@@ -20,6 +22,14 @@ The two versions share the chalk limestone shader. The new room has a
 projecting balcony, a steeper sightline and stronger contact shadows.
 The shaft of light is visible in the dust. Compare the illuminated lip
 of the parapet to the dark recess beneath it. [Inspect the vault](../Vault/README.md).
+
+## Scrooge’s bedchamber
+
+| Evening | Ghost cue |
+| --- | --- |
+| [![Evening at the mantel](../Bedchamber/full/D.png)](../Bedchamber/full/D.png) | [![Cold light at the mantel](../Bedchamber/Ghost/full/D.png)](../Bedchamber/Ghost/full/D.png) |
+
+[Compare the stills](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html#compare/D/full) or [play the two cues](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#ghost).
 
 ## Earlier lighting studies
 
@@ -39,7 +49,7 @@ the shadow inside each arch and the depth of the lettering on the monument.
 
 ![London in daylight](../London/Day/full/E.png)
 
-[Day and dusk in the theater](../London/README.md) · [Mausoleum framing studies](../README.md)
+[Day and dusk in the theater](../London/README.md) · [Mausoleum framing studies](../Original_gallery.md)
 
 The Blender scenes use Cycles. The **Contact shadow** nodes sample nearby
 geometry on the masonry and trim. Adjust the **Occlusion strength** factor

@@ -1,46 +1,52 @@
-# A Christmas Carol · The close vault
+# The mausoleum
 
-[Open the comparison](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html) · [Editable Blender scene](Mausoleum.blend) · [Earlier gallery](../README.md)
+[Scene directory](../README.md) · **[Open live demo](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html)** · [All six screens](Six_projections.png) · [Blender model](Mausoleum.blend)
 
-![Marley's memorial, section E](full/E.png)
+The stone balcony stands about 6 ft beyond the assumed stage edge. Light cuts through dust above the memorial and catches the piers of the upper walkway.
 
-The stone balcony turns around the stage in eighteen short bays. Its inner
-edge is about 25 ft from center, roughly 6 ft beyond the assumed 19 ft
-stage radius. The outer wall rises to 40 ft. These are virtual set dimensions.
-The theater, seats and physical screens remain in their original locations.
+[![Screen E · Marley’s memorial](full/E.png)](full/E.png)
 
-## From the audience
+## Live demo
 
-| Original gallery | Close vault |
+Compare the original gallery with the close vault. Open **[Compare](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html#compare)** and drag the divider. Choose **Audience** for the view across the stage or select a screen from **A–F**.
+
+## Screenshots
+
+| Close vault · Audience | Original gallery · Audience |
 | --- | --- |
-| [![Original audience view](../Audience.png)](../Audience.png) | [![Close audience view](Audience.png)](Audience.png) |
+| [![Close vault from the seats](Audience.png)](Audience.png) | [![Original gallery from the seats](../Audience.png)](../Audience.png) |
 
-[Oblique close-up from section D, row D, seat 13](Side_seat.png) · [Stage center](Stage_center.png) · [Inside the set](Set_inside.png) · [Gallery](Set_gallery.png) · [Overhead](Set_overview.png)
+Compare the same seat in both rooms. The scenic lenses and room dimensions change while the physical screens stay fixed.
 
-The wide studies show an open-top scenic model. The audience preview shows
-the actual images mapped to the six provisional screen shapes. Open the
-[comparison viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Vault/review.html). Try **Audience** and **Compare**, then move the divider. The same
-seat is used for both audience views. The set study viewpoints change with
-the size of the room.
+| Version | Seats | Stage | Interior | Detail | Plan |
+| --- | --- | --- | --- | --- | --- |
+| Close vault | [Audience](Audience.png) | [Stage center](Stage_center.png) | [Inside](Set_inside.png) | [Gallery](Set_gallery.png) | [Overhead](Set_overview.png) |
+| Original gallery | [Audience](../Audience.png) | [Stage center](../Stage_center.png) | [Inside](../Set_inside.png) | [Gallery](../Set_gallery.png) | [Overhead](../Set_overview.png) |
 
-## Projection plates
+[Side seat](Side_seat.png) · [Original side seat](../Side_seat.png) · [Original gallery and framing studies](../Original_gallery.md) · [Original model](../Mausoleum.blend)
 
-![All six outputs with the alternating corner cuts](Six_projections.png)
+## Projection files
 
-Use the full frames if playback supplies masks or the masked images for the
-current corner profiles. The black corners are opaque. These are 1920 × 581
-stills. Check black levels, mapping and the corner cuts on site before use.
+**1920 × 581 PNG** · Keep all six images upright. Use **Full** when the media server applies the mask. **Masked** has opaque black corner cuts on the left for A, C and E and on the right for B, D and F.
 
-| Section | Full | Masked | 16-bit depth |
+[![Close vault · Six masked outputs](Six_projections.png)](Six_projections.png)
+
+| Screen | Close vault | Original gallery | Depth |
 | --- | --- | --- | --- |
-| A · Funerary urn | [Full](full/A.png) | [Masked](masked/A.png) | [Depth](depth/A.png) |
-| B · Five to midnight | [Full](full/B.png) | [Masked](masked/B.png) | [Depth](depth/B.png) |
-| C · Hourglass | [Full](full/C.png) | [Masked](masked/C.png) | [Depth](depth/C.png) |
-| D · Crescent moon | [Full](full/D.png) | [Masked](masked/D.png) | [Depth](depth/D.png) |
-| E · Jacob Marley | [Full](full/E.png) | [Masked](masked/E.png) | [Depth](depth/E.png) |
-| F · Stone cross | [Full](full/F.png) | [Masked](masked/F.png) | [Depth](depth/F.png) |
+| A · Funerary urn | [Full](full/A.png) · [Masked](masked/A.png) | [Full](../full/A.png) · [Masked](../masked/A.png) | [16-bit](depth/A.png) |
+| B · Five to midnight | [Full](full/B.png) · [Masked](masked/B.png) | [Full](../full/B.png) · [Masked](../masked/B.png) | [16-bit](depth/B.png) |
+| C · Hourglass | [Full](full/C.png) · [Masked](masked/C.png) | [Full](../full/C.png) · [Masked](../masked/C.png) | [16-bit](depth/C.png) |
+| D · Crescent moon | [Full](full/D.png) · [Masked](masked/D.png) | [Full](../full/D.png) · [Masked](../masked/D.png) | [16-bit](depth/D.png) |
+| E · Marley’s memorial | [Full](full/E.png) · [Masked](masked/E.png) | [Full](../full/E.png) · [Masked](../masked/E.png) | [16-bit](depth/E.png) |
+| F · Stone cross | [Full](full/F.png) · [Masked](masked/F.png) | [Full](../full/F.png) · [Masked](../masked/F.png) | [16-bit](depth/F.png) |
 
-## Changing the sense of scale
+[Original six-screen sheet](../Six_projections.png) · [Lighting studies](../Lighting/README.md)
+
+The depth maps cover the close vault. Check the profiles and black levels on site.
+
+## Production notes
+
+The inner balcony edge is about 25 ft from center. The walls rise 40 ft in eighteen bays. These dimensions belong to the virtual set. The side seat is in section D, row D, seat 13.
 
 The **Vault lens** cameras share the 5 ft stage-center eye. A 33.5 mm
 lens on a 36 mm sensor looks up 25.95° so the piers converge and the
@@ -54,6 +60,8 @@ a dust volume, with softer light on the reliefs and candles at the two
 inscriptions. The **Solid depth** layer excludes dust. Its linear map runs
 from black at the eye to white at 46 ft. The compositor uses it to soften
 the rear wall. London uses a different distance range for the open streets.
+
+## Rebuild
 
 The House scene uses six packed stills. After a manual edit, render the
 affected Panel scenes and replace the corresponding packed images. Keep

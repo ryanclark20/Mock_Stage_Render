@@ -1,31 +1,35 @@
-# The ghost’s entrance
+# Scrooge’s bedchamber · The ghost’s entrance
 
-[Audience view](Audience.png) · [Stage center](Stage_center.png) · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Blender playback](Motion/Ghost_Loop.blend)
+[Scene notes](../README.md) · **[Open live demo](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#ghost)** · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Blender playback](Motion/Ghost_Loop.blend)
 
-[![The last embers beneath the extinguished mantel candles](Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4)
+The flames are already out. Smoke trails from sixteen wicks as the mist crosses the walnut walls. Only the banked coals still cast a warm glow.
 
-The room is already dark when this cue begins. The sash casts cold shadows
-over the walnut, smoke trails from sixteen wicks, and thin banks of mist
-cross the lower walls. Only the coals behind the grate still give off warmth.
-The stage remains open for the physical bed and the performer.
+[![The ghost’s entrance · The hearth](Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#ghost)
 
-## Stills and loops
+## Live demo
 
-Open [the gallery](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html) in a browser.
-Choose **Play the ghost cue** to switch between firelight and the ghost
-cue at the same playback position. Use **Open still** for the matching
-full, masked or audience image.
+**10 seconds · 24 fps · Silent**. Choose **Firelight** or **Ghost cue** to compare the same moment. Select **Full** for the whole projection, **Masked** for the outline or **Audience** for screens D, E and F across the stage. Pause and use **−1** or **+1** to step across the join.
 
-| Projection | Still | Masked still | Loop |
+## Screenshots
+
+| Audience | Stage center |
+| --- | --- |
+| [![From the seats](Audience.png)](Audience.png) | [![From the stage](Stage_center.png)](Stage_center.png) |
+
+The stills are the opening frames of the lossless loops. [Open the still gallery](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html).
+
+## Projection files
+
+| Screen | Full still | Masked still | Review loop |
 | --- | --- | --- | --- |
-| A · Sash window | [Full](full/A.png) | [Masked](masked/A.png) | [A](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/A.mp4) |
-| B · Door knocker | [Full](full/B.png) | [Masked](masked/B.png) | [B](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/B.mp4) |
-| C · Linen press | [Full](full/C.png) | [Masked](masked/C.png) | [C](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/C.mp4) |
-| D · Hearth | [Full](full/D.png) | [Masked](masked/D.png) | [D](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4) |
-| E · Paneled recess | [Full](full/E.png) | [Masked](masked/E.png) | [E](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/E.mp4) |
-| F · Drawn velvet | [Full](full/F.png) | [Masked](masked/F.png) | [F](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/F.mp4) |
+| A · Sash window | [Full](full/A.png) | [Masked](masked/A.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/A.mp4) |
+| B · Door knocker | [Full](full/B.png) | [Masked](masked/B.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/B.mp4) |
+| C · Linen press | [Full](full/C.png) | [Masked](masked/C.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/C.mp4) |
+| D · Hearth | [Full](full/D.png) | [Masked](masked/D.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/D.mp4) |
+| E · Paneled recess | [Full](full/E.png) | [Masked](masked/E.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/E.mp4) |
+| F · Drawn velvet | [Full](full/F.png) | [Masked](masked/F.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/F.mp4) |
 
-## Calling the cue
+## Production notes
 
 The six silent loops run for 10 seconds at 24 fps. Each matching PNG is
 the exact first frame of its lossless master. Hold the still as needed,
@@ -44,7 +48,7 @@ projection surfaces. The review MP4s use independently encoded frames to
 keep the faint mist consistent around the join. Blender and the viewer
 crop their single bottom padding row. The viewer also supports WebM.
 
-## Regenerating the cue
+## Rebuild
 
 The cold pass uses the original scenic cameras and mesh instances.
 Blender removes the flame meshes from the render, extinguishes the candle

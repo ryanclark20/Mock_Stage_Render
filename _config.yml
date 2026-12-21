@@ -1,5 +1,6 @@
 # Only the review pages and their media belong on the public preview site.
 exclude:
+  - docs
   - scripts
   - preview
   - theater.json

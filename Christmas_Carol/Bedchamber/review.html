@@ -3,111 +3,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scrooge’s bedchamber · A Christmas Carol</title>
-<style>
-:root {color-scheme:dark;--paper:#f7ecda;--gold:#e7b476;--ink:#151211;--rule:#493830}
-* {box-sizing:border-box}
-body {margin:0;background:var(--ink);color:var(--paper);font:16px/1.45 system-ui,sans-serif}
-main {width:min(94%,1680px);margin:4vh auto}
-header,nav,footer,section {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header,footer,nav {justify-content:space-between}
-header {padding-bottom:18px;border-bottom:1px solid var(--rule)}
-small {font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-h1 {font:normal clamp(29px,3vw,54px)/1.15 Georgia,serif;margin:7px 0 0}
-button {font:inherit;cursor:pointer;padding:8px 13px;min-width:44px;min-height:44px;border:1px solid var(--rule);background:none;color:inherit;border-radius:4px}
-button:hover {border-color:var(--gold)}
-button[aria-pressed=true] {background:var(--gold);border-color:var(--gold);color:var(--ink)}
-nav {padding:18px 0}
-section {gap:6px}
-figure {margin:0;background:#070504}
-img {display:block;width:100%;height:auto;object-fit:contain;max-height:69vh}
-footer {padding-top:14px;color:#c9bfb6}
-a {color:var(--gold);text-underline-offset:5px}
-#links {display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:650px){body{font-size:14px}button{padding:8px}main{margin:20px auto}}
-[hidden] {display:none!important}
-figure {position:relative}
-figure.wipe {touch-action:pan-y;cursor:ew-resize;user-select:none}
-.wipe #source,.wipe #after,.wipe #rule {pointer-events:none}
-#after {position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
-#rule {position:absolute;left:var(--cut,50%);inset-block:0;width:2px;background:var(--paper);box-shadow:0 0 6px black}
-#slider {display:flex;gap:14px;align-items:center;margin:16px 0;color:var(--gold)}
-input {min-width:30px;flex:1;accent-color:var(--gold);cursor:ew-resize}
-</style>
+<link rel="stylesheet" href="../review.css">
+<body data-scene="Bedchamber">
 <main>
-<header><div><small>A Christmas Carol · Scrooge’s bedchamber</small>
-<h1 id="title" aria-live="polite">E · The paneled recess</h1></div>
-<section id="panels" aria-label="Screen"></section></header>
-<nav aria-label="Views">
-<section id="modes" aria-label="Projection"></section>
-<section id="views" aria-label="Theater and set"></section>
+<nav class="shelf" aria-label="Scene directory">
+<a class="home" href="../../index.html">A Christmas Carol</a>
+<div class="links"><a href="../Vault/review.html">The mausoleum</a>
+<a href="../London/review.html">London square</a>
+<a href="../Bedchamber/review.html" aria-current="page">Scrooge’s bedchamber</a></div>
+<a href="https://github.com/ryanclark20/Mock_Stage_Render/blob/main/Christmas_Carol/Bedchamber/README.md">Scene notes ↗</a>
 </nav>
-<figure><a id="source" href="full/E.png"><img id="photo" alt="The paneled recess" src="full/E.png"></a>
-<img id="after" alt="Second pass on screen A" src="full/A.png" hidden>
-<span id="rule" hidden></span></figure>
-<div id="slider" hidden><span>First pass</span>
-<input type="range" id="divider" aria-label="First pass width" min="0" max="100" value="50">
-<span>Second pass</span></div>
-<footer><span id="notes"></span><div id="links"><a id="file" href="full/E.png">Open image</a>
-<a href="Six_projections.png">All six screens</a>
-<a href="Motion/index.html">Firelight animation</a>
-<a href="Ghost/index.html">Ghost cue</a></div></footer>
+<header>
+<div><small>03 &nbsp; / &nbsp; Scrooge’s bedchamber</small><h1 id="title" aria-live="polite"></h1></div>
+<section id="panels" aria-label="Screen"></section>
+</header>
+<nav aria-label="Preview settings">
+<section id="projections" aria-label="Projection"></section>
+<section id="modes" aria-label="Version"></section>
+</nav>
+<figure id="image">
+<a id="source" href="full/E.png"><img id="base" alt="Projection artwork" draggable="false"></a>
+<img id="shade" alt="" draggable="false" hidden>
+<span id="marker" hidden></span>
+</figure>
+<div id="compare" hidden>
+<span id="left"></span>
+<input id="wipe" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+<span id="right"></span>
+</div>
+<section id="studies" aria-label="Theater and set"><span class="kicker">Views</span></section>
+<footer><p id="notes"></p><div id="media" class="links"></div></footer>
+<noscript>Enable JavaScript to compare scenes or <a href="Six_projections.png">view the six projection images</a>.</noscript>
 </main>
-<script>
-const get=id=>document.getElementById(id);
-const sections='ABCDEF', names=['The sash window','The door knocker','The linen press','The last embers','The paneled recess','Drawn velvet'];
-const modes=['Full','Masked','Depth'];
-const views=['Audience','Stage center','Side seat','Inside','Drapery','Overhead','Compare curtains'];
-const files=['Audience','Stage_center','Side_seat','Set_inside','Set_drapery','Set_overview','study/first_A'];
-const notes=['Full frame · 1920 × 581','Black corners follow the provisional screen profile.',
-'Linear depth · Black at the eye, white at 34 feet. Air is excluded.',
-'Across the stage, facing screen E.','Looking up from stage center.','Section D, row D, seat 13, facing screen E.',
-'The room around the deck, with seating and screens hidden.','The tied velvet curtains on wall A.',
-'Open roof study · The circle marks the physical stage.',
-'Screen A · Drag the divider to compare the two passes.'];
-let panel=4, mode=0, view=location.hash==='#curtains'?6:-1;
-function controls(id,items,choose) {
-  Array.from(items).forEach((label,i)=>{
-    const b=document.createElement('button');
-    b.textContent=label;
-    b.onclick=()=>{ choose(i); show() };
-    get(id).append(b);
-  })
-}
-controls('panels',sections,i=>{panel=i;view=-1});
-controls('modes',modes,i=>{mode=i;view=-1});
-controls('views',views,i=>{view=i});
-const fig=document.querySelector('figure');
-const wipe=()=>fig.style.setProperty('--cut',get('divider').value+'%');
-get('divider').oninput=wipe;
-function drag(event){
-  const box=fig.getBoundingClientRect();
-  get('divider').value=100*(event.clientX-box.left)/box.width;
-  wipe()
-}
-fig.onpointerdown=e=>{
-  if(view!==6)return;
-  fig.setPointerCapture(e.pointerId);
-  drag(e)
-};
-fig.onpointermove=e=>{if(fig.hasPointerCapture(e.pointerId))drag(e)};
-function show(){
-  const split=view===6;
-  fig.classList.toggle('wipe',split);
-  for (const id of ['after','slider','rule']) get(id).hidden=!split;
-  get('source').tabIndex=split?-1:0;
-  get('file').textContent=split?'Open second pass':'Open image';
-  const plate=view<0;
-  for(const [id,index] of [['panels',plate?panel:-1],['views',view],['modes',plate?mode:-1]]){
-    Array.from(get(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
-  }
-  const path=(plate?modes[mode].toLowerCase()+'/'+sections[panel]:files[view])+'.png';
-  const title=plate?sections[panel]+' · '+names[panel]:views[view];
-  get('title').textContent=title;
-  get('photo').alt=title+(plate?' · '+modes[mode]:'');
-  get('photo').src=path;
-  get('source').href=get('file').href=split?'full/A.png':path;
-  get('notes').textContent=notes[plate?mode:3+view]
-}
-show()
-</script>
+<script src="../viewer.js"></script>
+</body>
 </html>

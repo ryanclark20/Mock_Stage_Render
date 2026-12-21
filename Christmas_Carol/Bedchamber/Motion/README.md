@@ -1,23 +1,35 @@
-# Firelight · Scrooge’s bedchamber
+# Scrooge’s bedchamber · Firelight
 
-[Across the stage](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Hearth](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) · [Play the loops](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html) · [Blender playback](Bedchamber_Loop.blend)
+[Scene notes](../README.md) · **[Open live demo](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#firelight)** · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Blender playback](Bedchamber_Loop.blend)
 
-![The mantel candles and the fire behind the iron grate](Hearth.webp)
+Sixteen candles flicker against the paneling. A low fire moves behind the grate and casts changing light across the firebrick and brass.
 
-**10 seconds · 24 fps · 240 frames · silent**
+[![Firelight · The hearth](Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#firelight)
 
-Open [the motion viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html) in a browser.
-Select **Ghost cue** to compare [the room after the lights go out](../Ghost/).
-The hearth detail opens first. Select **Full** for the whole projection, **Masked** for
-the provisional outline, or **Audience** for D, E and F across the stage.
-Pause and use **−1** or **+1** to step through the join in either direction.
-The viewer uses WebM on browsers without H.264 support.
+## Live demo
 
-| A | B | C | D | E | F |
-| --- | --- | --- | --- | --- | --- |
-| [Sash](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/A.mp4) | [Door](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/B.mp4) | [Linen press](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/C.mp4) | [Hearth](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) | [Recess](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/E.mp4) | [Velvet](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/F.mp4) |
+**10 seconds · 24 fps · Silent**. Choose **Firelight** or **Ghost cue** to compare the same moment. Select **Full** for the whole projection, **Masked** for the outline or **Audience** for screens D, E and F across the stage. Pause and use **−1** or **+1** to step across the join.
 
-## Playback and projection
+## Screenshots
+
+| Audience | Stage center |
+| --- | --- |
+| [![From the seats](../Audience.png)](../Audience.png) | [![From the stage](../Stage_center.png)](../Stage_center.png) |
+
+The stills show the approved evening set before the moving flames were added. [Open the still viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html).
+
+## Projection files
+
+| Screen | Full still | Masked still | Review loop |
+| --- | --- | --- | --- |
+| A · Sash window | [Full](../full/A.png) | [Masked](../masked/A.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/A.mp4) |
+| B · Door knocker | [Full](../full/B.png) | [Masked](../masked/B.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/B.mp4) |
+| C · Linen press | [Full](../full/C.png) | [Masked](../masked/C.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/C.mp4) |
+| D · Hearth | [Full](../full/D.png) | [Masked](../masked/D.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) |
+| E · Paneled recess | [Full](../full/E.png) | [Masked](../masked/E.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/E.mp4) |
+| F · Drawn velvet | [Full](../full/F.png) | [Masked](../masked/F.png) | [Play MP4](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/F.mp4) |
+
+## Production notes
 
 Keep the six lettered MP4s beside **Bedchamber_Loop.blend**. Open the
 House scene, press Space to play, or render a frame to inspect the screens.
@@ -33,7 +45,7 @@ crossfade. Use **full** if your media server supplies the masks. Both sets
 are 1920 × 581 lossless RGB H.264. Check for RGB decoding support before
 rehearsal. The screen profiles remain provisional.
 
-## How the test works
+### How the test works
 
 Blender projects each of the sixteen flame meshes through its scenic lens
 and renders two lighting passes. Their difference controls local changes
@@ -43,6 +55,8 @@ flames sit behind the grate using the Cycles depth pass. The audience
 preview reprojects changes onto the still House render through the actual
 screen planes. The loop uses periodic motion sampled from 0 through 239.
 The unencoded image at 240 matches 0 exactly and is omitted.
+
+## Rebuild
 
 To regenerate from the project root, use Blender 5.3, Python with NumPy
 and OpenCV, and FFmpeg with ffprobe, libx264, libx264rgb, libwebp and

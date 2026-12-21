@@ -1,68 +1,50 @@
-# London square · A Christmas Carol
+# London square
 
-The stage sits in a winter market square. The cottages give way to taller
-brick houses, timber-framed gables and an arch over the coach entrance.
-Follow the lettering on the comparison sheets to find each street. No
-letters appear on the buildings or in the playback files.
+[Scene directory](../README.md) · **[Open live demo](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/London/review.html)** · [All six screens](Six_projections.png) · [Blender model](London_Square.blend)
 
-Open the [London viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/London/review.html) in a browser. Select a section, choose **Compare** and move
-the divider. Switch to **Depth** to check the distance to the facades.
+A road climbs past the coach arch to the clock tower. The two cues share the same streets, cottages and chimney stacks. No lettering appears in the artwork.
 
-## Winter daylight
+[![Screen E · High street](full/E.png)](full/E.png)
 
-![The winter sun on the cottages](Day/Set_street.png)
+## Live demo
 
-A low sun casts long shadows. The gas lamps are off, the windows reflect
-the sky, and dark smoke rises above the brick stacks.
+Compare the same streets at dusk and in winter daylight. Open **[Compare](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/London/review.html#compare)** and drag the divider. Choose **Audience** for the view across the stage or select a screen from **A–F**.
 
-[Across the square](Day/Set_inside.png) · [Overhead](Day/Set_overview.png) · [Stage center](Day/Stage_center.png) · [Blender scene](Day/London_Day.blend)
+## Screenshots
 
-## Gaslit dusk
-
-![Looking toward the cottages from the street](Set_street.png)
-
-Warm gas lamps and hearth light pick out the doorways. Cooler light grazes
-the gables and snow, and the chimney smoke catches the last light of the sky.
-
-[Across the square](Set_inside.png) · [Overhead](Set_overview.png) · [Stage center](Stage_center.png) · [Blender scene](London_Square.blend)
-
-## From the audience
-
-| Winter daylight | Gaslit dusk |
+| Gaslit dusk · Audience | Winter daylight · Audience |
 | --- | --- |
-| [![Day](Day/Audience.png)](Day/Audience.png) | [![Dusk](Audience.png)](Audience.png) |
+| [![Gaslit dusk from the seats](Audience.png)](Audience.png) | [![Winter daylight from the seats](Day/Audience.png)](Day/Audience.png) |
 
-[Lighting comparison](../Lighting/README.md) · [Mausoleum](../README.md)
+Daylight casts long shadows across the paving. At dusk the lamps and windows trace the route through the square.
 
-## Six projections
+| Version | Seats | Stage | Interior | Detail | Plan |
+| --- | --- | --- | --- | --- | --- |
+| Gaslit dusk | [Audience](Audience.png) | [Stage center](Stage_center.png) | [Inside](Set_inside.png) | [Street](Set_street.png) | [Overhead](Set_overview.png) |
+| Winter daylight | [Audience](Day/Audience.png) | [Stage center](Day/Stage_center.png) | [Inside](Day/Set_inside.png) | [Street](Day/Set_street.png) | [Overhead](Day/Set_overview.png) |
 
-[Daylight comparison sheet](Day/Six_projections.png) · [Dusk comparison sheet](Six_projections.png)
+[Daylight files](Day/README.md) · [Daylight model](Day/London_Day.blend) · [Lighting studies](../Lighting/README.md)
 
-Each PNG is 1920 × 581. Choose a full frame if the playback system supplies
-its own mask. The masked files have opaque black corners. The letters on
-the comparison sheets identify the screens and are absent from the artwork.
+## Projection files
 
-| Section | Daylight | Dusk | Viewed from stage center |
+**1920 × 581 PNG** · Keep all six images upright. Use **Full** when the media server applies the mask. **Masked** has opaque black corner cuts on the left for A, C and E and on the right for B, D and F.
+
+[![Gaslit dusk · Six masked outputs](Six_projections.png)](Six_projections.png)
+
+| Screen | Gaslit dusk | Winter daylight | Depth |
 | --- | --- | --- | --- |
-| A | [Full](Day/full/A.png) · [Masked](Day/masked/A.png) | [Full](full/A.png) · [Masked](masked/A.png) | Left cut |
-| B | [Full](Day/full/B.png) · [Masked](Day/masked/B.png) | [Full](full/B.png) · [Masked](masked/B.png) | Right cut |
-| C | [Full](Day/full/C.png) · [Masked](Day/masked/C.png) | [Full](full/C.png) · [Masked](masked/C.png) | Left cut |
-| D | [Full](Day/full/D.png) · [Masked](Day/masked/D.png) | [Full](full/D.png) · [Masked](masked/D.png) | Right cut |
-| E | [Full](Day/full/E.png) · [Masked](Day/masked/E.png) | [Full](full/E.png) · [Masked](masked/E.png) | Left cut |
-| F | [Full](Day/full/F.png) · [Masked](Day/masked/F.png) | [Full](full/F.png) · [Masked](masked/F.png) | Right cut |
+| A · The croft | [Full](full/A.png) · [Masked](masked/A.png) | [Full](Day/full/A.png) · [Masked](Day/masked/A.png) | [Dusk](depth/A.png) · [Day](Day/depth/A.png) |
+| B · Coach yard | [Full](full/B.png) · [Masked](masked/B.png) | [Full](Day/full/B.png) · [Masked](Day/masked/B.png) | [Dusk](depth/B.png) · [Day](Day/depth/B.png) |
+| C · Orchard bend | [Full](full/C.png) · [Masked](masked/C.png) | [Full](Day/full/C.png) · [Masked](Day/masked/C.png) | [Dusk](depth/C.png) · [Day](Day/depth/C.png) |
+| D · Mill lane | [Full](full/D.png) · [Masked](masked/D.png) | [Full](Day/full/D.png) · [Masked](Day/masked/D.png) | [Dusk](depth/D.png) · [Day](Day/depth/D.png) |
+| E · High street | [Full](full/E.png) · [Masked](masked/E.png) | [Full](Day/full/E.png) · [Masked](Day/masked/E.png) | [Dusk](depth/E.png) · [Day](Day/depth/E.png) |
+| F · Market steps | [Full](full/F.png) · [Masked](masked/F.png) | [Full](Day/full/F.png) · [Masked](Day/masked/F.png) | [Dusk](depth/F.png) · [Day](Day/depth/F.png) |
 
-## Streets and depth
+[Daylight six-screen sheet](Day/Six_projections.png) · [Example depth map](depth/E.png)
 
-| Section | Sightline | Depth map |
-| --- | --- | --- |
-| A | The croft, handcart and distant spire | [A](depth/A.png) |
-| B | Coach yard and passage through the arch | [B](depth/B.png) |
-| C | Orchard bend and fruit stall | [C](depth/C.png) |
-| D | Mill lane beside the brick row | [D](depth/D.png) |
-| E | High street rising to the clock tower | [E](depth/E.png) |
-| F | Market steps and the turning lane | [F](depth/F.png) |
+## Production notes
 
-![Geometry depth in section E](depth/E.png)
+The croft includes a handcart and distant spire. B looks through the arch and C passes a fruit stall. D follows the brick row. E leads to the clock tower and F turns down the market steps.
 
 Each 16-bit grayscale PNG stores linear Cycles Z in full-frame coordinates.
 Black is zero, white is 250 ft or farther, including the sky. Multiply an
@@ -77,7 +59,7 @@ relative to each calibrated camera is −0.227 for A, C and E, −0.262 for B,
 The masking pass restores the physical camera calibration. Screen profiles
 and venue mapping are still provisional. These are still images.
 
-## Editing the set
+### Editing the set
 
 Open either Blender file and choose **Set_street**, **Set_inside** or
 **Set_overview** from the Scene menu to walk around the model. The overhead

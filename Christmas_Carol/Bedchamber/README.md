@@ -1,19 +1,65 @@
 # Scrooge’s bedchamber
 
-[The ghost’s entrance](Ghost/) · [Cold stills](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html) · [Audience loop in mist](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4)
+[Scene directory](../README.md) · **[Open live demo](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html)** · [All six screens](Six_projections.png) · [Blender model](Bedchamber.blend)
 
-[Late evening in the theater](Audience.png) · [Editable Blender set](Bedchamber.blend) · [Still viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html) · [Six masked projections](Six_projections.png)
+Tied velvet and brass sconces frame the walnut recess on E. The bed is a physical prop on stage. The frosted windows conceal the exterior.
 
-[Firelight animation](Motion/) · [Hearth loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/D.mp4) · [Audience loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Motion viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html)
+[![Screen E · Paneled recess](full/E.png)](full/E.png)
 
-![Frosted window, red velvet and candlelight](Set_drapery.png)
+## Live demo
 
-The bed is a physical stage prop. Screen E leaves the center of the walnut
-recess clear, framed by two brass sconces and tied velvet. The other walls
-hold the closed door, linen press, hearth and frosted sash windows. There is
-no exterior view or lettering in the projections.
+Compare the candlelit room with the ghost’s entrance. Open **[Compare](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html#compare)** and drag the divider. Choose **Audience** for the view across the stage or select a screen from **A–F**.
 
-## Lighting and drapery study
+## Screenshots
+
+| Evening · Audience | Ghost cue · Audience |
+| --- | --- |
+| [![Evening from the seats](Audience.png)](Audience.png) | [![Ghost cue from the seats](Ghost/Audience.png)](Ghost/Audience.png) |
+
+The stills show the room before and after the lights go out. The two motion cues below add flickering light or smoke and drifting mist.
+
+| Version | Seats | Stage | Interior | Detail | Plan |
+| --- | --- | --- | --- | --- | --- |
+| Evening | [Audience](Audience.png) | [Stage center](Stage_center.png) | [Inside](Set_inside.png) | [Drapery](Set_drapery.png) | [Overhead](Set_overview.png) |
+| Ghost cue | [Audience](Ghost/Audience.png) | [Stage center](Ghost/Stage_center.png) | — | — | — |
+
+[Side seat](Side_seat.png) · [Ghost still gallery](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/index.html) · [Curtain comparison](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html#curtains)
+
+## Motion cues
+
+Both cues loop for ten seconds at 24 fps. Select a preview to play it.
+
+| Firelight | The ghost’s entrance |
+| --- | --- |
+| [![Candles and a low fire](Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#firelight) | [![Mist and embers](Ghost/Motion/Hearth.webp)](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#ghost) |
+| [Play loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#firelight) · [Audience](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/Audience.mp4) · [Cue notes](Motion/README.md) | [Play loop](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Motion/index.html#ghost) · [Audience](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/Ghost/Motion/Audience.mp4) · [Cue notes](Ghost/README.md) |
+
+## Projection files
+
+**1920 × 581 PNG** · Keep all six images upright. Use **Full** when the media server applies the mask. **Masked** has opaque black corner cuts on the left for A, C and E and on the right for B, D and F.
+
+[![Evening · Six masked outputs](Six_projections.png)](Six_projections.png)
+
+| Screen | Evening | Ghost cue | Depth |
+| --- | --- | --- | --- |
+| A · Sash window | [Full](full/A.png) · [Masked](masked/A.png) | [Full](Ghost/full/A.png) · [Masked](Ghost/masked/A.png) | [16-bit](depth/A.png) |
+| B · Door knocker | [Full](full/B.png) · [Masked](masked/B.png) | [Full](Ghost/full/B.png) · [Masked](Ghost/masked/B.png) | [16-bit](depth/B.png) |
+| C · Linen press | [Full](full/C.png) · [Masked](masked/C.png) | [Full](Ghost/full/C.png) · [Masked](Ghost/masked/C.png) | [16-bit](depth/C.png) |
+| D · Hearth | [Full](full/D.png) · [Masked](masked/D.png) | [Full](Ghost/full/D.png) · [Masked](Ghost/masked/D.png) | [16-bit](depth/D.png) |
+| E · Paneled recess | [Full](full/E.png) · [Masked](masked/E.png) | [Full](Ghost/full/E.png) · [Masked](Ghost/masked/E.png) | [16-bit](depth/E.png) |
+| F · Drawn velvet | [Full](full/F.png) · [Masked](masked/F.png) | [Full](Ghost/full/F.png) · [Masked](Ghost/masked/F.png) | [16-bit](depth/F.png) |
+
+Depth maps use the room geometry shared by the two cues. The **depth** images store linear
+camera distance, from black at the eye to white at 34 ft. The geometry
+pass excludes the dust. Check the dark walnut, burgundy fabric and candle
+highlights under show lighting. The masks still need venue measurements
+and projector alignment.
+
+## Production notes
+
+The side seat is in section D, row D, seat 13.
+
+### Lighting and drapery
 
 | First pass | Second pass |
 | --- | --- |
@@ -29,46 +75,7 @@ The raised walnut panels catch narrow highlights along their beveled edges.
 Grain, wax and tarnish vary across the surfaces. Each sash pane has its
 own frosted rim, and the light through the glass falls off toward the sill.
 
-## From the seats
-
-![Audience view looking toward E](Audience.png)
-
-[Stage center](Stage_center.png) · [Side seat in section D](Side_seat.png)
-
-The side view looks toward E from the modeled section D, row D, seat 13.
-The room studies below hide the seats and screens to show the architecture
-around the 38 ft stage.
-
-| Inside | Overhead |
-| --- | --- |
-| [![Across the room](Set_inside.png)](Set_inside.png) | [![The set with its roof removed](Set_overview.png)](Set_overview.png) |
-
-## Projection files
-
-Open the [bedchamber viewer](https://ryanclark20.github.io/Mock_Stage_Render/Christmas_Carol/Bedchamber/review.html). Choose A–F and
-**Full**, **Masked** or **Depth**. Click the picture for its original size.
-The table below links to individual images.
-
-![All six bedchamber screens](Six_projections.png)
-
-| Screen | Full frame | Masked | Depth |
-| --- | --- | --- | --- |
-| A · Frosted sash | [Full](full/A.png) | [Masked](masked/A.png) | [16-bit](depth/A.png) |
-| B · Door knocker | [Full](full/B.png) | [Masked](masked/B.png) | [16-bit](depth/B.png) |
-| C · Linen press | [Full](full/C.png) | [Masked](masked/C.png) | [16-bit](depth/C.png) |
-| D · Last embers | [Full](full/D.png) | [Masked](masked/D.png) | [16-bit](depth/D.png) |
-| E · Paneled recess | [Full](full/E.png) | [Masked](masked/E.png) | [16-bit](depth/E.png) |
-| F · Drawn velvet | [Full](full/F.png) | [Masked](masked/F.png) | [16-bit](depth/F.png) |
-
-Each 1920 × 581 still stays upright. Use **full** when the playback system
-applies the screen shape. Use **masked** for the provisional alternating
-corner cuts with opaque black outside. The **depth** images store linear
-camera distance, from black at the eye to white at 34 ft. The geometry
-pass excludes the dust. Check the dark walnut, burgundy fabric and candle
-highlights under show lighting. The masks still need venue measurements
-and projector alignment.
-
-## In Blender
+### Editing the set
 
 Open **Bedchamber.blend** in Blender 5.3. The **House** scene uses packed
 stills. **Panel A** through **Panel F** share the same modeled room.
@@ -78,9 +85,10 @@ stills. **Panel A** through **Panel F** share the same modeled room.
 The main walls stand 23.5 ft from stage center with an 11.5 ft ceiling.
 The wall behind E steps back to 27.22 ft. This is a scenic choice.
 The physical bed’s size and blocking are independent of the model.
-All six scenic
-cameras share the 5 ft center eye. Their near-level framing keeps a
+All six scenic cameras share the 5 ft center eye. Their near-level framing keeps a
 domestic scale. The original calibrated Output cameras handle the masks.
+
+## Rebuild
 
 The [bedchamber builder](../../scripts/bedchamber.py) controls the joinery,
 drapery, fittings and lights. The [interior output
